@@ -386,17 +386,21 @@
       $('.planning-status',section).textContent=count===boxes.length?'Your checklist is complete. Confirm current details with the university before applying.':`${count} of ${boxes.length} planning steps checked. Your choices stay on this page only.`;
     }));
   });
-  $$('[data-geu-rail]').forEach((rail, index) => {
+  $$('[data-college-carousel]').forEach((rail, index) => {
     const cards = [...rail.children];
-    rail.id = 'geu-carousel-' + index;
+    rail.classList.add('college-carousel');
+    rail.setAttribute('role', 'region');
+    rail.setAttribute('aria-label', rail.dataset.collegeCarousel);
+    rail.tabIndex = 0;
+    rail.id = 'college-carousel-' + index;
     const nav = document.createElement('div');
-    nav.className = 'geu-rail-nav';
+    nav.className = 'college-carousel-nav';
     const count = document.createElement('span');
     const buttons = [-1, 1].map(direction => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = direction < 0 ? '←' : '→';
-      button.setAttribute('aria-label', (direction < 0 ? 'Previous: ' : 'Next: ') + rail.dataset.geuRail);
+      button.setAttribute('aria-label', (direction < 0 ? 'Previous: ' : 'Next: ') + rail.dataset.collegeCarousel);
       button.setAttribute('aria-controls', rail.id);
       return button;
     });
