@@ -5,7 +5,7 @@
 - Static build and local reference check: twenty-seven pages, twenty-two college entries, eight hundred twenty local references, one hundred sixty-one programme/campus groups and one thousand five hundred forty-five catalogue entries, including the campus-labelled entries repeated on the combined Amity comparison page.
 - No unresolved brand tokens, reference-company branding, phone/WhatsApp contact links, broken local assets, third-party tracking, or embedded audio/video.
 - Eleven backend tests pass: initial-save durability across restart; idempotent retry; same-record preferences; required email and consent; validation and size limits; CSRF/origin checks; visitor ownership; contact edits; protected dashboard and safe CSV export; abuse limiting; trusted hosts.
-- JavaScript syntax check passes.
+- JavaScript syntax check passes. All thirty-six selectable states were checked against backend preference validation, including Ladakh and Puducherry.
 
 ## Browser checks
 

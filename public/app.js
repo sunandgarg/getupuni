@@ -106,11 +106,11 @@
         });return button;
       }
       function runSearch() {
-        const words=search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+        const words=search.value.normalize('NFKC').toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
         results.hidden=!words.length;tabLayout.hidden=!!words.length;$('.search-clear',explorer).hidden=!words.length;
         results.replaceChildren();
         if(!words.length){resultCount.textContent='';return;}
-        const matches=allCourses.filter(course=>words.every(word=>`${course.name} ${course.department}`.toLocaleLowerCase().includes(word)));
+        const matches=allCourses.filter(course=>{const tokens=`${course.name} ${course.department}`.normalize('NFKC').toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)||[];return words.every(word=>tokens.some(token=>token.startsWith(word)));});
         resultCount.textContent=matches.length?`${matches.length} matching ${matches.length === 1 ? 'programme' : 'programmes'}`:'No courses found. Try a broader subject or clear your search.';
         const list=document.createElement('ul');list.className='course-search-results';
         matches.forEach(course=>{
