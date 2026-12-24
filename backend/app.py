@@ -19,7 +19,8 @@ from werkzeug.security import check_password_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY_NOTICE = '2026-12-enquiry-v1'
-CONSENT_VERSION = '2026-12-guidance-v2'
+PARTNER_NOTICE = '2026-12-guidance-v2'
+DIRECT_NOTICE = '2026-12-direct-v3'
 
 
 def create_app(overrides=None):
@@ -183,12 +184,12 @@ def create_app(overrides=None):
         if data.get('consent') is not True:
             errors['contactConsent'] = 'Please agree to contact about your enquiry.'
         version = data.get('consentVersion', LEGACY_NOTICE)
-        if version not in (LEGACY_NOTICE, CONSENT_VERSION):
+        if version not in (LEGACY_NOTICE, PARTNER_NOTICE, DIRECT_NOTICE):
             errors['contactConsent'] = 'Refresh the page to review the current contact choices.'
-        if version == CONSENT_VERSION and type(data.get('partnerConsent')) is not bool:
+        if version == PARTNER_NOTICE and type(data.get('partnerConsent')) is not bool:
             errors['partnerConsent'] = 'Choose whether partner colleges may contact you.'
-        if version == LEGACY_NOTICE and data.get('partnerConsent') not in (None, False):
-            errors['partnerConsent'] = 'Review the current notice before allowing partner contact.'
+        if version != PARTNER_NOTICE and data.get('partnerConsent') not in (None, False):
+            errors['partnerConsent'] = 'This notice covers direct replies only.'
         college = text(data, 'collegeId', 70)
         if college and college not in college_names:
             errors['university'] = 'Choose a listed college.'
@@ -236,7 +237,7 @@ def create_app(overrides=None):
         attribution = {k: text(attribution, k, 150) for k in ('utm_source','utm_medium','utm_campaign','utm_content','utm_term')} if isinstance(attribution, dict) else {}
         lead_id, timestamp = str(uuid.uuid4()), now()
         version = data.get('consentVersion', LEGACY_NOTICE)
-        partners = version == CONSENT_VERSION and data['partnerConsent']
+        partners = version == PARTNER_NOTICE and data['partnerConsent']
         with db() as connection:
             connection.execute('''INSERT OR IGNORE INTO enquiries
               (id,owner_id,request_key,name,email,phone,college_id,campus_id,course,landing_path,attribution,consent_version,consent_at,created_at,updated_at,partner_consent,partner_consent_at)
@@ -261,7 +262,7 @@ def create_app(overrides=None):
         if errors:
             return jsonify(error='Check the highlighted fields.',fields=errors),422
         version = data.get('consentVersion', LEGACY_NOTICE)
-        partners = version == CONSENT_VERSION and data['partnerConsent']
+        partners = version == PARTNER_NOTICE and data['partnerConsent']
         timestamp = now()
         with db() as connection:
             changed = connection.execute("""UPDATE enquiries SET name=?,email=?,phone=?,college_id=?,campus_id=?,course=?,

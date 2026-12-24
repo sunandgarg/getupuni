@@ -72,6 +72,14 @@ class EnquiryTests(unittest.TestCase):
             migrated=db.execute('SELECT email,consent_version,partner_consent,partner_consent_at FROM enquiries').fetchone()
         self.assertEqual(migrated,('test@example.com','2026-12-enquiry-v1',0,''))
 
+    def test_direct_notice_saves_without_partner_permission(self):
+        version='2026-12-direct-v3'
+        self.assertEqual(self.create(consentVersion=version,partnerConsent=True).status_code,422)
+        self.assertEqual(self.create(consentVersion=version,consent=False).status_code,422)
+        self.assertEqual(self.create(consentVersion=version).status_code,201)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            self.assertEqual(db.execute('SELECT consent_version,partner_consent FROM enquiries').fetchone(),(version,0))
+
     def test_partner_opt_in_is_explicit_and_versioned(self):
         self.assertEqual(self.create(partnerConsent=True).status_code,422)
         self.assertEqual(self.create(consentVersion='2026-12-guidance-v2',partnerConsent='true').status_code,422)

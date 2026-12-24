@@ -7,7 +7,7 @@
 - The course grid showed four cards. Paging, expansion, collapse and search worked. Selecting Shortlist opened the enquiry, and the saved state appeared after submission. The combined Amity campus choice opened its enquiry. The DSU emblem and UID logo loaded and the UID layout fit the viewport.
 - Seventeen backend tests cover current and legacy permissions, initial persistence, updates, retries, access controls, campus selection and exports. A v1 database with an existing enquiry migrated with zero partner permission.
 - A synthetic production enquiry was visible to the administrator immediately after first submission. Study preferences updated the same ID. The opted-in record appeared in the partner export and disappeared on partner withdrawal. The all-contact withdrawal was recorded. The exact synthetic record was verified and removed.
-- Each public page has an independent-operator disclaimer. Every form has a preselected reply option, an initially empty partner-sharing option and an explicit submit button. Privacy choices, terms, disclaimers and fees are readable independently.
+- Each public page has an independent-operator disclaimer. Every form has a preselected reply option, age confirmation, links to Privacy and Terms and an explicit submit button. Privacy choices, terms, disclaimers and fees are readable independently.
 
 ## Hosting
 

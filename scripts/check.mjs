@@ -78,7 +78,8 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.ok(html.includes('third-party education'),file+' missing independent-service notice');
   if(html.includes('data-enquiry')){
     assert.match(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
-    assert.doesNotMatch(html,/<input(?=[^>]*name="partnerConsent")(?=[^>]*checked)[^>]*>/);
+    assert.doesNotMatch(html,/name="partnerConsent"|Submitting saves your contact enquiry/);
+    assert.match(html,/18 or older and agree to the <a href="\/privacy-policy">Privacy Policy<\/a> and <a href="\/terms">Terms of Use/);
   }
   assert.ok(html.includes(config.brand),`${file}: brand missing`);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(html),`${file}: unresolved template token`);

@@ -217,3 +217,5 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
   body[data-route^="/lp/"] header>div>div:first-child>img{max-width:76px}
   body[data-route^="/lp/"] header>div>div:last-child{gap:5px}
 }
+
+.initial-consent a{text-decoration:underline;text-underline-offset:2px}

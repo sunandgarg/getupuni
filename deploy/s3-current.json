@@ -2,7 +2,7 @@
   "bucket": "getupuni-site-384518872614-ap-south-1",
   "region": "ap-south-1",
   "origin": "getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com",
-  "release": "20261224T142708Z",
+  "release": "20261224T143031Z",
   "files": 755,
-  "cache_sha256": "3ae03f4d3ccff343998d5001a81d5f8b5179f5a97f4afda77a301b510cb189fa"
+  "cache_sha256": "da02c4334dafc001b831d98545e0c9966712ed04237c1daeb63801982e8d837a"
 }

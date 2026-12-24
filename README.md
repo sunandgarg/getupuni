@@ -6,7 +6,7 @@ The public site contains 28 college and campus landing pages, a searchable homep
 
 ## Enquiry flow
 
-The first submission saves name, mobile number, email and the selected college, campus or course. The reply option is preselected and the visitor explicitly chooses “Agree and request guidance”. Optional partner sharing and contact by call, email, SMS or WhatsApp has its own initially empty checkbox. The server stores its value, notice version and timestamps. Preferences for state, city and course update the same record after the initial save.
+The first submission saves name, mobile number, email and the selected college, campus or course. The reply option is preselected and the visitor explicitly chooses “Agree and request guidance”. The same checkbox confirms age 18 or older and acceptance of the linked Privacy Policy and Terms of Use. New enquiries record the direct-reply notice and no partner opt-in. Preferences for state, city and course update the same record after the initial save.
 
 The private dashboard at `/admin` shows contact-only and completed enquiries. Use the internal CSV for authorized operations. The separate partner CSV includes active partner opt-ins and can be filtered by college and status. A student can withdraw partner or all contact permission at `/privacy-policy#choices` in the original session. Staff can record verified requests from other sessions in the individual enquiry details. When a partner has already received a lead, the operator maintains a recipient record and passes withdrawals to that partner. This application does not automatically send calls, SMS, WhatsApp messages or partner exports.
 

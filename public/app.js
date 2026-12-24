@@ -327,7 +327,7 @@
       const button=$('button[type="submit"]',active);if(button.disabled)return;
       if(stage==='contact'){
         const errors=validateContact();if(Object.keys(errors).length){report(errors);return;}
-        const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),phone:normalizePhone(form.elements.phone.value),consent:form.elements.contactConsent.checked,consentVersion:'2026-12-guidance-v2',partnerConsent:form.elements.partnerConsent.checked,collegeId:selection,campusId:details.campus,course:details.course,landingPath:route,requestKey,website:'',attribution:{}};
+        const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),phone:normalizePhone(form.elements.phone.value),consent:form.elements.contactConsent.checked,consentVersion:'2026-12-direct-v3',collegeId:selection,campusId:details.campus,course:details.course,landingPath:route,requestKey,website:'',attribution:{}};
         const query=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(key=>{if(query.has(key))payload.attribution[key]=query.get(key).slice(0,150);});
         button.disabled=true;button.setAttribute('aria-busy','true');const label=button.innerHTML;button.textContent='Saving your enquiry…';
         try{
