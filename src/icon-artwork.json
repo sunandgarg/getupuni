@@ -1,6 +1,6 @@
 {
   "institutions": {
-    "lpu": { "asset": "/assets/lpu-official.png", "crop": [0, 0, 0.295, 0.84] },
+    "lpu": { "asset": "/assets/lpu-wordmark.png", "emblem": "/assets/lpu-seal.png", "crop": [0.16, 0.17, 0.73, 0.69] },
     "geu":       { "crop": [0, 0, 0.245, 1] },
     "upes":      { "crop": [0, 0, 0.279, 1] },
     "uttaranchal": { "crop": [0, 0, 0.152, 1] },

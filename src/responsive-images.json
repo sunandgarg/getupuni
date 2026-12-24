@@ -1470,5 +1470,27 @@
       "w": 542,
       "h": 304
     }
+  ],
+  "/assets/lpu-campus-panorama.png": [
+    {
+      "src": "/assets/responsive/lpu-campus-panorama-v1-480.webp",
+      "w": 480,
+      "h": 163
+    },
+    {
+      "src": "/assets/responsive/lpu-campus-panorama-v1-800.webp",
+      "w": 800,
+      "h": 271
+    },
+    {
+      "src": "/assets/responsive/lpu-campus-panorama-v1-1200.webp",
+      "w": 1200,
+      "h": 407
+    },
+    {
+      "src": "/assets/responsive/lpu-campus-panorama-v1-1600.webp",
+      "w": 1600,
+      "h": 542
+    }
   ]
 }

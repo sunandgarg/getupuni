@@ -88,5 +88,11 @@
     "w": 106,
     "h": 106,
     "reversed": false
+  },
+  "/assets/lpu-wordmark.png": {
+    "src": "/assets/responsive/lpu-wordmark-v1.webp",
+    "w": 360,
+    "h": 126,
+    "reversed": false
   }
 }

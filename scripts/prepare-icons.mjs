@@ -101,7 +101,7 @@ async function institution(id){
     const spec=art.institutions[family];
     if(!spec)throw new Error('Add the institution artwork for '+family);
     const full=await source(spec.asset||official[family].asset);
-    cache.set(family,{full,emblem:await crop(full,spec.crop),bg:spec.background||white,reversed:!!spec.background&&spec.background!=='#fff000'});
+    cache.set(family,{full,emblem:await crop(spec.emblem ? await source(spec.emblem) : full,spec.crop),bg:spec.background||white,reversed:!!spec.background&&spec.background!=='#fff000'});
   }
   return cache.get(family);
 }
