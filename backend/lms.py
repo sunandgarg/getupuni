@@ -35,6 +35,9 @@ CREATE TRIGGER IF NOT EXISTS lms_withdrawn AFTER UPDATE OF contact_withdrawn_at 
 WHEN NEW.contact_withdrawn_at <> '' BEGIN
     DELETE FROM lms_delivery WHERE lead_id=NEW.id;
 END;
+INSERT INTO lms_delivery(lead_id)
+SELECT id FROM enquiries WHERE contact_withdrawn_at=''
+ON CONFLICT(lead_id) DO NOTHING;
 """
 
 class NoRedirect(HTTPRedirectHandler):
@@ -55,15 +58,14 @@ def deliver(db, key, opener):
     campaign = {'geu':'graphic_era', 'amity-all':'amity', 'imsUnison':'ims_unison'}.get(college, college.replace('-', '_').lower())
     payload = {k:row[k] for k in ('name','email','city','state','course')}
     payload.update(api_key=key, external_id=row['id'], mobile=row['phone'], source='DGG27', medium='DGG27', campaign=campaign+'1')
-    req = Request(ENDPOINT, data=json.dumps(payload).encode(), headers={'Content-Type':'application/json','Accept':'application/json'}, method='POST')
+    req = Request(ENDPOINT, data=json.dumps(payload).encode(), headers={'Content-Type':'application/json','Accept':'application/json','User-Agent':'GetUpUni-LMS/1.0 (+https://getupuni.in/contact)'}, method='POST')
     try:
         with opener.open(req, timeout=12) as response:
             raw = response.read(65536)
             result = 'HTTP '+str(response.status)
-            if raw.strip():
-                reply = json.loads(raw)
-                if not isinstance(reply,dict) or reply.get('success') is False or reply.get('error') or reply.get('ok') is False:
-                    raise ValueError('LMS rejected payload')
+            reply = json.loads(raw)
+            if not isinstance(reply, dict) or reply.get('accepted') is not True or not reply.get('lead_id'):
+                raise ValueError('Missing LMS acknowledgement')
     except (OSError, ValueError, http.client.HTTPException) as exc:
         reason = 'HTTP '+str(exc.code) if isinstance(exc,HTTPError) else type(exc).__name__
         delay = min(900, 5 * 2**min(row['attempts'],8))

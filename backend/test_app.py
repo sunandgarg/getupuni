@@ -64,7 +64,7 @@ class EnquiryTests(unittest.TestCase):
         lead = self.create(collegeId='amity-all', campusId='amity-mohali').json['id']
         opener = MagicMock()
         reply = opener.open.return_value.__enter__.return_value
-        reply.status, reply.read.return_value = 201, b'{"success":true}'
+        reply.status, reply.read.return_value = 201, b'{"accepted":true,"lead_id":"receiver-test"}'
         with closing(sqlite3.connect(self.config['DATABASE'])) as db:
             db.row_factory = sqlite3.Row
             self.assertTrue(deliver(db, 'test-key', opener))
@@ -77,6 +77,19 @@ class EnquiryTests(unittest.TestCase):
             self.assertEqual(self.client.patch('/api/enquiries/'+lead+'/preferences',json=prefs,headers=self.headers).status_code,200)
             self.assertTrue(deliver(db, 'test-key', opener))
             self.assertEqual((payload()['external_id'],payload()['state'],payload()['course']),(lead,'Punjab','BBA'))
+
+    def test_queue_backfills_only_missing_active_enquiries(self):
+        first = self.create().json['id']
+        second = self.create(requestKey=str(uuid.uuid4())).json['id']
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            db.execute("DELETE FROM lms_delivery")
+            db.execute("UPDATE enquiries SET contact_withdrawn_at='withdrawn' WHERE id=?", (second,))
+            db.commit()
+            create_app(self.config)
+            db.execute("UPDATE lms_delivery SET delivered=revision")
+            db.commit()
+            create_app(self.config)
+            self.assertEqual(db.execute("SELECT lead_id,delivered FROM lms_delivery").fetchall(), [(first,1)])
 
     def test_lms_access_denial_holds_queue(self):
         self.create()
