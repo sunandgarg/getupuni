@@ -195,10 +195,10 @@
   const courses = ['Engineering', 'Management', 'Commerce', 'Computer Application', 'Law', 'Pharmacy', 'Humanities and Social Sciences', 'Design', 'Biosciences', 'Hospitality Management', 'Allied Sciences', 'Nursing', 'Paramedical Sciences', 'Other'];
   const states = ['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
   function normalizePhone(value) {
-    let number = value.replace(/\D/g, '');
-    if (number.length === 12 && number.startsWith('91')) number = number.slice(2);
-    if (number.length === 11 && number.startsWith('0')) number = number.slice(1);
-    return number;
+    const digits = value.replace(/\D/g, '').replace(/^0+/, '');
+    const hasCountryCode = digits.startsWith('91') &&
+      (digits.length >= 12 || /^\s*\+/.test(value));
+    return (hasCountryCode ? digits.slice(2) : digits).slice(0, 10);
   }
 
   // Contact details are committed before study preferences are requested.
@@ -227,6 +227,16 @@
   $$('form[data-enquiry]').forEach((form, formIndex) => {
     const container = form.closest('#apply') || form.parentElement;
     const contactPanel = $('.step-panel', form);
+    const phoneField = form.elements.phone;
+    // Read the whole autofill or paste before limiting the national number.
+    phoneField.removeAttribute('maxlength');
+    function formatPhone(event) {
+      if (event?.type === 'input' && ['+', '+9'].includes(phoneField.value)) return;
+      const national = normalizePhone(phoneField.value);
+      if (phoneField.value !== national) phoneField.value = national;
+    }
+    for (const event of ['input', 'change', 'blur']) phoneField.addEventListener(event, formatPhone);
+    formatPhone();
     const heading = $('h2', container);
     const originalHeading = heading?.textContent.trim();
     let stage = 'contact', leadId = null, requestKey = crypto.randomUUID();
@@ -272,6 +282,7 @@
     }
     function report(errors) { Object.entries(errors).forEach(([key,value])=>error(key,value));form.elements.namedItem(Object.keys(errors)[0])?.focus(); }
     function validateContact() {
+      formatPhone();
       const errors={};const name=form.elements.name.value.trim();const phone=normalizePhone(form.elements.phone.value);const email=form.elements.email.value.trim();
       if(name.length<2||name.length>80||!/^[\p{L} .'-]+$/u.test(name))errors.name='Please enter your full name using letters.';
       if(!/^[6-9]\d{9}$/.test(phone))errors.phone='Enter a valid Indian mobile number.';
