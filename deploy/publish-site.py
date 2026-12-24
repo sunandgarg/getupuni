@@ -52,6 +52,10 @@ getupuni.in, www.getupuni.in {
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
         -Server
     }
+    map {path} {public_cache} {
+        ~^/lp/ "public, max-age=0, s-maxage=300, must-revalidate"
+        default "public, max-age=0, must-revalidate"
+    }
     map {path} {site_object} {
 __MAPPING__
         default {path}
@@ -64,7 +68,7 @@ __MAPPING__
         header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         @unsupported not method GET HEAD
         respond @unsupported 405
-        header Cache-Control "public, max-age=0, must-revalidate"
+        header Cache-Control {public_cache}
         @manifests path *.webmanifest
         header @manifests Content-Type application/manifest+json
         @versioned path /assets/responsive/* /assets/app.*.js

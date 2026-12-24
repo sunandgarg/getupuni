@@ -51,3 +51,5 @@ The following header images were retrieved from institutional sites.
 - [iilm masthead](https://iilm.edu/wp-content/uploads/2025/12/logo.png)
 - [dbs masthead](https://dgu.ac.in/assets/dgu_logo_svg2.svg)
 - [gniot masthead](https://www.gniotgroup.edu.in/img/gniot-logo-new-2026.webp?v=11)
+
+- LPU masthead and emblem from the [official university logo](https://www.lpu.in/images/logo/lpu-logo.svg). The local rendition crops the anniversary badge. Programme references use the [university admissions site](https://www.lpu.in/).

@@ -138,5 +138,10 @@
     "id": "uid",
     "name": "Unitedworld Institute of Design",
     "route": "/lp/unitedworld-institute-of-design"
+  },
+  {
+    "id": "lpu",
+    "name": "Lovely Professional University",
+    "route": "/lp/lovely-professional-university-phagwara"
   }
 ]

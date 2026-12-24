@@ -3303,5 +3303,33 @@
         ]
       }
     ]
+  },
+  "/lp/lovely-professional-university-phagwara": {
+    "id": "lpu",
+    "departments": [
+      {
+        "name": "Engineering",
+        "courses": [
+          "B.Tech - Computer Science and Engineering",
+          "B.Tech - Civil Engineering",
+          "B.Tech - Mechanical Engineering",
+          "B.Tech - Electrical Engineering"
+        ]
+      },
+      {
+        "name": "Management",
+        "courses": [
+          "BBA",
+          "MBA"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "courses": [
+          "BCA",
+          "MCA"
+        ]
+      }
+    ]
   }
 }

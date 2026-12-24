@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 35, 'Expected homepage, 28 college pages, and six supporting pages.');
+assert.equal(count, 36, 'Expected homepage, 29 college pages, and six supporting pages.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -100,7 +100,7 @@ for(const file of files.filter(f=>f.endsWith('.css'))) {
 }
 const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'));
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
-assert.equal(colleges.length,28);
+assert.equal(colleges.length,29);
 let departments=0,courses=0;
 for(const college of colleges) {
   assert.equal(pages[college.route].id,college.id);

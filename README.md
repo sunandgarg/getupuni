@@ -113,3 +113,9 @@ The homepage uses the orange arrow-U from the GetUpUni artwork. Each public page
 After updating logo artwork, run `npm ci --include=dev`, `npm run icons` and `npm run check`. Icon crops and campus labels are in `src/icon-artwork.json`. The generated images are committed so ordinary builds and the production server can use them directly.
 
 Google uses the homepage favicon for the hostname and chooses when it appears in search. [Google Search favicon documentation](https://developers.google.com/search/docs/appearance/favicon-in-search)
+
+### CloudFront campus trial
+
+The distribution request in `deploy/cloudfront-trial.json` uses the existing `getupuni.in` Lightsail origin over HTTPS. Public campus HTML advertises a five-minute shared cache lifetime. The distribution caches campus routes and public assets. Its default behavior disables caching and forwards the viewer host, cookies, and request headers for same-origin API and admin operations.
+
+AWS requires account verification before creating this distribution. Once approved, use the generated CloudFront hostname for public-page benchmarks. Before directing production visitors to CloudFront, attach a validated certificate and an alias for the viewer hostname, verify session and enquiry handling there, and check cache hits on the public pages. Keep the apex pointed at Lightsail while it is the configured origin. An apex cutover requires a separate origin hostname first.
