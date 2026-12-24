@@ -75,7 +75,9 @@ class EnquiryTests(unittest.TestCase):
             self.assertFalse(deliver(db, 'test-key', opener))
             prefs = dict(state='Punjab',city='Mohali',course='BBA',collegeId='amity-all',campusId='amity-mohali')
             self.assertEqual(self.client.patch('/api/enquiries/'+lead+'/preferences',json=prefs,headers=self.headers).status_code,200)
+            reply.read.return_value = b'{"accepted":true,"lead_id":"receiver-test","preference_revision":2}'
             self.assertTrue(deliver(db, 'test-key', opener))
+            self.assertEqual(payload()['preference_revision'], 2)
             self.assertEqual((payload()['external_id'],payload()['state'],payload()['course']),(lead,'Punjab','BBA'))
 
     def test_queue_backfills_only_missing_active_enquiries(self):

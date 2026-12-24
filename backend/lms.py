@@ -58,6 +58,8 @@ def deliver(db, key, opener):
     campaign = {'geu':'graphic_era', 'amity-all':'amity', 'imsUnison':'ims_unison'}.get(college, college.replace('-', '_').lower())
     payload = {k:row[k] for k in ('name','email','city','state','course')}
     payload.update(api_key=key, external_id=row['id'], mobile=row['phone'], source='DGG27', medium='DGG27', campaign=campaign+'1')
+    if row['revision'] > 1:
+        payload['preference_revision'] = row['revision']
     req = Request(ENDPOINT, data=json.dumps(payload).encode(), headers={'Content-Type':'application/json','Accept':'application/json','User-Agent':'GetUpUni-LMS/1.0 (+https://getupuni.in/contact)'}, method='POST')
     try:
         with opener.open(req, timeout=12) as response:
@@ -66,6 +68,8 @@ def deliver(db, key, opener):
             reply = json.loads(raw)
             if not isinstance(reply, dict) or reply.get('accepted') is not True or not reply.get('lead_id'):
                 raise ValueError('Missing LMS acknowledgement')
+            if row['revision'] > 1 and reply.get('preference_revision', 0) != row['revision']:
+                raise ValueError('Missing LMS preference acknowledgement')
     except (OSError, ValueError, http.client.HTTPException) as exc:
         reason = 'HTTP '+str(exc.code) if isinstance(exc,HTTPError) else type(exc).__name__
         delay = min(900, 5 * 2**min(row['attempts'],8))
