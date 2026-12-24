@@ -12,7 +12,7 @@ The private dashboard at `/admin` shows contact-only and completed enquiries. Us
 
 ## Local development
 
-The frontend requires Node.js 20 or newer and has no npm dependencies:
+The frontend build and preview use Node.js 20 or newer. Image preparation uses the optional Sharp development dependency.
 
 ```sh
 npm run dev
@@ -104,3 +104,12 @@ storage and transfer charges are additional to the existing instance charge.
 If the Lightsail static address changes, update the restricted bucket policy before
 switching traffic. S3 is an origin dependency; the installer validates the configuration
 and rolls back if activation checks fail. See `VALIDATION.md` for deployment evidence.
+
+
+## Favicons and shared links
+
+The homepage uses the orange arrow-U from the GetUpUni artwork. Each public page has a stable PNG favicon, a multi-size ICO, an Apple touch icon and a web manifest. College pages use institution emblems and Amity campus tabs include a short campus label. The college header and social image identify the page as provided via GetUpUni. Private admin pages and the missing-page response use the site icon.
+
+After updating logo artwork, run `npm ci --include=dev`, `npm run icons` and `npm run check`. Icon crops and campus labels are in `src/icon-artwork.json`. The generated images are committed so ordinary builds and the production server can use them directly.
+
+Google uses the homepage favicon for the hostname and chooses when it appears in search. [Google Search favicon documentation](https://developers.google.com/search/docs/appearance/favicon-in-search)

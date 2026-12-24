@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as scratch:
             if not file.is_file(): continue
             relative=file.relative_to(project/'dist').as_posix()
             archive.add(file,arcname=relative,recursive=False)
-            if file.suffix not in {'.css','.js','.html','.json','.svg','.xml','.txt'}: continue
+            if file.suffix not in {'.css','.js','.html','.json','.svg','.xml','.txt','.webmanifest'}: continue
             data=file.read_bytes()
             if len(data)<512: continue
             compressed=subprocess.run(['brotli','-q','7','-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
@@ -64,6 +64,8 @@ __MAPPING__
         @unsupported not method GET HEAD
         respond @unsupported 405
         header Cache-Control "public, max-age=0, must-revalidate"
+        @manifests path *.webmanifest
+        header @manifests Content-Type application/manifest+json
         @versioned path /assets/responsive/* /assets/app.*.js
         header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {

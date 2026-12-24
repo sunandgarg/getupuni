@@ -43,7 +43,6 @@ select.local-input { padding-right:32px; appearance:none; background-image:url("
 .local-nojs { padding:12px 20px;background:#fff4d6;text-align:center; }
 @media(max-width:767px) {
  .brand-logo { width:150px; }
- .brand-via { display:none; }
  .local-menu-button { display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;cursor:pointer; }
  .local-menu-button svg { width:18px;height:18px; }
  .brand-logo-small { width:76px; }
@@ -128,10 +127,11 @@ select.local-input { padding-right:32px; appearance:none; background-image:url("
  .planning-grid,.sources-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:767px) {
- body[data-route^="/lp/"] header .brand-via { display:flex;gap:0; }
- body[data-route^="/lp/"] header .brand-via>span:first-child { display:none; }
- body[data-route^="/lp/"] header .brand-logo-small { width:76px; }
- body[data-route^="/lp/"] header>div>div:first-child { gap:8px; }
+ body[data-route^="/lp/"] header .brand-via { display:inline-flex;gap:4px;align-items:center;white-space:nowrap; }
+ body[data-route^="/lp/"] header .brand-via>span:first-child { display:inline;font:500 11px/1 system-ui;color:#685e55; }
+ body[data-route^="/lp/"] header>div>div:first-child>span[aria-hidden="true"] { display:block;flex:0 0 1px;height:20px;background:#d7cec3; }
+ body[data-route^="/lp/"] header .brand-logo-small { width:clamp(55px,18vw,76px); }
+ body[data-route^="/lp/"] header>div>div:first-child { gap:clamp(4px,1.3vw,8px); }
  body[data-route^="/lp/"] header>div>div:first-child>img { max-width:100px; }
  .identity-strip { font-size:11px;padding:9px 16px; }
  .course-search { padding:18px; }
@@ -210,4 +210,10 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
 @media(max-width:700px){
   body[data-route^="/lp/"] main>section:first-child>picture>img{height:min(480px,100%)!important;object-position:center;opacity:.48}
   body[data-route^="/lp/"] main>section:first-child>.motif{display:none}
+}
+
+@media(max-width:374px){
+  body[data-route^="/lp/"] header>div:first-child{padding-inline:10px;gap:5px}
+  body[data-route^="/lp/"] header>div>div:first-child>img{max-width:76px}
+  body[data-route^="/lp/"] header>div>div:last-child{gap:5px}
 }

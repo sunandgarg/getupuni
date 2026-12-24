@@ -26,8 +26,52 @@ async function checkReference(url, origin) {
   if(fragment&&file.endsWith('.html'))assert.ok(body.toString().includes(`id="${fragment}"`),`${origin}: missing anchor ${url}`);
   references++;
 }
+const distinctIcons=new Set();
+const pngSignature=Buffer.from([137,80,78,71,13,10,26,10]);
+async function readPNG(url,width,height) {
+  const bytes=await readFile(path.join(output,url));
+  assert.ok(bytes.subarray(0,8).equals(pngSignature),url+' must be a PNG');
+  assert.equal(bytes.readUInt32BE(16),width,url+' width');
+  assert.equal(bytes.readUInt32BE(20),height,url+' height');
+  return bytes;
+}
+async function verifyIdentity(html,file) {
+  const link=(rel)=>html.match(new RegExp('<link\\b(?=[^>]*\\brel="'+rel+'")[^>]*\\bhref="([^"]+)"','i'))?.[1];
+  const favicon=link('icon'), shortcut=link('shortcut icon'), touch=link('apple-touch-icon'), manifestURL=link('manifest');
+  assert.ok(favicon&&shortcut&&touch&&manifestURL,file+' incomplete page identity');
+  const route=html.match(/<body\b[^>]*data-route="([^"]*)"/)?.[1]||'/';
+  const prefix=path.posix.dirname(favicon).replace(/^\/$/,'');
+  if(route==='/')assert.equal(favicon,'/favicon.png');
+  assert.equal(shortcut,prefix+'/favicon.ico');
+  const master=await readPNG(favicon,512,512);
+  distinctIcons.add(master.toString('base64'));
+  const ico=await readFile(path.join(output,shortcut));
+  assert.equal(ico.readUInt32LE(0),65536,shortcut+' ICO signature');
+  const sizes=new Set();
+  for(let i=0;i<ico.readUInt16LE(4);i++) {
+    const entry=6+16*i,width=ico[entry]||256,height=ico[entry+1]||256;
+    const bytes=ico.readUInt32LE(entry+8),offset=ico.readUInt32LE(entry+12);
+    assert.ok(offset+bytes<=ico.length && width===height,shortcut+' malformed ICO entry');
+    sizes.add(width);
+  }
+  for(const size of [16,32,48,64,256])assert.ok(sizes.has(size),shortcut+' missing frame '+size);
+  await readPNG(touch,180,180);
+  const manifest=JSON.parse(await readFile(path.join(output,manifestURL),'utf8'));
+  assert.equal(manifest.id,route);assert.equal(manifest.start_url,route);
+  for(const entry of manifest.icons) {
+    const [width,height]=entry.sizes.split('x').map(Number);
+    await readPNG(entry.src,width,height);
+  }
+  const social=html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  const card=new URL(social);assert.equal(card.origin,'https://'+config.domain);
+  assert.equal(card.pathname,prefix+'/share.png');
+  await readPNG(card.pathname,1200,630);
+  assert.ok(html.includes('<meta name="twitter:image" content="'+social+'"'));
+  if(route.startsWith('/lp/'))assert.match(html,/<a[^>]*class="brand-via"[^>]*>\s*<span>\s*via\s*<\/span>/i);
+}
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
   const html=await readFile(file,'utf8');
+  await verifyIdentity(html,file);
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
   assert.deepEqual(contacts.sort(), ['https://wa.me/'+config.contactPhone.slice(1),'tel:'+config.contactPhone].sort(), file+' unexpected contact destinations');
@@ -45,6 +89,9 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.ok(!/Step 1 of 2|Email \(optional\)|Nothing is sent or saved/i.test(html), `${file}: outdated enquiry copy`);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,`${file}: expected exactly one page heading`);
 }
+assert.equal(distinctIcons.size,count,'Every public page has a distinct visual icon.');
+const missingPage=await readFile(path.join(output,'404.html'),'utf8');
+assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
   const css=await readFile(file,'utf8');
   assert.ok(!/url\(["']?https?:/i.test(css),`${file}: remotely loaded stylesheet resource`);
@@ -64,3 +111,5 @@ for(const college of colleges) {
 assert.ok(departments >= 120);
 console.log(`PASS: ${count} pages; ${references} local resource/link references; ${colleges.length} colleges; ${departments} departments; ${courses} courses.`);
 console.log('PASS: authorized mobile contacts only; no reference branding, third-party tracking, video/audio embeds, or broken local assets.');
+
+console.log('PASS: '+distinctIcons.size+' unique favicon sets, ICO frames, Apple touch icons, manifests, social cards and college header identities.');
