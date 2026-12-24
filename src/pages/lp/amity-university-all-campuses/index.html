@@ -30,7 +30,7 @@
 <header class="sticky top-0 z-30 transition-[background-color,box-shadow,backdrop-filter] duration-300 bg-transparent bg-white">
 <div class="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 <div class="flex min-w-0 items-center gap-3">
-<img alt="Amity University — All Campuses" class="campus-wordmark" height="60" src="/assets/amity-noida-logo.png" width="180"/>
+<span class="campus-text-mark">AMITY<small>ALL CAMPUSES</small></span>
 <span aria-hidden="true" class="hidden h-6 w-px bg-line sm:block">
 </span>
 <a aria-label="{{BRAND}} home" class="brand-via" href="/" title="{{BRAND}}: admission guidance">
@@ -89,7 +89,6 @@
 <span>
             Enquiry form
            </span>
-
 </div>
 <h2 class="c-display mt-2 text-balance break-words text-[1.45rem] leading-[1.05] sm:text-[1.6rem]">Explore Amity campuses</h2>
 <p class="mt-1.5 hidden text-sm opacity-85 sm:block">Get course and admission guidance from {{BRAND}}. This is an independent enquiry service.</p>
@@ -101,7 +100,6 @@
 <div aria-hidden="true" class="mx-5 border-t-2 border-dashed border-line sm:mx-6">
 </div>
 <form action="#apply" aria-describedby="_R_6k55bsnpffb_-email-notice" class="px-5 pb-5 pt-4 sm:px-6 sm:pb-6" data-college="amity-all" data-enquiry="" method="post" novalidate="">
-
 <div aria-hidden="true" class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
 <label for="_R_6k55bsnpffb_-website">
             Website
@@ -146,7 +144,6 @@
 </div>
 </div>
 <label class="initial-consent"><input aria-required="true" name="contactConsent" required="" type="checkbox"/><span>I agree that {{BRAND}} may contact me by call or email about my enquiry. I have read the <a href="/privacy-policy">Privacy Policy</a>.</span></label><button class="press group relative flex h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-[var(--c-radius)] bg-ca px-5 text-[16px] font-semibold text-ca-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.15)] hover:brightness-[1.06] disabled:cursor-wait disabled:opacity-90" type="submit">Get admission guidance</button><p class="enquiry-legal" id="_R_6k55bsnpffb_-email-notice">Submitting saves your contact enquiry with {{BRAND}}. This does not reserve a university seat.</p>
-
 </div>
 <div class="field-msg" data-show="false" role="alert">
 <div>
@@ -180,15 +177,36 @@
 <div class="mt-12" data-reveal="true">
 <div class="grid gap-6 lg:grid-cols-[280px_1fr] lg:gap-10">
 <div aria-label="Departments" class="no-bar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0" role="tablist"><button aria-controls="program-panel" aria-selected="true" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-cp bg-cp text-cp-ink" role="tab">
-<span>Campus comparison</span>
-<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-white/20">8</span>
+<span>Noida campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-white/20">94</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Gurugram campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">72</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Jaipur campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">55</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Mumbai campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">65</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Gwalior campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">54</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Raipur campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">42</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Lucknow campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">68</span>
+</button><button aria-controls="program-panel" aria-selected="false" class="press flex shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-[var(--c-radius)] border px-4 py-3 text-left text-[14.5px] font-semibold lg:whitespace-normal border-line bg-card text-ink-2 hover:border-ink-3/50 hover:text-ink" role="tab">
+<span>Bengaluru campus</span>
+<span class="tnum rounded-full px-2 py-0.5 text-[12px] bg-paper-2 text-ink-3">46</span>
 </button></div>
 <div class="step-panel" data-dir="fwd" id="program-panel" role="tabpanel">
 <div class="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-<h3 class="c-display text-[1.6rem] text-cpt">Campus comparison</h3>
-<span class="text-[13px] text-ink-3 tnum">8 programmes</span>
+<h3 class="c-display text-[1.6rem] text-cpt">Noida campus</h3>
+<span class="text-[13px] text-ink-3 tnum">94 programmes</span>
 </div>
-<ul class="mt-2 grid gap-x-8 sm:grid-cols-2"><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Noida programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Gurugram programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Jaipur programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Mumbai programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Gwalior programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Raipur programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Lucknow programmes</li><li class="flex items-start gap-3 border-b border-line/70 py-3.5 text-[15px] leading-snug text-ink">Compare Bengaluru programmes</li></ul>
+<ul class="mt-2 grid gap-x-8 sm:grid-cols-2"><li>M.A. (Clinical Psychology) — Noida</li><li>B.Sc. (Clinical Psychology) (Honours/Honours with Research) — Noida</li><li>Bachelor of Physiotherapy — Noida</li><li>Bachelor of Pharmacy — Noida</li><li>B.A. - M.A. (Clinical Psychology) – Dual Degree — Noida</li><li>M.Sc. (Clinical Embryology) — Noida</li><li>M.Pharm (Industrial Pharmacy) — Noida</li><li>M.Pharm (Pharmaceutics) — Noida</li><li>M.Pharm (Pharmacology) — Noida</li><li>M.Pharm (Pharmaceutical Analysis) — Noida</li><li>B.Sc. (Medical Biotechnology) (Honours/Honours with Research) — Noida</li><li>Master of Public Health — Noida</li><li>B.Tech (Computer Science &amp; Engineering) — Noida</li><li>B.Tech Computer Science &amp; Engineering (Data Science) — Noida</li><li>B.Tech (Biotechnology) — Noida</li><li>B.Tech. (Artificial Intelligence) — Noida</li><li>B.Tech Computer Science &amp; Engineering  (Internet of Things and Cyber Security Including Block Chain Technology) — Noida</li><li>B.Tech (Bioinformatics) — Noida</li><li>B.Tech (Information Technology) — Noida</li><li>B.Tech (Aerospace Engineering) — Noida</li><li>M.Tech (Computer Science &amp; Engineering) — Noida</li><li>B.Tech (Mechanical Engineering) — Noida</li><li>B.Tech (Electronics &amp; Communication Engg.) — Noida</li><li>B.Tech (Food Technology) — Noida</li><li>MCA — Noida</li><li>BCA — Noida</li><li>M.Sc. (Cyber Forensic and Cyber Security) — Noida</li><li>M.Sc. (Artificial Intelligence &amp; Data Analytics) — Noida</li><li>M.Sc. (Data Science) — Noida</li><li>BCA (Honours/Honours with Research) — Noida</li><li>B.Sc. (Artificial Intelligence &amp; Data Science) (Honours/Honours with Research) — Noida</li><li>BCA + MCA (Dual Degree) — Noida</li><li>MCA (with specialization in Generative AI) — Noida</li><li>MCA (with specialization in Cyber Security) — Noida</li><li>MCA (with specialization in Data Science) — Noida</li><li>B.Sc. (Cyber Security) (Honours/Honours with Research) — Noida</li><li>B.A.,LL.B (Hons) — Noida</li><li>B.A. (Applied Psychology) (Honours/Honours with Research) — Noida</li><li>B.A. (Hons) - Applied Psychology — Noida</li><li>M.A. (Counselling Psychology) — Noida</li><li>B.Ed. — Noida</li><li>M.A. (Organisational Psychology) — Noida</li><li>B.A. LL.B — Noida</li><li>B.P. Ed. (Bachelor of Physical Education) — Noida</li><li>B.A. (Hons) - Political Science — Noida</li><li>M.A. (Applied Psychology) — Noida</li><li>Bachelor of Physical Education &amp; Sports — Noida</li><li>M.A. (Journalism &amp; Mass Communication) — Noida</li><li>BBA — Noida</li><li>MBA — Noida</li><li>BBA LL.B. (Hons) — Noida</li><li>B.Com. (Hons) — Noida</li><li>MBA (Finance) — Noida</li><li>MBA (Marketing &amp; Sales) — Noida</li><li>MBA (HR) — Noida</li><li>BBA (Business Intelligence &amp; Data Analytics) — Noida</li><li>BBA (International Business) — Noida</li><li>MBA (International Business) — Noida</li><li>MBA (Business Analytics) — Noida</li><li>MBA (Logistics &amp; Supply Chain Management) — Noida</li><li>B. Des. (Fashion Design) — Noida</li><li>Bachelor of Interior Design — Noida</li><li>B.Des. (User Experience Design) — Noida</li><li>BFA (Animation) — Noida</li><li>B. Des. (Product Design) — Noida</li><li>Bachelor of Architecture — Noida</li><li>B. Des. (Fashion Communication) — Noida</li><li>B.A. (Visual Effects, Animation &amp; Comics) — Noida</li><li>B.A. (Visual Effects, Animation &amp; Comics) (Honours/Honours with Research) — Noida</li><li>M.A. (Visual Effects, Animation &amp; Comics) — Noida</li><li>M. Design (Fashion &amp; Textiles) — Noida</li><li>B. Des. (Fashion Technology) — Noida</li><li>M.Sc. (Biotechnology) — Noida</li><li>B.Sc. (Forensic Sciences) (Honours/Honours with Research) — Noida</li><li>B.Sc. (Biotechnology) (Honours/Honours with Research) — Noida</li><li>B.Sc. (Hons) - Biotechnology — Noida</li><li>B.Sc. (Neurosciences) (Honours/Honours with Research) — Noida</li><li>M.Sc. (Forensic Sciences) — Noida</li><li>M.Sc. (Microbiology) — Noida</li><li>M.Sc. (Geographic Information System &amp; Remote Sensing) — Noida</li><li>B.Sc. (IT) — Noida</li><li>M.Sc. (Bioinformatics) — Noida</li><li>B.Sc. (Hons) Life Sciences — Noida</li><li>B.Sc. (Hons) - Microbiology — Noida</li><li>LLM (Criminal Law) — Noida</li><li>LLM (Intellectual Property) — Noida</li><li>LLM (Business Law) — Noida</li><li>LLM (Corporate Banking &amp; Insurance Law) — Noida</li><li>LLM (Constitutional Law) — Noida</li><li>LLM (Tax Law) — Noida</li><li>LLM (Family Law) — Noida</li><li>LLM (Cyber Law &amp; Cyber Security) — Noida</li><li>LLM (International Trade &amp; Economic Law) — Noida</li><li>LLM (Human Rights) — Noida</li></ul>
 <a class="press mt-6 inline-flex h-12 items-center gap-2 rounded-[var(--c-radius)] bg-ink px-5 text-[15px] font-semibold text-paper hover:bg-ink/85" href="#apply">Ask about courses and eligibility</a>
 </div>
 </div>

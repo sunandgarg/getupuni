@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, readdir, cp } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -9,6 +9,7 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', 
 export async function build() {
   const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
   if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain)) throw new Error('Set a brand and a valid domain in site.config.json.');
+  await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(path.join(root, 'public'), output, { recursive: true });
   let count = 0;

@@ -20,3 +20,4 @@ systemctl daemon-reload
 systemctl enable --now getupuni getupuni-maintenance.timer
 systemctl restart getupuni
 systemctl reload caddy
+curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --retry-max-time 20 -H "Host: getupuni.in" http://127.0.0.1:8000/api/health

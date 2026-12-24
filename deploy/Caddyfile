@@ -1,5 +1,8 @@
 {
     email info@getupuni.in
+    cert_issuer acme {
+        disable_tlsalpn_challenge
+    }
 }
 www.getupuni.in {
     redir https://getupuni.in{uri} permanent
