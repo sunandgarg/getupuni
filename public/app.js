@@ -137,7 +137,8 @@
         const available=tokens(entry.name+' '+entry.department);
         return words.every(word=>available.some(token=>token.startsWith(word)));
       }):entries[departmentIndex];
-      const size=mobile.matches?4:6;
+      const mobileSize = document.body.dataset.route === '/lp/amity-university' ? 2 : 4;
+      const size = mobile.matches ? mobileSize : 6;
       const last=Math.max(0,Math.ceil(matches.length/size)-1);
       page=Math.min(page,last);
       const start=expanded?0:page*size, end=expanded?matches.length:Math.min(matches.length,start+size);
@@ -386,6 +387,44 @@
       $('.planning-status',section).textContent=count===boxes.length?'Your checklist is complete. Confirm current details with the university before applying.':`${count} of ${boxes.length} planning steps checked. Your choices stay on this page only.`;
     }));
   });
+  if (document.body.dataset.route === '/lp/amity-university') {
+    const mobileLayout = matchMedia('(max-width: 700px)');
+    const sections = $$('#about, .campus-section.campus-dark, #campus, .planning-section, #faq');
+    sections.forEach((section, index) => {
+      const heading = $('h2', section);
+      const content = document.createElement('div');
+      content.id = 'amity-section-content-' + index;
+      while (heading.nextElementSibling) content.append(heading.nextElementSibling);
+      heading.after(content);
+      const label = heading.textContent.trim();
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.textContent = label;
+      toggle.className = 'amity-section-toggle';
+      toggle.setAttribute('aria-controls', content.id);
+      function show(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        content.hidden = !open;
+      }
+      function layout() {
+        if (mobileLayout.matches) {
+          heading.replaceChildren(toggle);
+          show(Boolean(section.id && location.hash === '#' + section.id));
+        } else {
+          heading.textContent = label;
+          show(true);
+        }
+      }
+      toggle.addEventListener('click', () => show(content.hidden));
+      if (section.id) $$('a[href="#' + section.id + '"]').forEach(link =>
+        link.addEventListener('click', () => show(true)));
+      window.addEventListener('hashchange', () => {
+        if (section.id && location.hash === '#' + section.id) show(true);
+      });
+      mobileLayout.addEventListener('change', layout);
+      layout();
+    });
+  }
   $$('[data-college-carousel]').forEach((rail, index) => {
     const cards = [...rail.children];
     rail.classList.add('college-carousel');
@@ -422,8 +461,10 @@
       return current;
     }
     buttons.forEach((button, i) => button.addEventListener('click', () => {
-      const next = Math.max(0, Math.min(cards.length - 1, sync() + (i ? 1 : -1)));
-      rail.scrollTo({left:position()[next],behavior:reduceMotion ? 'instant' : 'smooth'});
+      const offsets = position();
+      const next = i ? offsets.find(x => x > rail.scrollLeft + 2)
+                     : offsets.reverse().find(x => x < rail.scrollLeft - 2);
+      if (next !== undefined) rail.scrollTo({left:next,behavior:reduceMotion ? 'instant' : 'smooth'});
     }));
     rail.addEventListener('scroll', sync, {passive:true});
     new ResizeObserver(sync).observe(rail);

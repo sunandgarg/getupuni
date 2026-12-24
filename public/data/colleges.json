@@ -97,7 +97,7 @@
   {
     "id": "amity-all",
     "name": "Amity University",
-    "route": "/lp/amity-university-all-campuses"
+    "route": "/lp/amity-university"
   },
   {
     "id": "dsu",

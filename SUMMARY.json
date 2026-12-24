@@ -910,7 +910,7 @@
     },
     "amity-all": {
       "name": "Amity University",
-      "route": "/lp/amity-university-all-campuses",
+      "route": "/lp/amity-university",
       "cold": {
         "ttfb": {
           "median": 186,

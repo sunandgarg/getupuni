@@ -245,3 +245,22 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
  .college-carousel-nav button:disabled{opacity:.35}
  #placements .college-carousel-nav{padding:0 1rem 1rem}
 }
+
+.amity-mobile-enquiry{display:none}
+@media(max-width:700px){
+ body[data-route="/lp/amity-university"] main{--college-section-space:1.15rem}
+ body[data-route="/lp/amity-university"] main h2{font-size:1.65rem}
+ body[data-route="/lp/amity-university"] .amity-mobile-enquiry{display:inline-flex;align-items:center;gap:1rem;min-height:44px;margin-top:1rem;padding:.6rem 1rem;background:#ffce3d;color:#152c45;font-weight:700;border-radius:.55rem}
+ body[data-route="/lp/amity-university"]:has(.lead-dialog) main .rise-card{display:none}
+ body[data-route="/lp/amity-university"] .campus-choice-grid.college-carousel{grid-auto-columns:clamp(8.5rem,48%,12rem)}
+ body[data-route="/lp/amity-university"] .campus-choice img{height:5.2rem}
+ body[data-route="/lp/amity-university"] .campus-choice>div{padding:.55rem}
+ body[data-route="/lp/amity-university"] .campus-choice h3{font-size:1.05rem}
+ body[data-route="/lp/amity-university"] .campus-about-grid figure img{height:9.5rem}
+ body[data-route="/lp/amity-university"] .hero-value-list{margin-top:.75rem}
+ body[data-route="/lp/amity-university"] #programs .programme-panel{padding:.8rem}
+}
+
+.amity-section-toggle{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:44px;font:inherit;color:inherit;text-align:left;background:transparent;border:0;cursor:pointer}
+.amity-section-toggle::after{content:'+';flex:none;font:500 1.3rem/1 system-ui}
+.amity-section-toggle[aria-expanded=true]::after{content:'−'}

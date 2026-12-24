@@ -26,6 +26,11 @@ const server = http.createServer(async (req, res) => {
   }
   try {
     let url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (url.replace(/\/$/, '') === '/lp/amity-university-all-campuses') {
+      const query = new URL(req.url, 'http://localhost').search;
+      res.writeHead(308, { Location: '/lp/amity-university' + query });
+      return res.end();
+    }
     if (url.endsWith('/step-2')) url = url.slice(0, -7) || '/';
     let file = path.resolve(output, '.' + url);
     if (!file.startsWith(output + path.sep) && file !== output) throw new Error('Invalid path');

@@ -23,7 +23,7 @@ Both getupuni.in and www.getupuni.in serve these URLs over HTTPS. The homepage o
 | Amity University Raipur | https://www.getupuni.in/lp/amity-university-raipur |
 | Amity University Lucknow | https://www.getupuni.in/lp/amity-university-lucknow |
 | Amity University Bengaluru | https://www.getupuni.in/lp/amity-university-bengaluru |
-| Amity University | https://www.getupuni.in/lp/amity-university-all-campuses |
+| Amity University | https://www.getupuni.in/lp/amity-university |
 | Dayananda Sagar University | https://www.getupuni.in/lp/dayananda-sagar-university-bengaluru |
 | Apex University | https://www.getupuni.in/lp/apex-university-jaipur |
 | Amity University Mohali | https://www.getupuni.in/lp/amity-university-mohali |

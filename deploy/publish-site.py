@@ -52,6 +52,13 @@ getupuni.in, www.getupuni.in {
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
         -Server
     }
+    @old_amity path /lp/amity-university-all-campuses /lp/amity-university-all-campuses/
+    handle @old_amity {
+        route {
+            rewrite * /lp/amity-university
+            redir {uri} 308
+        }
+    }
     map {path} {public_cache} {
         ~^/lp/ "public, max-age=0, s-maxage=300, must-revalidate"
         default "public, max-age=0, must-revalidate"
