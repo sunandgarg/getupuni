@@ -153,3 +153,61 @@ select.local-input { padding-right:32px; appearance:none; background-image:url("
 /* Same-page admission enquiries, with a usable close action and keyboard focus. */
 .enquiry-modal-open{overflow:hidden}.lead-dialog{padding:0;border:0;border-radius:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 28px);margin:auto;overflow:auto;background:#fff;color:#17130e;box-shadow:0 30px 100px #05162c55;overscroll-behavior:contain}.lead-dialog::backdrop{background:#07192fba;backdrop-filter:blur(5px)}.lead-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:#fff;color:#173454;font-size:12px;font-weight:700;position:sticky;top:0;z-index:4}.lead-dialog-bar button{display:grid;place-items:center;min-width:36px;min-height:36px;font-size:26px;line-height:1;border:1px solid #17345420;border-radius:50%;cursor:pointer;background:#f6f7f9}.lead-dialog #apply{margin:0;width:100%;--notch-bg:#fff}.lead-dialog #apply>div{box-shadow:none;border-radius:0}.lead-dialog .lead-dialog-content{min-width:0}.enquiry-context{padding:12px 14px;margin-bottom:16px;background:#eef4fb;color:#163e6e;border-left:3px solid #f59a23;border-radius:5px;line-height:1.55;font-size:13px;overflow-wrap:anywhere}.course-name-action{cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}.course-name-action:hover{text-decoration:underline;text-underline-offset:3px}.course-name-action:focus-visible{outline:2px solid var(--c-primary,#173454);outline-offset:4px}.campus-choice:focus-visible{outline:3px solid #e58121;outline-offset:4px}.supplied-campus-image{object-fit:cover;object-position:center}.lead-dialog .local-success{padding:20px 4px}.campus-choice img{background:#e8edf3}.campus-wordmark.amity-generic{width:190px;height:auto;max-width:190px;max-height:54px;object-fit:contain}.admission-identity{font-size:12px;line-height:1.6;max-width:560px;opacity:.85;margin-top:18px}
 @media(max-width:640px){.lead-dialog{max-height:calc(100dvh - 16px);width:calc(100vw - 20px);border-radius:14px}.lead-dialog-bar{padding:8px 15px}.campus-wordmark.amity-generic{max-width:132px;max-height:38px}.lead-dialog .enquiry-context{font-size:12px}.lead-dialog .local-primary{min-height:48px}.lead-dialog input,.lead-dialog select{font-size:16px}}
+
+/* Campaign pages paint their first screen without waiting for fonts or reveal effects. */
+body[data-route^="/lp/"] .rise,body[data-route^="/lp/"] .rise-card,body[data-route^="/lp/"] .clip-in,body[data-route^="/lp/"] [data-reveal],body[data-route^="/lp/"] [data-reveal-line],body[data-route^="/lp/"] .step-panel{animation:none!important;opacity:1;transform:none;clip-path:none}
+body[data-route^="/lp/"]{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;--font-fraunces:Georgia;--font-sora:system-ui;--font-archivo:system-ui;--font-hanken-grotesk:system-ui;--font-unbounded:system-ui;--font-saira-condensed:system-ui;--font-instrument-serif:Georgia}
+.university-masthead{width:auto;height:42px;max-width:176px;object-fit:contain;object-position:left center}
+.institution-emblem{width:auto;height:49px;object-fit:contain;flex:none}
+.site-disclaimer{line-height:1.6;font-size:.87rem;max-width:85ch}
+.site-disclaimer strong{color:inherit}
+.home-card-enquiry{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.consent-choices{display:grid;gap:.55rem;margin:1rem 0}
+.consent-choices .initial-consent{margin:0;display:flex;align-items:flex-start;gap:.55rem;cursor:pointer;line-height:1.5}
+.consent-choices input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:#163b67}
+.consent-notice{font-size:.76rem;line-height:1.55;color:#463e37}
+.consent-notice a,.privacy-choices button{text-decoration:underline;text-underline-offset:2px}
+.privacy-choices{padding:1.2rem;border:1px solid #d7cec4;background:#fff;border-radius:.7rem;margin:1.3rem 0}
+.privacy-choices button{border:1px solid #b3a89a;min-height:44px;padding:.5rem .8rem;margin:.4rem .5rem .2rem 0;border-radius:.45rem;cursor:pointer}
+.contact-dock{display:none}
+.programme-panel{min-width:0;scroll-margin-top:100px}
+.programme-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 .9rem}
+.programme-heading h3{font-family:var(--c-face,Georgia,serif);color:var(--c-primary-text,#163b67);font-weight:650;font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.15}
+.programme-heading span{flex:none;font-size:.79rem;color:#504b45}
+.programme-cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;padding:0;margin:0;touch-action:pan-y}
+.programme-cards li{min-width:0;display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:.7rem;background:#fffdf9;border:1px solid #d8d0c4;border-radius:10px;padding:.85rem;box-shadow:0 2px 5px #281c0b08}
+.programme-name{width:100%;text-align:left;font-weight:650;font-size:.96rem;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}
+.programme-shortlist,.programme-pager button{min-height:44px;padding:.4rem .7rem;border:1px solid #cac4ba;border-radius:7px;background:#fff;color:var(--c-primary-text,#173964);cursor:pointer;font-size:.82rem;font-weight:650;line-height:1.2}
+.programme-shortlist[aria-pressed=true]{background:#e8f4e9;color:#175337}
+.programme-pager{display:flex;align-items:center;gap:.5rem;margin:.75rem 0}
+.programme-pager button[disabled]{opacity:.4;cursor:default}
+.programme-pager button:focus-visible,.programme-shortlist:focus-visible,.programme-name:focus-visible,.contact-dock a:focus-visible{outline:3px solid #e75a20;outline-offset:2px}
+.programme-pager [data-expand]{margin-left:auto}
+.programme-enquiry{color:var(--c-primary-text,#173964);display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.programme-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .contact-dock{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(calc(100% - 16px),530px);z-index:48;display:grid;grid-template-columns:.83fr 1.12fr 1.13fr;gap:6px;padding:6px;border-radius:21px;background:#292722;box-shadow:0 5px 23px #211e1840}
+  .contact-dock a{min-width:0;display:flex;align-items:center;justify-content:center;gap:.37em;min-height:46px;border-radius:15px;text-decoration:none;font:650 clamp(.81rem,3.6vw,1rem)/1 system-ui;white-space:nowrap}
+  .contact-dock svg{width:1.15em;height:1.15em;flex:none}
+  .dock-call{color:#fff;background:#45443f}.dock-chat{background:#24d366;color:#102414}.dock-enquire{background:#ffce0b;color:#211a03}
+  .dock-enquire span:last-child{font-size:1.2em}
+  .enquiry-modal-open .contact-dock{display:none}
+  .institution-emblem{height:43px}
+  .university-masthead{height:35px;max-width:min(29vw,135px)}
+  .programme-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .programme-cards li{padding:.67rem;gap:.4rem}
+  .programme-name{font-size:.86rem}
+  .programme-heading{gap:.4rem}
+  .programme-tabs{scrollbar-width:thin;scroll-snap-type:x proximity}
+  .programme-tabs [role=tab]{scroll-snap-align:start}
+  .programme-enquiry{font-size:.9rem}
+}
+@media(max-width:345px){.contact-dock{gap:4px}.dock-enquire span:last-child{display:none}.programme-cards li{padding:.55rem}}
+/* These universities publish reversed mastheads for use on a dark ground. */
+.university-masthead.masthead-reversed{background:#26233d;border-radius:4px;padding:5px 8px}
+body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:normal;filter:none}
+@media(max-width:700px){
+  body[data-route^="/lp/"] main>section:first-child>picture>img{height:min(480px,100%)!important;object-position:center;opacity:.48}
+  body[data-route^="/lp/"] main>section:first-child>.motif{display:none}
+}

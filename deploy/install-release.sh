@@ -7,6 +7,7 @@ chown -R root:root "$release"
 chmod -R u=rwX,go=rX "$release"
 /opt/getupuni/venv/bin/pip install --disable-pip-version-check -r "$release/backend/requirements.txt"
 caddy validate --config "$release/deploy/Caddyfile" --adapter caddyfile
+/usr/bin/python3 "$release/deploy/warm-cache.py" "$release/deploy/s3-current.json"
 previous_release="$(readlink -f /opt/getupuni/current || true)"
 previous_caddy="$(mktemp)"
 cp /etc/caddy/Caddyfile "$previous_caddy"
@@ -29,7 +30,9 @@ install -m 0644 "$release/deploy/getupuni.service" /etc/systemd/system/getupuni.
 install -m 0644 "$release/deploy/getupuni-maintenance.service" /etc/systemd/system/getupuni-maintenance.service
 install -m 0644 "$release/deploy/getupuni-maintenance.timer" /etc/systemd/system/getupuni-maintenance.timer
 install -m 0644 "$release/deploy/Caddyfile" /etc/caddy/Caddyfile
+install -m 0644 "$release/deploy/getupuni-cache.service" /etc/systemd/system/getupuni-cache.service
 systemctl daemon-reload
+systemctl enable getupuni-cache.service
 systemctl enable --now getupuni getupuni-maintenance.timer
 systemctl restart getupuni
 curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --retry-max-time 20 -H "Host: getupuni.in" http://127.0.0.1:8000/api/health

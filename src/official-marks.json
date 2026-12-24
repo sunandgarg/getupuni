@@ -1,0 +1,46 @@
+{
+  "geu": {
+    "asset": "/assets/geu-official.webp",
+    "source": "https://geu.ac.in/frontend/assets/images/geu-logo.webp"
+  },
+  "upes": {
+    "asset": "/assets/upes-official.svg",
+    "source": "https://www.upes.ac.in/assets/images/UPES-logo.svg"
+  },
+  "uttaranchal": {
+    "asset": "/assets/uttaranchal-official.webp",
+    "source": "https://uudoon.in/assets/images/UU-Logo-Naac-Nirf.webp"
+  },
+  "quantum": {
+    "asset": "/assets/quantum-official.svg",
+    "source": "https://quantumuniversity.edu.in/images/qu-logo.svg"
+  },
+  "imsUnison": {
+    "asset": "/assets/imsUnison-official.webp",
+    "source": "https://www.iuu.ac/images/logo/Ims_logo_new%20.webp"
+  },
+  "dbuu": {
+    "asset": "/assets/dbuu-official.webp",
+    "source": "https://www.dbuu.ac.in/assets/images/logo/devbhoomi-logo.webp"
+  },
+  "rit": {
+    "asset": "/assets/rit-official.png",
+    "source": "https://ritroorkee.com/wp-content/uploads/2023/12/rit-logo-for-website.png"
+  },
+  "niu": {
+    "asset": "/assets/niu-official.svg",
+    "source": "https://niu.edu.in/wp-content/uploads/2024/06/Asset-1-2.svg"
+  },
+  "iilm": {
+    "asset": "/assets/iilm-official.png",
+    "source": "https://iilm.edu/wp-content/uploads/2025/12/logo.png"
+  },
+  "dbs": {
+    "asset": "/assets/dbs-official.svg",
+    "source": "https://dgu.ac.in/assets/dgu_logo_svg2.svg"
+  },
+  "gniot": {
+    "asset": "/assets/gniot-official.webp",
+    "source": "https://www.gniotgroup.edu.in/img/gniot-logo-new-2026.webp?v=11"
+  }
+}

@@ -17,15 +17,14 @@ credential update, S3 website storage, deployment and Google Ads review.
 Credentials and personal lead data must never be included in this file or a public website artifact.
 
 
-## Remaining external prerequisites
+## December 24 mobile, consent and performance release
 
-- The supplied images are not Full HD originals. Higher resolution authorized source
-  images or vector logos are needed to improve actual source detail.
-- Google Ads approval is unconfirmed. Obtain branding/image permissions, verify the
-  inherited university claims and complete the relevant advertiser/account checks.
-  See GOOGLE_ADS_READINESS.md for the complete review.
-- The apex domain's old DNS answer remains cached on this connection. The www address
-  resolves to AWS and serves the updated website now. No DNS records remain to change.
+- [x] Homepage college cards navigate directly to their own destinations.
+- [x] UID and every college page use a university image in the header. DSU uses the supplied emblem.
+- [x] Mobile Call and WhatsApp use the configured number. Enquire and shortlisting retain the selected campus or course.
+- [x] A compact course grid supports paging, swipe, search and expansion.
+- [x] Versioned reply and partner permissions, withdrawal and partner-only export are implemented.
+- [x] The privacy, terms, disclaimer and fees policies are accessible without making an enquiry.
+- [x] Both public hostnames and the existing 1 GB Lightsail instance have been verified.
 
-The requested administrator credentials are stored privately, outside the repository.
-The live form saves an explicit first contact submission before requesting preferences.
+See `PERFORMANCE-AUDIT-REPORT.md` for the measured result and any remaining performance limits. Google Ads approval, permission to use third-party marks in advertising, actual partner agreements and messaging sender registration require operator or platform verification. The website does not confer these permissions.

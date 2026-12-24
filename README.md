@@ -2,13 +2,13 @@
 
 A reusable admissions frontend and enquiry backend for **https://getupuni.in**, served through one AWS Lightsail instance with website files stored in Amazon S3. Source is kept in the private GitHub repository `sunandgarg/getupuni`.
 
-The site includes the homepage, twenty-two college/campus pages and four supporting pages. New pages cover all eight requested Amity campuses, a combined Amity page, Dayananda Sagar University Bengaluru and Apex University Jaipur. The existing Graphic Era and other college pages remain available.
+The public site contains 28 college and campus landing pages, a searchable homepage and six supporting pages. The college directory opens each landing page directly. The combined Amity landing page accepts enquiries for all thirteen listed campuses.
 
 ## Enquiry flow
 
-The first form requires name, mobile number, email and affirmative contact consent. It has no step counter. Submission commits those details to SQLite before asking for state, city and course. The preferences update the same enquiry; leaving the page after the first submission retains the initial lead. Nothing is transmitted while typing. The combined Amity page also offers campus selection.
+The first submission saves name, mobile number, email and the selected college, campus or course. The reply option is preselected and the visitor explicitly chooses “Agree and request guidance”. Optional partner sharing and contact by call, email, SMS or WhatsApp has its own initially empty checkbox. The server stores its value, notice version and timestamps. Preferences for state, city and course update the same record after the initial save.
 
-Use `/admin` to view both contact-only and completed enquiries, filter by college/status and export CSV. Credentials are kept separately from this repository. CSV export is limited to the most recent ten thousand matching records. Student details and credentials are never part of the static frontend or source repository.
+The private dashboard at `/admin` shows contact-only and completed enquiries. Use the internal CSV for authorized operations. The separate partner CSV includes active partner opt-ins and can be filtered by college and status. A student can withdraw partner or all contact permission at `/privacy-policy#choices` in the original session. Staff can record verified requests from other sessions in the individual enquiry details. When a partner has already received a lead, the operator maintains a recipient record and passes withdrawals to that partner. This application does not automatically send calls, SMS, WhatsApp messages or partner exports.
 
 ## Local development
 
@@ -40,18 +40,18 @@ npm run check
 - AWS region: Mumbai (`ap-south-1`). Instance: `getupuni-web-1gb`.
 - Plan: Linux `micro_3_1`, one GB RAM, public IPv4, forty GB disk; US$7/month base price before tax and extras.
 - Static IP: `52.66.28.228`. Hostinger remains the authoritative DNS provider.
-- Caddy terminates HTTPS, retrieves website files from the restricted S3 origin and proxies the backend on loopback. No website images are needed on the active Lightsail release.
+- Caddy serves the S3 release from a read-only public-file cache in RAM, with precompressed Brotli and gzip. A cache miss falls back to private S3 over HTTPS. API and admin routes go directly to Gunicorn and are marked no-store.
 - Gunicorn runs as an unprivileged service with one worker and four threads. SQLite uses WAL and a private data directory.
 - Persistent database: `/var/lib/getupuni/leads.sqlite3`. Environment: `/etc/getupuni.env`, root-readable only.
 - `getupuni.service` restarts automatically. `getupuni-maintenance.timer` runs daily backups and retention.
 - Enquiries expire after ninety days without an update. Seven days of local backups are retained. These backups are on the same instance and do not protect against complete instance loss; independent backup storage is not configured.
 - SSH is restricted by the Lightsail firewall to the deployment connection's address. Web ports are public. No managed database, CDN or load balancer is provisioned.
 
-Build locally with `node scripts/check.mjs`, publish the static site with `python3 deploy/publish-site.py --profile YOUR_PROFILE`, then package `backend`, `public/data`, `deploy` and `dist/404.html` and upload the release archive. `deploy/bootstrap.sh` prepares a fresh Ubuntu server; `deploy/install-release.sh` installs a release and restarts services. The production environment file must be supplied separately. Keep the deployment SSH key private. Do not rerun bootstrap for a routine content update.
+Build locally with `node scripts/check.mjs`, make the AWS CLI and Brotli CLI available, publish the static site with `python3 deploy/publish-site.py --profile YOUR_PROFILE`, then package `backend`, `public/data`, `deploy` and `dist/404.html` and upload the release archive. `deploy/bootstrap.sh` prepares a fresh Ubuntu server; `deploy/install-release.sh` installs a release and restarts services. The production environment file must be supplied separately. Keep the deployment SSH key private. Do not rerun bootstrap for a routine content update.
 
 ## Brand configuration
 
-`site.config.json` controls brand, legal name, domain, logo and support email. Page templates use shared tokens. The supplied GetUpUni logo remains intact and is framed using CSS. Phone and WhatsApp contact numbers are not published. Student mobile input remains part of the enquiry form.
+`site.config.json` sets the brand, operator, domain, logo, support email and contact number. The mobile contact dock uses `contactPhone` for both Call and WhatsApp. Enquire opens the on-site form. Branded source images are preserved alongside responsive renditions.
 
 The present backend serves GetUpUni. Additional brands can use the same server and application, but must receive explicit host/tenant configuration, privacy information and routing before launch; simply copying the files does not establish tenant isolation.
 
@@ -83,14 +83,13 @@ same-page lead dialog. Shortlisting requires an explicit contact submission befo
 is shown as saved. The selected campus and course are stored with the initial contact
 record, even when the visitor leaves before adding their state and city. No contact
 details are sent while the visitor merely types. Legal, contact and informational
-navigation remains usable. There are no outgoing website links or phone contact links.
+navigation remains usable. The mobile dock offers the configured telephone and WhatsApp destinations. College navigation and policies stay on this website.
 
 ## S3 website storage
 
 The bucket and active release are recorded in `deploy/s3-current.json`. All built HTML,
 images, logos, fonts, styles, scripts and public data are stored beneath the versioned
-`site/RELEASE/` prefix. The Lightsail server requests these objects over HTTPS; the
-browser remains on getupuni.in. All four S3 Block Public Access controls are enabled.
+`site/RELEASE/` prefix. Lightsail verifies the S3 recovery bundle at deployment and boot, then serves its public files from `/run/getupuni-site`. Cache misses are read from the same S3 release over HTTPS. All four S3 Block Public Access controls are enabled.
 A narrowly scoped bucket policy permits read-only access to `site/*` from the
 Lightsail static address only. Anonymous requests from other addresses are denied.
 No persistent S3 access key is installed on the server. Cookies, authorization,

@@ -1,7 +1,7 @@
 """Upload the complete static site and generate its Lightsail S3 origin configuration."""
 from pathlib import Path
 from datetime import datetime, timezone
-import json, subprocess, argparse
+import json, subprocess, argparse, gzip, hashlib, io, tarfile, tempfile
 
 project=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
@@ -11,6 +11,25 @@ config=json.loads((project/'deploy/s3-current.json').read_text());bucket=config[
 aws=['aws','--region',config['region']]+(['--profile',args.profile] if args.profile else [])
 if not (project/'dist/index.html').is_file():raise SystemExit('Run node scripts/check.mjs first.')
 subprocess.run([*aws,'s3','sync',str(project/'dist'),f's3://{bucket}/site/{release}/','--only-show-errors','--cache-control','public, max-age=0, must-revalidate'],check=True)
+# Store an additional compact snapshot for a cold start of the private RAM cache.
+# Only the same public directory that was uploaded above belongs in this archive.
+with tempfile.TemporaryDirectory() as scratch:
+    bundle=Path(scratch)/'site.tar.gz'
+    with tarfile.open(bundle,'w:gz',compresslevel=1) as archive:
+        for file in sorted((project/'dist').rglob('*')):
+            if not file.is_file(): continue
+            relative=file.relative_to(project/'dist').as_posix()
+            archive.add(file,arcname=relative,recursive=False)
+            if file.suffix not in {'.css','.js','.html','.json','.svg','.xml','.txt'}: continue
+            data=file.read_bytes()
+            if len(data)<512: continue
+            compressed=subprocess.run(['brotli','-q','7','-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
+            for suffix, blob in [('br',compressed),('gz',gzip.compress(data,compresslevel=6,mtime=0))]:
+                entry=tarfile.TarInfo(relative+'.'+suffix)
+                entry.size=len(blob)
+                archive.addfile(entry,io.BytesIO(blob))
+    cache_hash=hashlib.sha256(bundle.read_bytes()).hexdigest()
+    subprocess.run([*aws,'s3','cp',str(bundle),f's3://{bucket}/site/_cache/{release}.tar.gz','--only-show-errors'],check=True)
 mapping=[]
 for path in sorted((project/'dist').rglob('index.html')):
  relative='/'+path.relative_to(project/'dist').as_posix();route=relative.removesuffix('/index.html') or '/'
@@ -44,28 +63,42 @@ __MAPPING__
         header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         @unsupported not method GET HEAD
         respond @unsupported 405
+        header Cache-Control "public, max-age=0, must-revalidate"
+        @versioned path /assets/responsive/* /assets/app.*.js
+        header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {
-            rewrite * /site/__RELEASE__{site_object}?
-            reverse_proxy https://__ORIGIN__ {
-                header_up Host __ORIGIN__
-                header_up -Cookie
-                header_up -Authorization
-                header_up -X-CSRF-Token
-                header_up -Referer
-                header_up -Origin
-                header_up -X-Forwarded-For
-                header_up -X-Forwarded-Host
-                header_down -Server
-                header_down -X-Amz-Request-Id
-                header_down -X-Amz-Id-2
-                header_down -X-Amz-Version-Id
-                header_down -X-Amz-Server-Side-Encryption
-                @missing status 403 404
-                handle_response @missing {
-                    root * /opt/getupuni/current/dist
-                    rewrite * /404.html
-                    file_server {
-                        status 404
+            root * /run/getupuni-site/__RELEASE__
+            @cached file {site_object}
+            handle @cached {
+                rewrite * {site_object}
+                file_server {
+                    precompressed br gzip
+                    disable_canonical_uris
+                }
+            }
+            handle {
+                rewrite * /site/__RELEASE__{site_object}?
+                reverse_proxy https://__ORIGIN__ {
+                    header_up Host __ORIGIN__
+                    header_up -Cookie
+                    header_up -Authorization
+                    header_up -X-CSRF-Token
+                    header_up -Referer
+                    header_up -Origin
+                    header_up -X-Forwarded-For
+                    header_up -X-Forwarded-Host
+                    header_down -Server
+                    header_down -X-Amz-Request-Id
+                    header_down -X-Amz-Id-2
+                    header_down -X-Amz-Version-Id
+                    header_down -X-Amz-Server-Side-Encryption
+                    @missing status 403 404
+                    handle_response @missing {
+                        root * /opt/getupuni/current/dist
+                        rewrite * /404.html
+                        file_server {
+                            status 404
+                        }
                     }
                 }
             }
@@ -77,6 +110,6 @@ __MAPPING__
 }
 '''.replace('__MAPPING__','\n'.join(mapping)).replace('__RELEASE__',release).replace('__ORIGIN__',origin)
 (project/'deploy/Caddyfile').write_text(caddy)
-record={**config,'release':release,'files':sum(p.is_file() for p in (project/'dist').rglob('*'))}
+record={**config,'cache_sha256':cache_hash,'release':release,'files':sum(p.is_file() for p in (project/'dist').rglob('*'))}
 (project/'deploy/s3-current.json').write_text(json.dumps(record,indent=2)+'\n')
 print('Uploaded',record['files'],'static files to the restricted S3 release',release)

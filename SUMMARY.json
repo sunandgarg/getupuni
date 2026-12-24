@@ -1,0 +1,1401 @@
+{
+  "release": "20261224T141202Z",
+  "date": "2026-12-24T14:11:34.212Z",
+  "source": "Chrome lab measurements from one workstation to AWS Mumbai, mobile viewport, native connection",
+  "browser": "Chrome/159.0.8154.113",
+  "viewport": "390 x 844 CSS pixels, DPR 2",
+  "units": "milliseconds",
+  "domains_verified": [
+    "getupuni.in",
+    "www.getupuni.in"
+  ],
+  "cold_samples": 84,
+  "cold_both_under_500_ms": 84,
+  "all_samples": {
+    "ttfb": {
+      "median": 131,
+      "min": 106,
+      "max": 229
+    },
+    "fcp": {
+      "median": 234,
+      "min": 156,
+      "max": 372
+    },
+    "lcp": {
+      "median": 300,
+      "min": 224,
+      "max": 436
+    },
+    "load": {
+      "median": 283,
+      "min": 212,
+      "max": 431
+    }
+  },
+  "pages": {
+    "geu": {
+      "name": "Graphic Era University",
+      "route": "/lp/graphic-era-university-dehradun",
+      "cold": {
+        "ttfb": {
+          "median": 116,
+          "min": 110,
+          "max": 180
+        },
+        "fcp": {
+          "median": 264,
+          "min": 196,
+          "max": 280
+        },
+        "lcp": {
+          "median": 284,
+          "min": 280,
+          "max": 388
+        },
+        "load": {
+          "median": 238,
+          "min": 228,
+          "max": 306
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 110,
+          "fcp": 280,
+          "lcp": 280,
+          "load": 238
+        },
+        {
+          "ttfb": 116,
+          "fcp": 196,
+          "lcp": 284,
+          "load": 228
+        },
+        {
+          "ttfb": 180,
+          "fcp": 264,
+          "lcp": 388,
+          "load": 306
+        }
+      ]
+    },
+    "upes": {
+      "name": "University of Petroleum and Energy Studies",
+      "route": "/lp/upes-dehradun",
+      "cold": {
+        "ttfb": {
+          "median": 114,
+          "min": 109,
+          "max": 181
+        },
+        "fcp": {
+          "median": 164,
+          "min": 164,
+          "max": 244
+        },
+        "lcp": {
+          "median": 288,
+          "min": 276,
+          "max": 332
+        },
+        "load": {
+          "median": 269,
+          "min": 255,
+          "max": 313
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 114,
+          "fcp": 164,
+          "lcp": 288,
+          "load": 269
+        },
+        {
+          "ttfb": 181,
+          "fcp": 244,
+          "lcp": 332,
+          "load": 313
+        },
+        {
+          "ttfb": 109,
+          "fcp": 164,
+          "lcp": 276,
+          "load": 255
+        }
+      ]
+    },
+    "uttaranchal": {
+      "name": "Uttaranchal University",
+      "route": "/lp/uttaranchal-university-uit-dehradun",
+      "cold": {
+        "ttfb": {
+          "median": 175,
+          "min": 164,
+          "max": 205
+        },
+        "fcp": {
+          "median": 244,
+          "min": 240,
+          "max": 288
+        },
+        "lcp": {
+          "median": 316,
+          "min": 308,
+          "max": 348
+        },
+        "load": {
+          "median": 302,
+          "min": 273,
+          "max": 336
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 205,
+          "fcp": 288,
+          "lcp": 348,
+          "load": 336
+        },
+        {
+          "ttfb": 175,
+          "fcp": 244,
+          "lcp": 316,
+          "load": 302
+        },
+        {
+          "ttfb": 164,
+          "fcp": 240,
+          "lcp": 308,
+          "load": 273
+        }
+      ]
+    },
+    "dbs": {
+      "name": "DBS Global University",
+      "route": "/lp/dbs-doon-business-school-dehradun",
+      "cold": {
+        "ttfb": {
+          "median": 179,
+          "min": 110,
+          "max": 192
+        },
+        "fcp": {
+          "median": 236,
+          "min": 168,
+          "max": 244
+        },
+        "lcp": {
+          "median": 332,
+          "min": 312,
+          "max": 336
+        },
+        "load": {
+          "median": 305,
+          "min": 297,
+          "max": 324
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 179,
+          "fcp": 236,
+          "lcp": 312,
+          "load": 297
+        },
+        {
+          "ttfb": 110,
+          "fcp": 168,
+          "lcp": 336,
+          "load": 324
+        },
+        {
+          "ttfb": 192,
+          "fcp": 244,
+          "lcp": 332,
+          "load": 305
+        }
+      ]
+    },
+    "quantum": {
+      "name": "Quantum University",
+      "route": "/lp/quantum",
+      "cold": {
+        "ttfb": {
+          "median": 193,
+          "min": 113,
+          "max": 194
+        },
+        "fcp": {
+          "median": 260,
+          "min": 164,
+          "max": 272
+        },
+        "lcp": {
+          "median": 316,
+          "min": 236,
+          "max": 324
+        },
+        "load": {
+          "median": 307,
+          "min": 224,
+          "max": 313
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 194,
+          "fcp": 260,
+          "lcp": 316,
+          "load": 307
+        },
+        {
+          "ttfb": 113,
+          "fcp": 164,
+          "lcp": 236,
+          "load": 224
+        },
+        {
+          "ttfb": 193,
+          "fcp": 272,
+          "lcp": 324,
+          "load": 313
+        }
+      ]
+    },
+    "imsUnison": {
+      "name": "IMS Unison University",
+      "route": "/lp/ims-unison-university-dehradun",
+      "cold": {
+        "ttfb": {
+          "median": 109,
+          "min": 109,
+          "max": 114
+        },
+        "fcp": {
+          "median": 320,
+          "min": 248,
+          "max": 332
+        },
+        "lcp": {
+          "median": 320,
+          "min": 248,
+          "max": 332
+        },
+        "load": {
+          "median": 238,
+          "min": 234,
+          "max": 318
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 109,
+          "fcp": 320,
+          "lcp": 320,
+          "load": 238
+        },
+        {
+          "ttfb": 109,
+          "fcp": 248,
+          "lcp": 248,
+          "load": 234
+        },
+        {
+          "ttfb": 114,
+          "fcp": 332,
+          "lcp": 332,
+          "load": 318
+        }
+      ]
+    },
+    "dbuu": {
+      "name": "Dev Bhoomi Uttarakhand University",
+      "route": "/lp/dev-bhoomi-uttarakhand-university-dehradun",
+      "cold": {
+        "ttfb": {
+          "median": 133,
+          "min": 126,
+          "max": 174
+        },
+        "fcp": {
+          "median": 196,
+          "min": 188,
+          "max": 232
+        },
+        "lcp": {
+          "median": 248,
+          "min": 244,
+          "max": 304
+        },
+        "load": {
+          "median": 243,
+          "min": 235,
+          "max": 291
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 133,
+          "fcp": 196,
+          "lcp": 244,
+          "load": 243
+        },
+        {
+          "ttfb": 174,
+          "fcp": 232,
+          "lcp": 304,
+          "load": 291
+        },
+        {
+          "ttfb": 126,
+          "fcp": 188,
+          "lcp": 248,
+          "load": 235
+        }
+      ]
+    },
+    "rit": {
+      "name": "Roorkee Institute of Technology",
+      "route": "/lp/roorkee-institute-of-technology-roorkee",
+      "cold": {
+        "ttfb": {
+          "median": 114,
+          "min": 113,
+          "max": 207
+        },
+        "fcp": {
+          "median": 240,
+          "min": 192,
+          "max": 344
+        },
+        "lcp": {
+          "median": 256,
+          "min": 240,
+          "max": 344
+        },
+        "load": {
+          "median": 242,
+          "min": 223,
+          "max": 330
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 113,
+          "fcp": 192,
+          "lcp": 256,
+          "load": 242
+        },
+        {
+          "ttfb": 207,
+          "fcp": 344,
+          "lcp": 344,
+          "load": 330
+        },
+        {
+          "ttfb": 114,
+          "fcp": 240,
+          "lcp": 240,
+          "load": 223
+        }
+      ]
+    },
+    "niu": {
+      "name": "Noida International University",
+      "route": "/lp/noida-international-university",
+      "cold": {
+        "ttfb": {
+          "median": 195,
+          "min": 157,
+          "max": 206
+        },
+        "fcp": {
+          "median": 248,
+          "min": 208,
+          "max": 260
+        },
+        "lcp": {
+          "median": 336,
+          "min": 292,
+          "max": 344
+        },
+        "load": {
+          "median": 323,
+          "min": 279,
+          "max": 329
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 195,
+          "fcp": 248,
+          "lcp": 336,
+          "load": 323
+        },
+        {
+          "ttfb": 206,
+          "fcp": 260,
+          "lcp": 344,
+          "load": 329
+        },
+        {
+          "ttfb": 157,
+          "fcp": 208,
+          "lcp": 292,
+          "load": 279
+        }
+      ]
+    },
+    "gniot": {
+      "name": "Greater Noida Institute of Technology",
+      "route": "/lp/gniot-greater-noida",
+      "cold": {
+        "ttfb": {
+          "median": 172,
+          "min": 109,
+          "max": 178
+        },
+        "fcp": {
+          "median": 244,
+          "min": 228,
+          "max": 316
+        },
+        "lcp": {
+          "median": 316,
+          "min": 308,
+          "max": 328
+        },
+        "load": {
+          "median": 302,
+          "min": 293,
+          "max": 313
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 178,
+          "fcp": 244,
+          "lcp": 328,
+          "load": 313
+        },
+        {
+          "ttfb": 109,
+          "fcp": 316,
+          "lcp": 316,
+          "load": 302
+        },
+        {
+          "ttfb": 172,
+          "fcp": 228,
+          "lcp": 308,
+          "load": 293
+        }
+      ]
+    },
+    "iilm": {
+      "name": "IILM University",
+      "route": "/lp/iilm-university-gurugram",
+      "cold": {
+        "ttfb": {
+          "median": 114,
+          "min": 109,
+          "max": 116
+        },
+        "fcp": {
+          "median": 252,
+          "min": 172,
+          "max": 264
+        },
+        "lcp": {
+          "median": 300,
+          "min": 248,
+          "max": 324
+        },
+        "load": {
+          "median": 305,
+          "min": 233,
+          "max": 319
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 116,
+          "fcp": 264,
+          "lcp": 300,
+          "load": 319
+        },
+        {
+          "ttfb": 114,
+          "fcp": 172,
+          "lcp": 248,
+          "load": 233
+        },
+        {
+          "ttfb": 109,
+          "fcp": 252,
+          "lcp": 324,
+          "load": 305
+        }
+      ]
+    },
+    "amity-noida": {
+      "name": "Amity University Noida",
+      "route": "/lp/amity-university-noida",
+      "cold": {
+        "ttfb": {
+          "median": 108,
+          "min": 107,
+          "max": 129
+        },
+        "fcp": {
+          "median": 168,
+          "min": 160,
+          "max": 192
+        },
+        "lcp": {
+          "median": 240,
+          "min": 228,
+          "max": 304
+        },
+        "load": {
+          "median": 289,
+          "min": 215,
+          "max": 302
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 108,
+          "fcp": 168,
+          "lcp": 304,
+          "load": 289
+        },
+        {
+          "ttfb": 107,
+          "fcp": 160,
+          "lcp": 228,
+          "load": 215
+        },
+        {
+          "ttfb": 129,
+          "fcp": 192,
+          "lcp": 240,
+          "load": 302
+        }
+      ]
+    },
+    "amity-gurugram": {
+      "name": "Amity University Gurugram",
+      "route": "/lp/amity-university-gurugram",
+      "cold": {
+        "ttfb": {
+          "median": 113,
+          "min": 113,
+          "max": 166
+        },
+        "fcp": {
+          "median": 180,
+          "min": 172,
+          "max": 224
+        },
+        "lcp": {
+          "median": 232,
+          "min": 232,
+          "max": 288
+        },
+        "load": {
+          "median": 220,
+          "min": 218,
+          "max": 276
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 113,
+          "fcp": 180,
+          "lcp": 232,
+          "load": 218
+        },
+        {
+          "ttfb": 166,
+          "fcp": 224,
+          "lcp": 288,
+          "load": 276
+        },
+        {
+          "ttfb": 113,
+          "fcp": 172,
+          "lcp": 232,
+          "load": 220
+        }
+      ]
+    },
+    "amity-jaipur": {
+      "name": "Amity University Jaipur",
+      "route": "/lp/amity-university-jaipur",
+      "cold": {
+        "ttfb": {
+          "median": 119,
+          "min": 107,
+          "max": 229
+        },
+        "fcp": {
+          "median": 176,
+          "min": 164,
+          "max": 280
+        },
+        "lcp": {
+          "median": 240,
+          "min": 228,
+          "max": 348
+        },
+        "load": {
+          "median": 228,
+          "min": 214,
+          "max": 335
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 119,
+          "fcp": 176,
+          "lcp": 240,
+          "load": 228
+        },
+        {
+          "ttfb": 229,
+          "fcp": 280,
+          "lcp": 348,
+          "load": 335
+        },
+        {
+          "ttfb": 107,
+          "fcp": 164,
+          "lcp": 228,
+          "load": 214
+        }
+      ]
+    },
+    "amity-mumbai": {
+      "name": "Amity University Mumbai",
+      "route": "/lp/amity-university-mumbai",
+      "cold": {
+        "ttfb": {
+          "median": 216,
+          "min": 192,
+          "max": 220
+        },
+        "fcp": {
+          "median": 276,
+          "min": 260,
+          "max": 284
+        },
+        "lcp": {
+          "median": 344,
+          "min": 312,
+          "max": 368
+        },
+        "load": {
+          "median": 332,
+          "min": 299,
+          "max": 350
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 192,
+          "fcp": 260,
+          "lcp": 312,
+          "load": 299
+        },
+        {
+          "ttfb": 220,
+          "fcp": 284,
+          "lcp": 368,
+          "load": 350
+        },
+        {
+          "ttfb": 216,
+          "fcp": 276,
+          "lcp": 344,
+          "load": 332
+        }
+      ]
+    },
+    "amity-gwalior": {
+      "name": "Amity University Gwalior",
+      "route": "/lp/amity-university-gwalior",
+      "cold": {
+        "ttfb": {
+          "median": 117,
+          "min": 113,
+          "max": 187
+        },
+        "fcp": {
+          "median": 256,
+          "min": 252,
+          "max": 272
+        },
+        "lcp": {
+          "median": 324,
+          "min": 304,
+          "max": 332
+        },
+        "load": {
+          "median": 311,
+          "min": 292,
+          "max": 318
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 117,
+          "fcp": 272,
+          "lcp": 332,
+          "load": 318
+        },
+        {
+          "ttfb": 113,
+          "fcp": 256,
+          "lcp": 324,
+          "load": 311
+        },
+        {
+          "ttfb": 187,
+          "fcp": 252,
+          "lcp": 304,
+          "load": 292
+        }
+      ]
+    },
+    "amity-raipur": {
+      "name": "Amity University Raipur",
+      "route": "/lp/amity-university-raipur",
+      "cold": {
+        "ttfb": {
+          "median": 108,
+          "min": 106,
+          "max": 109
+        },
+        "fcp": {
+          "median": 164,
+          "min": 156,
+          "max": 240
+        },
+        "lcp": {
+          "median": 228,
+          "min": 224,
+          "max": 292
+        },
+        "load": {
+          "median": 278,
+          "min": 217,
+          "max": 279
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 106,
+          "fcp": 156,
+          "lcp": 224,
+          "load": 278
+        },
+        {
+          "ttfb": 108,
+          "fcp": 164,
+          "lcp": 228,
+          "load": 217
+        },
+        {
+          "ttfb": 109,
+          "fcp": 240,
+          "lcp": 292,
+          "load": 279
+        }
+      ]
+    },
+    "amity-lucknow": {
+      "name": "Amity University Lucknow",
+      "route": "/lp/amity-university-lucknow",
+      "cold": {
+        "ttfb": {
+          "median": 109,
+          "min": 107,
+          "max": 110
+        },
+        "fcp": {
+          "median": 164,
+          "min": 156,
+          "max": 164
+        },
+        "lcp": {
+          "median": 228,
+          "min": 228,
+          "max": 248
+        },
+        "load": {
+          "median": 215,
+          "min": 213,
+          "max": 216
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 109,
+          "fcp": 164,
+          "lcp": 228,
+          "load": 215
+        },
+        {
+          "ttfb": 107,
+          "fcp": 156,
+          "lcp": 248,
+          "load": 213
+        },
+        {
+          "ttfb": 110,
+          "fcp": 164,
+          "lcp": 228,
+          "load": 216
+        }
+      ]
+    },
+    "amity-bengaluru": {
+      "name": "Amity University Bengaluru",
+      "route": "/lp/amity-university-bengaluru",
+      "cold": {
+        "ttfb": {
+          "median": 117,
+          "min": 110,
+          "max": 142
+        },
+        "fcp": {
+          "median": 168,
+          "min": 164,
+          "max": 196
+        },
+        "lcp": {
+          "median": 232,
+          "min": 228,
+          "max": 272
+        },
+        "load": {
+          "median": 218,
+          "min": 215,
+          "max": 256
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 110,
+          "fcp": 164,
+          "lcp": 228,
+          "load": 215
+        },
+        {
+          "ttfb": 142,
+          "fcp": 196,
+          "lcp": 272,
+          "load": 256
+        },
+        {
+          "ttfb": 117,
+          "fcp": 168,
+          "lcp": 232,
+          "load": 218
+        }
+      ]
+    },
+    "amity-all": {
+      "name": "Amity University",
+      "route": "/lp/amity-university-all-campuses",
+      "cold": {
+        "ttfb": {
+          "median": 186,
+          "min": 156,
+          "max": 195
+        },
+        "fcp": {
+          "median": 236,
+          "min": 220,
+          "max": 260
+        },
+        "lcp": {
+          "median": 312,
+          "min": 288,
+          "max": 320
+        },
+        "load": {
+          "median": 292,
+          "min": 272,
+          "max": 304
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 186,
+          "fcp": 236,
+          "lcp": 312,
+          "load": 292
+        },
+        {
+          "ttfb": 195,
+          "fcp": 260,
+          "lcp": 320,
+          "load": 304
+        },
+        {
+          "ttfb": 156,
+          "fcp": 220,
+          "lcp": 288,
+          "load": 272
+        }
+      ]
+    },
+    "dsu": {
+      "name": "Dayananda Sagar University",
+      "route": "/lp/dayananda-sagar-university-bengaluru",
+      "cold": {
+        "ttfb": {
+          "median": 179,
+          "min": 109,
+          "max": 198
+        },
+        "fcp": {
+          "median": 300,
+          "min": 228,
+          "max": 372
+        },
+        "lcp": {
+          "median": 300,
+          "min": 228,
+          "max": 436
+        },
+        "load": {
+          "median": 285,
+          "min": 278,
+          "max": 431
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 109,
+          "fcp": 228,
+          "lcp": 228,
+          "load": 278
+        },
+        {
+          "ttfb": 198,
+          "fcp": 372,
+          "lcp": 436,
+          "load": 431
+        },
+        {
+          "ttfb": 179,
+          "fcp": 300,
+          "lcp": 300,
+          "load": 285
+        }
+      ]
+    },
+    "apex": {
+      "name": "Apex University",
+      "route": "/lp/apex-university-jaipur",
+      "cold": {
+        "ttfb": {
+          "median": 154,
+          "min": 112,
+          "max": 200
+        },
+        "fcp": {
+          "median": 208,
+          "min": 176,
+          "max": 268
+        },
+        "lcp": {
+          "median": 276,
+          "min": 236,
+          "max": 344
+        },
+        "load": {
+          "median": 256,
+          "min": 219,
+          "max": 324
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 112,
+          "fcp": 176,
+          "lcp": 236,
+          "load": 219
+        },
+        {
+          "ttfb": 154,
+          "fcp": 208,
+          "lcp": 276,
+          "load": 256
+        },
+        {
+          "ttfb": 200,
+          "fcp": 268,
+          "lcp": 344,
+          "load": 324
+        }
+      ]
+    },
+    "amity-mohali": {
+      "name": "Amity University Mohali",
+      "route": "/lp/amity-university-mohali",
+      "cold": {
+        "ttfb": {
+          "median": 187,
+          "min": 159,
+          "max": 192
+        },
+        "fcp": {
+          "median": 248,
+          "min": 224,
+          "max": 260
+        },
+        "lcp": {
+          "median": 320,
+          "min": 280,
+          "max": 320
+        },
+        "load": {
+          "median": 304,
+          "min": 267,
+          "max": 305
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 159,
+          "fcp": 224,
+          "lcp": 280,
+          "load": 267
+        },
+        {
+          "ttfb": 187,
+          "fcp": 248,
+          "lcp": 320,
+          "load": 305
+        },
+        {
+          "ttfb": 192,
+          "fcp": 260,
+          "lcp": 320,
+          "load": 304
+        }
+      ]
+    },
+    "amity-patna": {
+      "name": "Amity University Patna",
+      "route": "/lp/amity-university-patna",
+      "cold": {
+        "ttfb": {
+          "median": 110,
+          "min": 106,
+          "max": 186
+        },
+        "fcp": {
+          "median": 228,
+          "min": 180,
+          "max": 252
+        },
+        "lcp": {
+          "median": 296,
+          "min": 228,
+          "max": 308
+        },
+        "load": {
+          "median": 281,
+          "min": 214,
+          "max": 293
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 186,
+          "fcp": 252,
+          "lcp": 308,
+          "load": 293
+        },
+        {
+          "ttfb": 106,
+          "fcp": 228,
+          "lcp": 296,
+          "load": 281
+        },
+        {
+          "ttfb": 110,
+          "fcp": 180,
+          "lcp": 228,
+          "load": 214
+        }
+      ]
+    },
+    "amity-kolkata": {
+      "name": "Amity University Kolkata",
+      "route": "/lp/amity-university-kolkata",
+      "cold": {
+        "ttfb": {
+          "median": 113,
+          "min": 110,
+          "max": 143
+        },
+        "fcp": {
+          "median": 172,
+          "min": 172,
+          "max": 200
+        },
+        "lcp": {
+          "median": 256,
+          "min": 228,
+          "max": 336
+        },
+        "load": {
+          "median": 246,
+          "min": 215,
+          "max": 319
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 113,
+          "fcp": 172,
+          "lcp": 336,
+          "load": 319
+        },
+        {
+          "ttfb": 110,
+          "fcp": 172,
+          "lcp": 228,
+          "load": 215
+        },
+        {
+          "ttfb": 143,
+          "fcp": 200,
+          "lcp": 256,
+          "load": 246
+        }
+      ]
+    },
+    "amity-ranchi": {
+      "name": "Amity University Ranchi",
+      "route": "/lp/amity-university-ranchi",
+      "cold": {
+        "ttfb": {
+          "median": 114,
+          "min": 110,
+          "max": 166
+        },
+        "fcp": {
+          "median": 176,
+          "min": 172,
+          "max": 232
+        },
+        "lcp": {
+          "median": 224,
+          "min": 224,
+          "max": 292
+        },
+        "load": {
+          "median": 212,
+          "min": 212,
+          "max": 279
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 114,
+          "fcp": 176,
+          "lcp": 224,
+          "load": 212
+        },
+        {
+          "ttfb": 110,
+          "fcp": 172,
+          "lcp": 224,
+          "load": 212
+        },
+        {
+          "ttfb": 166,
+          "fcp": 232,
+          "lcp": 292,
+          "load": 279
+        }
+      ]
+    },
+    "amity-greater-noida": {
+      "name": "Amity University Greater Noida",
+      "route": "/lp/amity-university-greater-noida",
+      "cold": {
+        "ttfb": {
+          "median": 195,
+          "min": 118,
+          "max": 218
+        },
+        "fcp": {
+          "median": 256,
+          "min": 172,
+          "max": 276
+        },
+        "lcp": {
+          "median": 312,
+          "min": 236,
+          "max": 344
+        },
+        "load": {
+          "median": 298,
+          "min": 224,
+          "max": 329
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 118,
+          "fcp": 172,
+          "lcp": 236,
+          "load": 224
+        },
+        {
+          "ttfb": 218,
+          "fcp": 276,
+          "lcp": 344,
+          "load": 329
+        },
+        {
+          "ttfb": 195,
+          "fcp": 256,
+          "lcp": 312,
+          "load": 298
+        }
+      ]
+    },
+    "uid": {
+      "name": "Unitedworld Institute of Design",
+      "route": "/lp/unitedworld-institute-of-design",
+      "cold": {
+        "ttfb": {
+          "median": 202,
+          "min": 185,
+          "max": 210
+        },
+        "fcp": {
+          "median": 268,
+          "min": 248,
+          "max": 280
+        },
+        "lcp": {
+          "median": 336,
+          "min": 312,
+          "max": 340
+        },
+        "load": {
+          "median": 314,
+          "min": 285,
+          "max": 319
+        }
+      },
+      "cold_samples_ms": [
+        {
+          "ttfb": 185,
+          "fcp": 248,
+          "lcp": 312,
+          "load": 285
+        },
+        {
+          "ttfb": 210,
+          "fcp": 280,
+          "lcp": 340,
+          "load": 314
+        },
+        {
+          "ttfb": 202,
+          "fcp": 268,
+          "lcp": 336,
+          "load": 319
+        }
+      ]
+    }
+  },
+  "warm_samples_ms": [
+    {
+      "id": "geu",
+      "ttfb": 33,
+      "fcp": 120,
+      "lcp": 120,
+      "load": 104
+    },
+    {
+      "id": "amity-noida",
+      "ttfb": 31,
+      "fcp": 92,
+      "lcp": 92,
+      "load": 166
+    },
+    {
+      "id": "uid",
+      "ttfb": 31,
+      "fcp": 100,
+      "lcp": 100,
+      "load": 85
+    }
+  ],
+  "lighthouse": {
+    "Noida_before": {
+      "date": "2026-12-24T13:26:37.873Z",
+      "version": "13.9.1",
+      "score": 91,
+      "lcp_ms": 1759,
+      "observed_load_ms": 598,
+      "cls": 0,
+      "throttling": "provided"
+    },
+    "Noida_after": {
+      "date": "2026-12-24T14:12:06.209Z",
+      "version": "13.9.1",
+      "score": 100,
+      "lcp_ms": 422,
+      "observed_load_ms": 354,
+      "cls": 0.0008505711476319025,
+      "throttling": "provided"
+    },
+    "Graphic_Era_before": {
+      "date": "2026-12-24T13:27:00.939Z",
+      "version": "13.9.1",
+      "score": null,
+      "lcp_ms": 462,
+      "observed_load_ms": 558,
+      "cls": 0.00083079042326837,
+      "throttling": "provided"
+    },
+    "Graphic_Era_after": {
+      "date": "2026-12-24T14:12:17.637Z",
+      "version": "13.9.1",
+      "score": 100,
+      "lcp_ms": 435,
+      "observed_load_ms": 402,
+      "cls": 0.0008505711476319025,
+      "throttling": "provided"
+    },
+    "Noida_throttled": {
+      "date": "2026-12-24T14:12:29.950Z",
+      "version": "13.9.1",
+      "score": 100,
+      "lcp_ms": 1227,
+      "observed_load_ms": 268,
+      "cls": 0.0008505711476319025,
+      "throttling": "simulate"
+    }
+  },
+  "field_data": {
+    "available": false,
+    "inp": null,
+    "reason": "The public PageSpeed Insights request returned HTTP 429. No real-user dataset was available for this audit."
+  }
+}

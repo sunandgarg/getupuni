@@ -18,7 +18,8 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash
 
 ROOT = Path(__file__).resolve().parents[1]
-CONSENT_VERSION = '2026-12-enquiry-v1'
+LEGACY_NOTICE = '2026-12-enquiry-v1'
+CONSENT_VERSION = '2026-12-guidance-v2'
 
 
 def create_app(overrides=None):
@@ -72,6 +73,18 @@ def create_app(overrides=None):
             CREATE TABLE IF NOT EXISTS rate_events (bucket TEXT NOT NULL, client TEXT NOT NULL, happened REAL NOT NULL);
             CREATE INDEX IF NOT EXISTS rate_lookup ON rate_events(bucket, client, happened);
         ''')
+        # Acquire the write lock before inspection so concurrent workers migrate once.
+        db.execute('BEGIN IMMEDIATE')
+        columns = {row[1] for row in db.execute('PRAGMA table_info(enquiries)')}
+        for column, spec in {
+            'partner_consent': 'INTEGER NOT NULL DEFAULT 0',
+            'partner_consent_at': "TEXT NOT NULL DEFAULT ''",
+            'partner_withdrawn_at': "TEXT NOT NULL DEFAULT ''",
+            'contact_withdrawn_at': "TEXT NOT NULL DEFAULT ''",
+        }.items():
+            if column not in columns:
+                db.execute(f'ALTER TABLE enquiries ADD COLUMN {column} {spec}')
+        db.commit()
     os.chmod(data_path, 0o600)
 
     def db():
@@ -169,6 +182,13 @@ def create_app(overrides=None):
             errors['phone'] = 'Enter a valid Indian mobile number.'
         if data.get('consent') is not True:
             errors['contactConsent'] = 'Please agree to contact about your enquiry.'
+        version = data.get('consentVersion', LEGACY_NOTICE)
+        if version not in (LEGACY_NOTICE, CONSENT_VERSION):
+            errors['contactConsent'] = 'Refresh the page to review the current contact choices.'
+        if version == CONSENT_VERSION and type(data.get('partnerConsent')) is not bool:
+            errors['partnerConsent'] = 'Choose whether partner colleges may contact you.'
+        if version == LEGACY_NOTICE and data.get('partnerConsent') not in (None, False):
+            errors['partnerConsent'] = 'Review the current notice before allowing partner contact.'
         college = text(data, 'collegeId', 70)
         if college and college not in college_names:
             errors['university'] = 'Choose a listed college.'
@@ -215,16 +235,18 @@ def create_app(overrides=None):
         attribution = data.get('attribution', {})
         attribution = {k: text(attribution, k, 150) for k in ('utm_source','utm_medium','utm_campaign','utm_content','utm_term')} if isinstance(attribution, dict) else {}
         lead_id, timestamp = str(uuid.uuid4()), now()
+        version = data.get('consentVersion', LEGACY_NOTICE)
+        partners = version == CONSENT_VERSION and data['partnerConsent']
         with db() as connection:
             connection.execute('''INSERT OR IGNORE INTO enquiries
-              (id,owner_id,request_key,name,email,phone,college_id,campus_id,course,landing_path,attribution,consent_version,consent_at,created_at,updated_at)
-              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
-              (lead_id,owner,key,*values,landing,json.dumps(attribution),CONSENT_VERSION,timestamp,timestamp,timestamp))
+              (id,owner_id,request_key,name,email,phone,college_id,campus_id,course,landing_path,attribution,consent_version,consent_at,created_at,updated_at,partner_consent,partner_consent_at)
+              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+              (lead_id,owner,key,*values,landing,json.dumps(attribution),version,timestamp,timestamp,timestamp,partners,timestamp if partners else ''))
         saved = db().execute('SELECT id,status FROM enquiries WHERE owner_id=? AND request_key=?',(owner,key)).fetchone()
         return jsonify(id=saved['id'],status=saved['status']), 201
 
     def owned_lead(lead_id):
-        return db().execute('SELECT * FROM enquiries WHERE id=? AND owner_id=?', (lead_id, session.get('visitor_id',''))).fetchone()
+        return db().execute("SELECT * FROM enquiries WHERE id=? AND owner_id=? AND contact_withdrawn_at=''", (lead_id, session.get('visitor_id',''))).fetchone()
 
     @app.patch('/api/enquiries/<lead_id>/contact')
     def update_contact(lead_id):
@@ -238,9 +260,20 @@ def create_app(overrides=None):
         values, errors = contact(data)
         if errors:
             return jsonify(error='Check the highlighted fields.',fields=errors),422
+        version = data.get('consentVersion', LEGACY_NOTICE)
+        partners = version == CONSENT_VERSION and data['partnerConsent']
+        timestamp = now()
         with db() as connection:
-            connection.execute('UPDATE enquiries SET name=?,email=?,phone=?,college_id=?,campus_id=?,course=?,consent_at=?,updated_at=? WHERE id=? AND owner_id=?', (*values,now(),now(),lead_id,session['visitor_id']))
-        return jsonify(id=lead_id,status=owned_lead(lead_id)['status'])
+            changed = connection.execute("""UPDATE enquiries SET name=?,email=?,phone=?,college_id=?,campus_id=?,course=?,
+                consent_at=?,updated_at=?,consent_version=?,
+                partner_withdrawn_at=CASE WHEN partner_consent=1 AND ?=0 THEN ? WHEN ?=1 THEN '' ELSE partner_withdrawn_at END,
+                partner_consent_at=CASE WHEN ?=1 THEN ? ELSE partner_consent_at END, partner_consent=?
+                WHERE id=? AND owner_id=? AND contact_withdrawn_at=''""",
+                (*values,timestamp,timestamp,version,partners,timestamp,partners,partners,timestamp,partners,lead_id,session['visitor_id']))
+            if not changed.rowcount:
+                return jsonify(error='This enquiry is closed.'), 404
+            status = connection.execute('SELECT status FROM enquiries WHERE id=?',(lead_id,)).fetchone()['status']
+        return jsonify(id=lead_id,status=status)
 
     @app.patch('/api/enquiries/<lead_id>/preferences')
     def save_preferences(lead_id):
@@ -261,10 +294,34 @@ def create_app(overrides=None):
         if campus and (campus not in college_names or not campus.startswith('amity-') or campus=='amity-all' or college not in ('amity-all',campus)): errors['campus']='Choose a listed campus for this university.'
         if errors: return jsonify(error='Check the highlighted fields.',fields=errors),422
         with db() as connection:
-            connection.execute('''UPDATE enquiries SET state=?,city=?,course=?,college_id=?,campus_id=?,
-              status='preferences_saved',updated_at=? WHERE id=? AND owner_id=?''',
+            changed = connection.execute('''UPDATE enquiries SET state=?,city=?,course=?,college_id=?,campus_id=?,
+              status='preferences_saved',updated_at=? WHERE id=? AND owner_id=? AND length(contact_withdrawn_at)=0''',
               (state,city,course,college,campus,now(),lead_id,session['visitor_id']))
+            if not changed.rowcount:
+                return jsonify(error='This enquiry is closed.'), 404
         return jsonify(id=lead_id,status='preferences_saved')
+
+    def withdraw(where, parameters, scope):
+        timestamp = now()
+        with db() as connection:
+            connection.execute(f"""UPDATE enquiries SET
+                partner_withdrawn_at=CASE WHEN partner_consent=1 THEN ? ELSE partner_withdrawn_at END,
+                partner_consent=0,
+                contact_withdrawn_at=CASE WHEN ?='all' THEN ? ELSE contact_withdrawn_at END,
+                updated_at=?
+                WHERE {where} AND contact_withdrawn_at='' AND (partner_consent=1 OR ?='all')""",
+                (timestamp,scope,timestamp,timestamp,*parameters,scope))
+
+    @app.post('/api/contact-preferences/withdraw')
+    def withdraw_session():
+        data = request.get_json(silent=True)
+        scope = data.get('scope') if isinstance(data, dict) else None
+        if scope not in ('partners','all'):
+            return jsonify(error='Choose the contact permission you want to withdraw.'), 422
+        if limited('enquiry-update',60,60):
+            return jsonify(error='Please try again shortly.'), 429
+        withdraw('owner_id=?', (visitor(),), scope)
+        return jsonify(status='saved', scope=scope)
 
     def admin_required(fn):
         @wraps(fn)
@@ -317,11 +374,23 @@ def create_app(overrides=None):
         counts=dict(db().execute('SELECT status,count(*) FROM enquiries GROUP BY status').fetchall())
         return render_template('dashboard.html',leads=leads,counts=counts,total=total,page=page,status=status,college=college,colleges=college_names,csrf=session['csrf'],admin_user=app.config['ADMIN_USER'])
 
+    @app.post('/admin/enquiries/<lead_id>/withdraw')
+    @admin_required
+    def admin_withdraw(lead_id):
+        scope = request.form.get('scope')
+        if scope not in ('partners','all'):
+            abort(400)
+        withdraw('id=?', (lead_id,), scope)
+        return redirect(url_for('dashboard'))
+
     @app.get('/admin/export.csv')
     @admin_required
     def export():
         where,params,_,_=lead_filter()
-        fields=['id','created_at','updated_at','status','name','email','phone','college_id','campus_id','state','city','course','landing_path','attribution','consent_at','consent_version']
+        fields=['id','created_at','updated_at','status','name','email','phone','college_id','campus_id','state','city','course','landing_path','attribution','consent_at','consent_version','partner_consent','partner_consent_at','partner_withdrawn_at','contact_withdrawn_at']
+        if request.args.get('scope') == 'partner':
+            where += (' AND ' if where else ' WHERE ') + "partner_consent=1 AND contact_withdrawn_at=''"
+            fields = ['name','email','phone','college_id','campus_id','state','city','course','partner_consent_at','consent_version']
         rows=db().execute('SELECT '+','.join(fields)+' FROM enquiries'+where+' ORDER BY created_at DESC LIMIT 10000',params).fetchall()
         output=io.StringIO();writer=csv.writer(output);writer.writerow(fields)
         for row in rows:

@@ -1,0 +1,92 @@
+{
+  "/assets/geu-official.webp": {
+    "src": "/assets/responsive/geu-official-mark-86fc74e0.webp",
+    "w": 360,
+    "h": 88,
+    "reversed": false
+  },
+  "/assets/upes-official.svg": {
+    "src": "/assets/responsive/upes-official-mark-2a46479e.webp",
+    "w": 175,
+    "h": 55,
+    "reversed": false
+  },
+  "/assets/uttaranchal-official.webp": {
+    "src": "/assets/responsive/uttaranchal-official-mark-733f82bf.webp",
+    "w": 360,
+    "h": 51,
+    "reversed": false
+  },
+  "/assets/quantum-official.svg": {
+    "src": "/assets/responsive/quantum-official-mark-a63f8c49.webp",
+    "w": 71,
+    "h": 60,
+    "reversed": true
+  },
+  "/assets/imsUnison-official.webp": {
+    "src": "/assets/responsive/imsUnison-official-mark-6507df15.webp",
+    "w": 200,
+    "h": 116,
+    "reversed": false
+  },
+  "/assets/dbuu-official.webp": {
+    "src": "/assets/responsive/dbuu-official-mark-9af2fe11.webp",
+    "w": 262,
+    "h": 92,
+    "reversed": false
+  },
+  "/assets/rit-official.png": {
+    "src": "/assets/responsive/rit-official-mark-706dea8c.webp",
+    "w": 360,
+    "h": 108,
+    "reversed": false
+  },
+  "/assets/niu-official.svg": {
+    "src": "/assets/responsive/niu-official-mark-e86a8c11.webp",
+    "w": 300,
+    "h": 48,
+    "reversed": false
+  },
+  "/assets/iilm-official.png": {
+    "src": "/assets/responsive/iilm-official-mark-8e4826be.webp",
+    "w": 266,
+    "h": 78,
+    "reversed": false
+  },
+  "/assets/dbs-official.svg": {
+    "src": "/assets/responsive/dbs-official-mark-4c24c986.webp",
+    "w": 131,
+    "h": 32,
+    "reversed": true
+  },
+  "/assets/gniot-official.webp": {
+    "src": "/assets/responsive/gniot-official-mark-f6b92900.webp",
+    "w": 360,
+    "h": 45,
+    "reversed": false
+  },
+  "/assets/amity-university-logo.png": {
+    "src": "/assets/responsive/amity-university-logo-mark-a95bca70.webp",
+    "w": 263,
+    "h": 73,
+    "reversed": false
+  },
+  "/assets/dsu-emblem.png": {
+    "src": "/assets/responsive/dsu-emblem-mark-11423c67.webp",
+    "w": 250,
+    "h": 250,
+    "reversed": false
+  },
+  "/assets/apex-logo.png": {
+    "src": "/assets/responsive/apex-logo-mark-4bd5a015.webp",
+    "w": 100,
+    "h": 116,
+    "reversed": false
+  },
+  "/assets/uid-logo.webp": {
+    "src": "/assets/responsive/uid-logo-mark-9cc36e8f.webp",
+    "w": 106,
+    "h": 106,
+    "reversed": false
+  }
+}

@@ -1,6 +1,6 @@
 # Campaign page URLs
 
-The www address works immediately while any earlier apex DNS caches expire. Public campus cards intentionally open enquiries; use these direct URLs to review individual pages or set campaign destinations.
+Both getupuni.in and www.getupuni.in serve these URLs over HTTPS. The homepage opens individual college pages. Campus choices on the combined Amity page open its enquiry form.
 
 | University | Direct page |
 | --- | --- |
@@ -31,3 +31,4 @@ The www address works immediately while any earlier apex DNS caches expire. Publ
 | Amity University Kolkata | https://www.getupuni.in/lp/amity-university-kolkata |
 | Amity University Ranchi | https://www.getupuni.in/lp/amity-university-ranchi |
 | Amity University Greater Noida | https://www.getupuni.in/lp/amity-university-greater-noida |
+| Unitedworld Institute of Design | https://www.getupuni.in/lp/unitedworld-institute-of-design |

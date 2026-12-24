@@ -60,6 +60,52 @@ class EnquiryTests(unittest.TestCase):
         for college,campus in [('geu','amity-mohali'),('amity-all','amity-all'),('amity-all','invented')]:
             self.assertEqual(self.create(collegeId=college,campusId=campus).status_code,422)
 
+    def test_existing_enquiry_keeps_legacy_scope_after_upgrade(self):
+        self.create()
+        # Recreate a v1 database in this test's temporary directory.
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            for col in ['partner_consent','partner_consent_at','partner_withdrawn_at','contact_withdrawn_at']:
+                db.execute('ALTER TABLE enquiries DROP COLUMN '+col)
+            db.commit()
+        create_app(self.config)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            migrated=db.execute('SELECT email,consent_version,partner_consent,partner_consent_at FROM enquiries').fetchone()
+        self.assertEqual(migrated,('test@example.com','2026-12-enquiry-v1',0,''))
+
+    def test_partner_opt_in_is_explicit_and_versioned(self):
+        self.assertEqual(self.create(partnerConsent=True).status_code,422)
+        self.assertEqual(self.create(consentVersion='2026-12-guidance-v2',partnerConsent='true').status_code,422)
+        first=self.create().json['id']
+        second=self.create(requestKey=str(uuid.uuid4()),consentVersion='2026-12-guidance-v2',partnerConsent=False).json['id']
+        third=self.create(requestKey=str(uuid.uuid4()),consentVersion='2026-12-guidance-v2',partnerConsent=True).json['id']
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            for lead in [first,second]:
+                self.assertEqual(db.execute('SELECT partner_consent,partner_consent_at FROM enquiries WHERE id=?',(lead,)).fetchone(),(0,''))
+            approved=db.execute('SELECT partner_consent,partner_consent_at,consent_version FROM enquiries WHERE id=?',(third,)).fetchone()
+        self.assertEqual(approved[0],1);self.assertTrue(approved[1]);self.assertEqual(approved[2],'2026-12-guidance-v2')
+
+    def test_withdrawal_is_scoped_and_excluded_from_partner_exports(self):
+        lead=self.create(consentVersion='2026-12-guidance-v2',partnerConsent=True).json['id']
+        other=self.app.test_client();token=other.get('/api/session').json['csrfToken']
+        path='/api/contact-preferences/withdraw'
+        self.assertEqual(other.post(path,json={'scope':'all'},headers={'Origin':'http://localhost','X-CSRF-Token':token}).status_code,200)
+        login=self.client.post('/admin/login',data={'username':'owner','password':'test-password-only','csrf':self.csrf},headers={'Origin':'http://localhost'})
+        self.assertEqual(login.status_code,302)
+        self.assertIn('test@example.com',self.client.get('/admin/export.csv?scope=partner').text)
+        # Sign-in rotates the session and its anti-CSRF token; test student withdrawal on its own session.
+        student=self.app.test_client();token=student.get('/api/session').json['csrfToken'];headers={'Origin':'http://localhost','X-CSRF-Token':token}
+        second=student.post('/api/enquiries',json={**self.payload,'email':'second@example.com','consentVersion':'2026-12-guidance-v2','partnerConsent':True},headers=headers).json['id']
+        student.post(path,json={'scope':'partners'},headers=headers)
+        exported=self.client.get('/admin/export.csv?scope=partner').text
+        self.assertIn('test@example.com',exported);self.assertNotIn('second@example.com',exported)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            partner, direct = db.execute('SELECT partner_withdrawn_at,contact_withdrawn_at FROM enquiries WHERE id=?',(second,)).fetchone()
+        self.assertTrue(partner);self.assertFalse(direct)
+        self.assertEqual(student.post(path,json={'scope':'all'},headers=headers).status_code,200)
+        self.assertEqual(student.patch('/api/enquiries/'+second+'/contact',json=self.payload,headers=headers).status_code,404)
+        self.assertEqual(student.patch('/api/enquiries/'+second+'/preferences',json={},headers=headers).status_code,404)
+        self.assertIn(lead,self.client.get('/admin/export.csv').text)
+
     def test_admin_session_is_revoked_when_credentials_rotate(self):
         response=self.client.post('/admin/login',data={'username':'owner','password':'test-password-only','csrf':self.csrf},headers={'Origin':'http://localhost'})
         self.assertEqual(response.status_code,302)

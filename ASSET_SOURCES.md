@@ -28,3 +28,26 @@ https://www.amity.edu/. Programme lists are selected catalogue information, not 
 assurance of current intake availability or authorization to represent the university.
 Official source references are documented here rather than used as outgoing website
 links, as requested. Overseas campuses are outside this Indian admissions website's scope.
+
+
+## Campus mastheads and UID
+
+DSU uses the supplied 250 by 250 pixel university emblem. UID uses the institute’s published logo and its Ahmedabad photograph. The website uses lightweight logo renditions at display size and keeps the source artwork in its private S3 release. The mobile hero has its own compressed rendition. Larger campus photographs are available throughout the page.
+
+- [UID courses and admissions](https://uid.edu.in/admission/)
+- [UID logo](https://uid.edu.in/wp-content/uploads/2024/02/uid-logo.webp)
+- [UID Ahmedabad image](https://uid.edu.in/wp-content/uploads/2026/09/about-uid.webp)
+
+The following header images were retrieved from institutional sites.
+
+- [geu masthead](https://geu.ac.in/frontend/assets/images/geu-logo.webp)
+- [upes masthead](https://www.upes.ac.in/assets/images/UPES-logo.svg)
+- [uttaranchal masthead](https://uudoon.in/assets/images/UU-Logo-Naac-Nirf.webp)
+- [quantum masthead](https://quantumuniversity.edu.in/images/qu-logo.svg)
+- [imsUnison masthead](https://www.iuu.ac/images/logo/Ims_logo_new%20.webp)
+- [dbuu masthead](https://www.dbuu.ac.in/assets/images/logo/devbhoomi-logo.webp)
+- [rit masthead](https://ritroorkee.com/wp-content/uploads/2023/12/rit-logo-for-website.png)
+- [niu masthead](https://niu.edu.in/wp-content/uploads/2024/06/Asset-1-2.svg)
+- [iilm masthead](https://iilm.edu/wp-content/uploads/2025/12/logo.png)
+- [dbs masthead](https://dgu.ac.in/assets/dgu_logo_svg2.svg)
+- [gniot masthead](https://www.gniotgroup.edu.in/img/gniot-logo-new-2026.webp?v=11)

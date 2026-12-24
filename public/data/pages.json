@@ -3268,5 +3268,40 @@
         ]
       }
     ]
+  },
+  "/lp/unitedworld-institute-of-design": {
+    "id": "uid",
+    "departments": [
+      {
+        "name": "Fashion & communication",
+        "courses": [
+          "B.Design (Hons.) Fashion Design & Technology",
+          "B.Design (Hons.) Fashion Communication & Styling",
+          "B.Design (Hons.) Communication Design",
+          "M.Design Fashion Design & Technology",
+          "M.Design Communication Design"
+        ]
+      },
+      {
+        "name": "Product & interaction",
+        "courses": [
+          "B.Design (Hons.) Product & Service Design",
+          "B.Design (Hons.) Transportation & Mobility Design",
+          "B.Design (Hons.) Interaction Design",
+          "B.Design (Hons.) Design & Technology",
+          "M.Design Product & Service Design",
+          "M.Design Interaction Design"
+        ]
+      },
+      {
+        "name": "Spaces, games & film",
+        "courses": [
+          "B.Design (Hons.) Interior Architecture & Design",
+          "B.Design (Hons.) Game Design",
+          "B.Design (Hons.) Animation & Filmmaking",
+          "M.Design Interior Architecture & Design"
+        ]
+      }
+    ]
   }
 }

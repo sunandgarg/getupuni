@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore GetUpUni public site cache from S3
+Wants=network-online.target
+After=network-online.target
+Before=caddy.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/getupuni/current/deploy/warm-cache.py /opt/getupuni/current/deploy/s3-current.json
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

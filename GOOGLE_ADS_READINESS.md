@@ -16,9 +16,7 @@ advertiser-verification record was inspected or changed.
 - Campus, course, fees and enquiry actions open an on-page form. The form can be
   closed. Reading information, search, page navigation, privacy, terms and contact
   information remain accessible without submitting personal details.
-- Public contact information is info@getupuni.in. There are no outgoing promotional
-  links, phone contact links, third-party pixels or embedded media. Hosting files in
-  S3 does not establish permission to use third-party material.
+- Public contact information is info@getupuni.in. The mobile Call and WhatsApp controls use +91 8010321712. Browser requests for website content stay on the site. S3 storage does not transfer third-party image or trademark rights.
 - Administrator login, export and student records are private. Public website objects
   are separated from the backend, credentials and lead database.
 - “Direct admission” wording was changed to “Admission guidance.”
@@ -59,3 +57,16 @@ Personal-data collection needs suitable disclosure and security; ordinary tracki
 Third-party assets retain their copyright and trademark requirements. [Copyrights](https://support.google.com/adspolicy/answer/6018015), [Trademarks](https://support.google.com/adspolicy/answer/6118).
 
 Account verification is separate from website implementation. [Advertiser verification](https://support.google.com/adspolicy/answer/9703665/about-verification).
+
+
+## Consent and destination update
+
+Every landing page identifies GetUpUni.in as the independent operator. Each footer identifies which institution is covered. The homepage links directly to college information. Enquiries disclose the initial contact save and distinguish a direct reply from optional sharing with relevant partner colleges. The public privacy, terms, disclaimer and fees pages explain contact channels, retention, withdrawal, eligibility and the free enquiry. College and course listings are readable before submitting a form.
+
+The reply checkbox is preselected and accompanied by an explicit submission button. Partner contact requires a separate positive choice. A legacy contact-only enquiry cannot enter the partner export by default. Record who receives a lead and communicate withdrawals to any recipient. Telecom and messaging accounts and partner agreements need operational verification before outreach. [TRAI sender guidance](https://www.trai.gov.in/advice-to-senders/) · [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/).
+
+India’s DPDP framework has phased commencement. Section 6 describes affirmative consent and withdrawal. The November 2025 notification schedules the principal processing and consent provisions for eighteen months after publication. [DPDP Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf) · [Commencement notification](https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf).
+
+The reference destination and its terms, privacy and disclaimer informed the scope of the review. The GetUpUni documents describe this application’s own practices. [Reference landing page](https://applicationforms.kollegeapply.com/GraphicEraUniversity2027_v1/) · [Reference privacy policy](https://www.kollegeapply.com/privacy-policy) · [Reference terms](https://www.kollegeapply.com/terms-and-conditions).
+
+Campaign approval remains unverified. Review the actual advertiser profile, permissions and ad copy before describing a campaign as approved.

@@ -19,6 +19,8 @@ getupuni.in, www.getupuni.in {
         /about/ /about/index.html
         /contact /contact/index.html
         /contact/ /contact/index.html
+        /disclaimer /disclaimer/index.html
+        /disclaimer/ /disclaimer/index.html
         / /index.html
         /lp/amity-university-all-campuses /lp/amity-university-all-campuses/index.html
         /lp/amity-university-all-campuses/ /lp/amity-university-all-campuses/index.html
@@ -70,12 +72,16 @@ getupuni.in, www.getupuni.in {
         /lp/quantum/ /lp/quantum/index.html
         /lp/roorkee-institute-of-technology-roorkee /lp/roorkee-institute-of-technology-roorkee/index.html
         /lp/roorkee-institute-of-technology-roorkee/ /lp/roorkee-institute-of-technology-roorkee/index.html
+        /lp/unitedworld-institute-of-design /lp/unitedworld-institute-of-design/index.html
+        /lp/unitedworld-institute-of-design/ /lp/unitedworld-institute-of-design/index.html
         /lp/upes-dehradun /lp/upes-dehradun/index.html
         /lp/upes-dehradun/ /lp/upes-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun /lp/uttaranchal-university-uit-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun/ /lp/uttaranchal-university-uit-dehradun/index.html
         /privacy-policy /privacy-policy/index.html
         /privacy-policy/ /privacy-policy/index.html
+        /refund-policy /refund-policy/index.html
+        /refund-policy/ /refund-policy/index.html
         /terms /terms/index.html
         /terms/ /terms/index.html
         default {path}
@@ -88,28 +94,42 @@ getupuni.in, www.getupuni.in {
         header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         @unsupported not method GET HEAD
         respond @unsupported 405
+        header Cache-Control "public, max-age=0, must-revalidate"
+        @versioned path /assets/responsive/* /assets/app.*.js
+        header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {
-            rewrite * /site/20261224T132035Z{site_object}?
-            reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
-                header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
-                header_up -Cookie
-                header_up -Authorization
-                header_up -X-CSRF-Token
-                header_up -Referer
-                header_up -Origin
-                header_up -X-Forwarded-For
-                header_up -X-Forwarded-Host
-                header_down -Server
-                header_down -X-Amz-Request-Id
-                header_down -X-Amz-Id-2
-                header_down -X-Amz-Version-Id
-                header_down -X-Amz-Server-Side-Encryption
-                @missing status 403 404
-                handle_response @missing {
-                    root * /opt/getupuni/current/dist
-                    rewrite * /404.html
-                    file_server {
-                        status 404
+            root * /run/getupuni-site/20261224T141202Z
+            @cached file {site_object}
+            handle @cached {
+                rewrite * {site_object}
+                file_server {
+                    precompressed br gzip
+                    disable_canonical_uris
+                }
+            }
+            handle {
+                rewrite * /site/20261224T141202Z{site_object}?
+                reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
+                    header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
+                    header_up -Cookie
+                    header_up -Authorization
+                    header_up -X-CSRF-Token
+                    header_up -Referer
+                    header_up -Origin
+                    header_up -X-Forwarded-For
+                    header_up -X-Forwarded-Host
+                    header_down -Server
+                    header_down -X-Amz-Request-Id
+                    header_down -X-Amz-Id-2
+                    header_down -X-Amz-Version-Id
+                    header_down -X-Amz-Server-Side-Encryption
+                    @missing status 403 404
+                    handle_response @missing {
+                        root * /opt/getupuni/current/dist
+                        rewrite * /404.html
+                        file_server {
+                            status 404
+                        }
                     }
                 }
             }

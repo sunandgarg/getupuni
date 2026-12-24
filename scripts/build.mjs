@@ -1,45 +1,120 @@
 import { readFile, writeFile, mkdir, readdir, cp, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const output = path.join(root, 'dist');
+const read = name => readFile(path.join(root, name), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const asJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
 
 export async function build() {
-  const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
-  if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain)) throw new Error('Set a brand and a valid domain in site.config.json.');
+  const [config, colleges, catalogues, images, marks, mobileHeroes] = await Promise.all(
+    ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json'].map(async file => JSON.parse(await read(file)))
+  );
+  if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain) || !/^\+[1-9]\d{7,14}$/.test(config.contactPhone)) throw new Error('Check the site brand, domain and international contact number.');
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(path.join(root, 'public'), output, { recursive: true });
-  let count = 0;
-  const routes = [];
-  async function walk(dir, relative = '') {
-    for (const item of await readdir(dir, { withFileTypes: true })) {
-      const target = path.join(relative, item.name);
-      if (item.isDirectory()) await walk(path.join(dir, item.name), target);
-      else if (item.name.endsWith('.html')) {
-        const content = (await readFile(path.join(dir, item.name), 'utf8'))
-          .replaceAll('{{BRAND}}', escape(config.brand))
-          .replaceAll('{{LEGAL_NAME}}', escape(config.legalName || config.brand))
-          .replaceAll('{{DOMAIN}}', escape(config.domain))
-          .replaceAll('{{LOGO}}', escape(config.logo))
-          .replaceAll('{{CONTACT_EMAIL}}', escape(config.contactEmail || ''));
-        await mkdir(path.dirname(path.join(output, target)), { recursive: true });
-        await writeFile(path.join(output, target), content);
-        routes.push('/' + target.replace(/index\.html$/, '').replace(/\/$/, ''));
-        count++;
+  await mkdir(path.join(output,'data/programmes'),{recursive:true});
+  for (const college of colleges) {
+    await writeFile(path.join(output,'data/programmes',college.id+'.json'), asJSON(catalogues[college.route].departments));
+  }
+  const [consent, dock, styles, app] = await Promise.all([
+    read('src/partials/consent.html'),read('src/partials/mobile-contact.html'),read('public/styles.css'),read('public/app.js')
+  ]);
+  const appURL='/assets/app.'+hash(app)+'.js';
+  await writeFile(path.join(output,appURL),app);
+  const smallLogo=images[config.logo]?.[0]?.src || config.logo;
+  const inlineImage = async (file,mime) => 'data:'+mime+';base64,'+(await readFile(path.join(root,'public',file))).toString('base64');
+  const logoMime = {'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[path.extname(smallLogo).toLowerCase()];
+  if(!logoMime)throw new Error('Use an SVG, PNG, JPEG or WebP site logo.');
+  const logoData = await inlineImage(smallLogo,logoMime);
+  const pageByRoute=new Map(colleges.map(college=>[college.route,college]));
+  const cssCache=new Map();
+  const sourceDir=path.join(root,'src/pages');
+  const routes=[];
+  async function render(file) {
+    const target=path.relative(sourceDir,file);
+    const route='/'+target.replace(/index\.html$/,'').replace(/\/$/,'');
+    const college=pageByRoute.get(route);
+    let html=await readFile(file,'utf8');
+    const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
+    const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
+    html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
+    const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,CONTACT_E164:config.contactPhone,CONTACT_DIGITS:config.contactPhone.slice(1),ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
+    for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
+    const page=catalogues[route];
+    const info={config,colleges,departments:page?.departments||[]};
+    html=html.replace(/<script\b[^>]*src="\/config\.js"[^>]*>\s*<\/script>/,'<script id="site-info" type="application/json">'+asJSON(info)+'</script>')
+      .replace('src="/app.js"','src="'+appURL+'"');
+    const cssLink=html.match(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+    if (college && cssLink) {
+      let css=cssCache.get(cssLink[1]);
+      if (!css) {
+        css=(await read('public'+cssLink[1])).replace(/@font-face\s*\{[^}]*\}/g,'')+'\n'+styles;
+        cssCache.set(cssLink[1],css);
       }
+      html=html.replace(cssLink[0],()=>'<style>'+css+'</style>')
+        .replace(/<link\b[^>]*href="\/styles\.css"[^>]*>/,'')
+        .replace(/<link\b(?=[^>]*\bas="font")[^>]*>/g,'');
+      // Render the first screen in one response, including the brand and mobile hero.
+      html=html.replace('src="'+smallLogo+'"','src="'+logoData+'"');
+    }
+    const tags=[...html.matchAll(/<img\b[^>]*>/gi)];
+    for (const [tag] of tags) {
+      const url=tag.match(/\bsrc="([^"]+)"/)?.[1];
+      if (college && marks[url]) {
+        const mark=marks[url];
+        const data=await inlineImage(mark.src,'image/webp');
+        let embedded=tag.replace('src="'+url+'"','src="'+data+'"').replace(/\s(?:width|height)="[^"]*"/g,'')
+          .replace(/\s*\/?>$/, ' width="'+mark.w+'" height="'+mark.h+'">');
+        if(mark.reversed)embedded=embedded.replace('class="','class="masthead-reversed ');
+        html=html.replace(tag,()=>embedded);
+        continue;
+      }
+      const variants=images[url];
+      if (!variants || url===config.logo) continue;
+      const hero=Boolean(college && tag.includes('object-cover') && tag.includes('-z-10'));
+      const small=variants[0], large=variants.at(-1);
+      const srcset=variants.map(v=>v.src+' '+v.w+'w').join(', ');
+      const clean=tag.replace(/\s(?:src|srcset|sizes|width|height|loading|decoding|fetchpriority)="[^"]*"/g,'').replace(/\s*\/?>$/,'');
+      let img=clean+' width="'+large.w+'" height="'+large.h+'"';
+      if(hero) {
+        const mobile=await inlineImage(mobileHeroes[url] || small.src,'image/webp');
+        img='<picture><source media="(min-width: 701px)" srcset="'+srcset+'" sizes="100vw">'+img+' src="'+mobile+'" fetchpriority="high" decoding="sync" alt="" aria-hidden="true"></picture>';
+        img=img.replace(/alt="[^"]*"(?=[^>]*alt="")/,'');
+      } else {
+        img+=' src="'+large.src+'" srcset="'+srcset+'" sizes="(max-width: 700px) 92vw, 640px" loading="lazy" decoding="async">';
+      }
+      html=html.replace(tag,()=>img);
+    }
+    if(college) {
+      const metadata=html.match(/<script id="site-info" type="application\/json">[\s\S]*?<\/script>/);
+      if(metadata)html=html.replace(metadata[0],'').replace('</body>',()=>metadata[0]+'</body>');
+    }
+    const dest=path.join(output,target);
+    await mkdir(path.dirname(dest),{recursive:true});
+    await writeFile(dest,html);
+    routes.push(route);
+  }
+  async function walk(dir) {
+    for(const entry of await readdir(dir,{withFileTypes:true})) {
+      const file=path.join(dir,entry.name);
+      if(entry.isDirectory()) await walk(file);
+      else if(entry.name.endsWith('.html')) await render(file);
     }
   }
-  await walk(path.join(root, 'src/pages'));
-  await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://${config.domain}/sitemap.xml\n`);
-  await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>https://${escape(config.domain)}${escape(route || '/')}</loc></url>`).join('')}</urlset>`);
-  await writeFile(path.join(output, 'config.js'), `window.SITE_CONFIG = Object.freeze(${JSON.stringify(config).replaceAll('<', '\\u003c')});\n`);
-  await writeFile(path.join(output, '404.html'), `<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Page not found · ${escape(config.brand)}</title><style>body{background:#f3ece2;color:#17130e;font:18px system-ui;padding:12vh 8vw}h1{font-size:3rem}a{color:#dd3e24}</style><h1>Let’s find your next step.</h1><p>This page isn’t available.</p><a href="/">Back to ${escape(config.brand)}</a></html>`);
-  return { count, config };
+  await walk(sourceDir);
+  await writeFile(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://'+config.domain+'/sitemap.xml\n');
+  await writeFile(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(route=>'<url><loc>https://'+escape(config.domain)+escape(route)+'</loc></url>').join('')+'</urlset>');
+  await writeFile(path.join(output,'config.js'),'window.SITE_CONFIG = Object.freeze('+asJSON(config)+');\n');
+  await writeFile(path.join(output,'404.html'),'<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Page not found · '+escape(config.brand)+'</title><style>body{background:#f3ece2;color:#17130e;font:18px system-ui;padding:12vh 8vw}h1{font-size:3rem}</style><h1>Page not found</h1><a href="/">Browse colleges at '+escape(config.brand)+'</a></html>');
+  return {count:routes.length,config};
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { count } = await build();
-  console.log(`Built ${count} pages into dist/. All fonts, images and frontend code are local.`);
+  const {count}=await build();
+  console.log('Built '+count+' pages into dist/.');
 }

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 32, 'Expected homepage, twenty-seven college pages, and four supporting pages.');
+assert.equal(count, 35, 'Expected homepage, 28 college pages, and six supporting pages.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -29,11 +29,16 @@ async function checkReference(url, origin) {
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
   const html=await readFile(file,'utf8');
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
-  assert.ok(!/<a\b[^>]*href="(?:https?:|\/\/|mailto:|tel:)/i.test(html),`${file}: outgoing link remains`);
+  const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
+  assert.deepEqual(contacts.sort(), ['https://wa.me/'+config.contactPhone.slice(1),'tel:'+config.contactPhone].sort(), file+' unexpected contact destinations');
+  assert.ok(html.includes('third-party education'),file+' missing independent-service notice');
+  if(html.includes('data-enquiry')){
+    assert.match(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
+    assert.doesNotMatch(html,/<input(?=[^>]*name="partnerConsent")(?=[^>]*checked)[^>]*>/);
+  }
   assert.ok(html.includes(config.brand),`${file}: brand missing`);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(html),`${file}: unresolved template token`);
   assert.ok(!/CollegeApply|collegeapply\.org|Kampudekho|\{\{BRAND\}\}/i.test(html),`${file}: reference brand leaked`);
-  assert.ok(!/href="(?:tel:|https?:\/\/(?:wa\.me|api\.whatsapp))/i.test(html),`${file}: contact destination leaked`);
   assert.ok(!/<(?:iframe|video|audio)\b/i.test(html),`${file}: third-party media embedded`);
   assert.ok(!/googletagmanager|google-analytics|self\.__next_f|api\/leads/.test(html),`${file}: source-site runtime leaked`);
   for(const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g))await checkReference(match[1],file);
@@ -47,7 +52,7 @@ for(const file of files.filter(f=>f.endsWith('.css'))) {
 }
 const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'));
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
-assert.equal(colleges.length,27);
+assert.equal(colleges.length,28);
 let departments=0,courses=0;
 for(const college of colleges) {
   assert.equal(pages[college.route].id,college.id);
@@ -58,4 +63,4 @@ for(const college of colleges) {
 }
 assert.ok(departments >= 120);
 console.log(`PASS: ${count} pages; ${references} local resource/link references; ${colleges.length} colleges; ${departments} departments; ${courses} courses.`);
-console.log('PASS: no reference branding, contact-number links, third-party tracking, video/audio embeds, or broken local assets.');
+console.log('PASS: authorized mobile contacts only; no reference branding, third-party tracking, video/audio embeds, or broken local assets.');

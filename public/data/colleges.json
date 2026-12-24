@@ -133,5 +133,10 @@
     "id": "amity-greater-noida",
     "name": "Amity University Greater Noida",
     "route": "/lp/amity-university-greater-noida"
+  },
+  {
+    "id": "uid",
+    "name": "Unitedworld Institute of Design",
+    "route": "/lp/unitedworld-institute-of-design"
   }
 ]
