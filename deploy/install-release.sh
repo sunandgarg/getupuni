@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+release="/opt/getupuni/releases/$(date -u +%Y%m%dT%H%M%SZ)"
+install -d -m 0755 "$release"
+tar -xzf /home/ubuntu/getupuni-release.tar.gz -C "$release"
+chown -R root:root "$release"
+chmod -R u=rwX,go=rX "$release"
+/opt/getupuni/venv/bin/pip install --disable-pip-version-check -r "$release/backend/requirements.txt"
+if [ -f /home/ubuntu/getupuni-production.env ]; then
+    install -o root -g root -m 0600 /home/ubuntu/getupuni-production.env /etc/getupuni.env
+    rm /home/ubuntu/getupuni-production.env
+fi
+ln -sfn "$release" /opt/getupuni/current
+install -m 0644 "$release/deploy/getupuni.service" /etc/systemd/system/getupuni.service
+install -m 0644 "$release/deploy/getupuni-maintenance.service" /etc/systemd/system/getupuni-maintenance.service
+install -m 0644 "$release/deploy/getupuni-maintenance.timer" /etc/systemd/system/getupuni-maintenance.timer
+install -m 0644 "$release/deploy/Caddyfile" /etc/caddy/Caddyfile
+caddy validate --config /etc/caddy/Caddyfile
+systemctl daemon-reload
+systemctl enable --now getupuni getupuni-maintenance.timer
+systemctl restart getupuni
+systemctl reload caddy

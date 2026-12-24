@@ -1,0 +1,104 @@
+from contextlib import closing
+import csv
+import io
+import re
+import sqlite3
+import tempfile
+import unittest
+import uuid
+from pathlib import Path
+from werkzeug.security import generate_password_hash
+from backend.app import create_app
+
+
+class EnquiryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.password_hash=generate_password_hash('test-password-only')
+
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.config={'TESTING':True,'SECRET_KEY':'test-session-secret-not-for-production','DATABASE':str(Path(self.tmp.name)/'leads.sqlite3'),'ADMIN_PASSWORD_HASH':self.password_hash,'SESSION_COOKIE_SECURE':False}
+        self.app=create_app(self.config)
+        self.client=self.app.test_client()
+        self.csrf=self.client.get('/api/session').json['csrfToken']
+        self.headers={'Origin':'http://localhost','X-CSRF-Token':self.csrf}
+        self.payload={'name':'Test Student','email':'test@example.com','phone':'9999999999','consent':True,'requestKey':str(uuid.uuid4()),'collegeId':'geu','landingPath':'/lp/graphic-era-university-dehradun'}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def create(self,**changes):
+        return self.client.post('/api/enquiries',json={**self.payload,**changes},headers=self.headers)
+
+    def test_contact_is_durable_before_preferences(self):
+        response=self.create();self.assertEqual(response.status_code,201)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            row=db.execute('SELECT name,email,phone,state,status FROM enquiries').fetchone()
+        self.assertEqual(row,('Test Student','test@example.com','9999999999','','contact_saved'))
+        restarted=create_app(self.config)
+        self.assertEqual(restarted.test_client().get('/api/health').status_code,200)
+
+    def test_retry_does_not_duplicate_and_preferences_update_same_record(self):
+        first=self.create();retry=self.create()
+        self.assertEqual(first.json['id'],retry.json['id'])
+        response=self.client.patch('/api/enquiries/'+first.json['id']+'/preferences',json={'state':'Uttarakhand','city':'Dehradun','course':'B.Tech CSE','collegeId':'geu','campusId':''},headers=self.headers)
+        self.assertEqual(response.status_code,200)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM enquiries').fetchone()[0],1)
+            self.assertEqual(db.execute('SELECT state,city,course,status FROM enquiries').fetchone(),('Uttarakhand','Dehradun','B.Tech CSE','preferences_saved'))
+
+    def test_email_and_consent_are_required(self):
+        response=self.create(email='',consent=False)
+        self.assertEqual(response.status_code,422)
+        self.assertIn('email',response.json['fields']);self.assertIn('contactConsent',response.json['fields'])
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:self.assertEqual(db.execute('SELECT count(*) FROM enquiries').fetchone()[0],0)
+
+    def test_unknown_college_and_oversized_fields_rejected(self):
+        response=self.create(collegeId='invented',name='A'*81)
+        self.assertEqual(response.status_code,422)
+        self.assertEqual(self.client.post('/api/enquiries',data='x'*9000,content_type='application/json',headers=self.headers).status_code,413)
+
+    def test_cross_origin_and_missing_csrf_are_rejected(self):
+        self.assertEqual(self.client.post('/api/enquiries',json=self.payload).status_code,403)
+        self.assertEqual(self.client.post('/api/enquiries',json=self.payload,headers={**self.headers,'Origin':'https://other.example'}).status_code,403)
+
+    def test_other_visitor_cannot_modify_lead(self):
+        lead=self.create().json['id'];other=self.app.test_client()
+        token=other.get('/api/session').json['csrfToken']
+        response=other.patch('/api/enquiries/'+lead+'/preferences',json={'state':'Delhi','city':'Delhi','course':'MBA'},headers={'Origin':'http://localhost','X-CSRF-Token':token})
+        self.assertEqual(response.status_code,404)
+
+    def test_editing_contact_preserves_id(self):
+        lead=self.create().json['id']
+        response=self.client.patch('/api/enquiries/'+lead+'/contact',json={**self.payload,'name':'Updated Student'},headers=self.headers)
+        self.assertEqual(response.status_code,200)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:self.assertEqual(db.execute('SELECT name FROM enquiries WHERE id=?',(lead,)).fetchone()[0],'Updated Student')
+
+    def test_preferences_validation_preserves_contact(self):
+        lead=self.create().json['id']
+        response=self.client.patch('/api/enquiries/'+lead+'/preferences',json={'state':'Unknown','city':'','course':''},headers=self.headers)
+        self.assertEqual(response.status_code,422)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:self.assertEqual(db.execute('SELECT status FROM enquiries').fetchone()[0],'contact_saved')
+
+    def test_admin_login_and_export_are_protected(self):
+        lead=self.create().json['id']
+        self.client.patch('/api/enquiries/'+lead+'/preferences',json={'state':'Delhi','city':'Delhi','course':'=SUM(1,2)','collegeId':'geu'},headers=self.headers)
+        self.assertEqual(self.client.get('/admin').status_code,302)
+        self.assertEqual(self.client.get('/admin/export.csv').status_code,302)
+        response=self.client.post('/admin/login',data={'username':'owner','password':'test-password-only','csrf':self.csrf},headers={'Origin':'http://localhost'})
+        self.assertEqual(response.status_code,302)
+        dashboard=self.client.get('/admin');self.assertEqual(dashboard.status_code,200);self.assertIn(b'Test Student',dashboard.data)
+        rows=list(csv.DictReader(io.StringIO(self.client.get('/admin/export.csv').text)))
+        self.assertEqual(rows[0]['course'],"'=SUM(1,2)")
+
+    def test_abuse_limit_and_honeypot(self):
+        self.assertEqual(self.create(website='spam.example').status_code,422)
+        for _ in range(8):self.assertEqual(self.create(requestKey=str(uuid.uuid4())).status_code,201)
+        self.assertEqual(self.create(requestKey=str(uuid.uuid4())).status_code,429)
+
+    def test_untrusted_host_is_rejected(self):
+        self.assertEqual(self.client.get('/api/health',headers={'Host':'other.example'}).status_code,400)
+
+
+if __name__=='__main__':unittest.main()

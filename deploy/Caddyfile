@@ -1,0 +1,36 @@
+{
+    email info@getupuni.in
+}
+www.getupuni.in {
+    redir https://getupuni.in{uri} permanent
+}
+getupuni.in {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+    @backend path /api/* /admin /admin/*
+    handle @backend {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        root * /opt/getupuni/current/dist
+        header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        @private path /.git/* /.env* /backend/* /deploy/*
+        respond @private 404
+        @assets path /assets/*
+        header @assets Cache-Control "public, max-age=86400"
+        try_files {path} {path}/index.html
+        file_server
+    }
+    handle_errors {
+        root * /opt/getupuni/current/dist
+        rewrite * /404.html
+        file_server
+    }
+}

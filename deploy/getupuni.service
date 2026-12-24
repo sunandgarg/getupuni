@@ -1,0 +1,25 @@
+[Unit]
+Description=GetUpUni enquiry service
+After=network.target
+[Service]
+User=getupuni
+Group=getupuni
+WorkingDirectory=/opt/getupuni/current
+EnvironmentFile=/etc/getupuni.env
+ExecStart=/opt/getupuni/venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 4 --timeout 30 --max-requests 2000 --max-requests-jitter 100 --error-logfile - backend.app:create_app()
+Restart=always
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/getupuni
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=384M
+[Install]
+WantedBy=multi-user.target

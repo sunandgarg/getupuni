@@ -1,0 +1,112 @@
+[
+  {
+    "id": "geu",
+    "name": "Graphic Era University",
+    "route": "/lp/graphic-era-university-dehradun"
+  },
+  {
+    "id": "upes",
+    "name": "University of Petroleum and Energy Studies",
+    "route": "/lp/upes-dehradun"
+  },
+  {
+    "id": "uttaranchal",
+    "name": "Uttaranchal University",
+    "route": "/lp/uttaranchal-university-uit-dehradun"
+  },
+  {
+    "id": "dbs",
+    "name": "DBS Global University",
+    "route": "/lp/dbs-doon-business-school-dehradun"
+  },
+  {
+    "id": "quantum",
+    "name": "Quantum University",
+    "route": "/lp/quantum"
+  },
+  {
+    "id": "imsUnison",
+    "name": "IMS Unison University",
+    "route": "/lp/ims-unison-university-dehradun"
+  },
+  {
+    "id": "dbuu",
+    "name": "Dev Bhoomi Uttarakhand University",
+    "route": "/lp/dev-bhoomi-uttarakhand-university-dehradun"
+  },
+  {
+    "id": "rit",
+    "name": "Roorkee Institute of Technology",
+    "route": "/lp/roorkee-institute-of-technology-roorkee"
+  },
+  {
+    "id": "niu",
+    "name": "Noida International University",
+    "route": "/lp/noida-international-university"
+  },
+  {
+    "id": "gniot",
+    "name": "Greater Noida Institute of Technology",
+    "route": "/lp/gniot-greater-noida"
+  },
+  {
+    "id": "iilm",
+    "name": "IILM University",
+    "route": "/lp/iilm-university-gurugram"
+  },
+  {
+    "id": "amity-noida",
+    "name": "Amity University Noida",
+    "route": "/lp/amity-university-noida"
+  },
+  {
+    "id": "amity-gurugram",
+    "name": "Amity University Gurugram",
+    "route": "/lp/amity-university-gurugram"
+  },
+  {
+    "id": "amity-jaipur",
+    "name": "Amity University Jaipur",
+    "route": "/lp/amity-university-jaipur"
+  },
+  {
+    "id": "amity-mumbai",
+    "name": "Amity University Mumbai",
+    "route": "/lp/amity-university-mumbai"
+  },
+  {
+    "id": "amity-gwalior",
+    "name": "Amity University Gwalior",
+    "route": "/lp/amity-university-gwalior"
+  },
+  {
+    "id": "amity-raipur",
+    "name": "Amity University Raipur",
+    "route": "/lp/amity-university-raipur"
+  },
+  {
+    "id": "amity-lucknow",
+    "name": "Amity University Lucknow",
+    "route": "/lp/amity-university-lucknow"
+  },
+  {
+    "id": "amity-bengaluru",
+    "name": "Amity University Bengaluru",
+    "route": "/lp/amity-university-bengaluru"
+  },
+  {
+    "id": "amity-all",
+    "name": "Amity University \u2014 All Campuses",
+    "route": "/lp/amity-university-all-campuses"
+  },
+  {
+    "id": "dsu",
+    "name": "Dayananda Sagar University",
+    "route": "/lp/dayananda-sagar-university-bengaluru"
+  },
+  {
+    "id": "apex",
+    "name": "Apex University",
+    "route": "/lp/apex-university-jaipur"
+  }
+]

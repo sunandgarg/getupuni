@@ -1,0 +1,15 @@
+{
+  "brand": "GetUpUni",
+  "domain": "getupuni.in",
+  "logo": "/assets/getupuni-logo.png",
+  "logoCrop": {
+    "width": "123.5%",
+    "left": "-14.3%",
+    "top": "-100.9%",
+    "ratio": "3.77"
+  },
+  "mode": "production",
+  "contactPhone": null,
+  "contactEmail": "info@getupuni.in",
+  "legalName": "GetUpUni.in"
+}

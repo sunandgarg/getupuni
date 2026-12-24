@@ -1,0 +1,1959 @@
+{
+  "/": {
+    "id": "home",
+    "departments": []
+  },
+  "/about": {
+    "id": "about",
+    "departments": []
+  },
+  "/contact": {
+    "id": "home",
+    "departments": []
+  },
+  "/lp/dbs-doon-business-school-dehradun": {
+    "id": "dbs",
+    "departments": [
+      {
+        "name": "Doon Business School",
+        "courses": [
+          "BBA",
+          "BBA (E-Commerce & Supply Chain)",
+          "BBA (Fintech)",
+          "BBA (Digital Marketing)",
+          "BBA (Business Analytics)",
+          "BBA (Entrepreneurship)",
+          "BBA (Banking & Financial Services)",
+          "BBA (Capital Markets)",
+          "BBA (International Business)",
+          "B.Com with ICAI",
+          "B.Com with UK-ACCA",
+          "B.Com with US-CPA",
+          "MBA",
+          "MBA Global",
+          "MBA (Business Analytics)",
+          "MBA (Digital Transformation)",
+          "MBA Marketing",
+          "MBA HR",
+          "MBA Finance",
+          "MBA International Business",
+          "MBA Healthcare Pharma Management",
+          "MBA Logistics & Supply Chain",
+          "BBA+MBA Integrated"
+        ]
+      },
+      {
+        "name": "School of Advanced Computing",
+        "courses": [
+          "B.Tech CSE with Minor",
+          "B.Tech CSE (AI & ML)",
+          "B.Tech CSE (AI & ML) \u2014 HCLTech",
+          "B.Tech CSE (Cyber Security) \u2014 HCLTech",
+          "B.Tech CSE (Data Science) \u2014 HCLTech",
+          "BCA",
+          "BCA (Data Analytics) \u2014 HCLTech",
+          "BCA (Machine Learning) \u2014 HCLTech",
+          "M.Tech CSE",
+          "MCA",
+          "B.Tech CSE + MBA Integrated",
+          "B.Tech CSE + M.Tech Integrated"
+        ]
+      },
+      {
+        "name": "School of Law",
+        "courses": [
+          "BA LLB (Hons.)",
+          "BBA LLB",
+          "LLM"
+        ]
+      },
+      {
+        "name": "School of Liberal Studies",
+        "courses": [
+          "Bachelor of Arts (Liberal Arts)",
+          "MA"
+        ]
+      },
+      {
+        "name": "School of Pharmacy",
+        "courses": [
+          "B.Pharm",
+          "B.Pharm Lateral Entry",
+          "D.Pharm",
+          "M.Sc Pharmaceutical Chemistry"
+        ]
+      },
+      {
+        "name": "School of Modern Media",
+        "courses": [
+          "BA Film and TV",
+          "BA Digital Media & Mass Communications",
+          "MA Mass Communication",
+          "MBA Media & Creative Communication"
+        ]
+      },
+      {
+        "name": "School of Agriculture",
+        "courses": [
+          "B.Sc Agriculture",
+          "B.Sc Forestry",
+          "B.Sc (Agri Business)",
+          "M.Sc Agronomy",
+          "MBA (Agri Business)"
+        ]
+      },
+      {
+        "name": "School of Nursing & Health",
+        "courses": [
+          "GNM (General Nursing & Midwifery)",
+          "Anaesthesia & OT Technology",
+          "Medical Lab Technology",
+          "Cardiovascular Technology",
+          "Bachelor of Hotel Management"
+        ]
+      }
+    ]
+  },
+  "/lp/dev-bhoomi-uttarakhand-university-dehradun": {
+    "id": "dbuu",
+    "departments": [
+      {
+        "name": "Engineering & Computing",
+        "courses": [
+          "B.Tech Computer Science & Engineering",
+          "B.Tech CSE (AI & Machine Learning)",
+          "B.Tech CSE (Cyber Security)",
+          "B.Tech CSE (Data Science)",
+          "B.Tech Mechanical Engineering",
+          "B.Tech Civil Engineering",
+          "B.Tech Electrical Engineering",
+          "BCA",
+          "BCA (AI & Data Science)",
+          "MCA",
+          "M.Tech CSE"
+        ]
+      },
+      {
+        "name": "Management & Commerce",
+        "courses": [
+          "BBA",
+          "BBA (Digital Marketing)",
+          "BBA (Hospital Administration)",
+          "B.Com (Hons.)",
+          "MBA",
+          "MBA (Business Analytics)",
+          "MBA (HR)",
+          "MBA (Marketing)",
+          "MBA (Finance)",
+          "M.Com"
+        ]
+      },
+      {
+        "name": "Pharmacy",
+        "courses": [
+          "B.Pharma",
+          "B.Pharma (Lateral Entry)",
+          "D.Pharma",
+          "M.Pharma (Pharmaceutics)",
+          "M.Pharma (Pharmacology)"
+        ]
+      },
+      {
+        "name": "Agriculture",
+        "courses": [
+          "B.Sc. (Hons.) Agriculture",
+          "B.Sc. (Hons.) Horticulture",
+          "M.Sc. Agriculture"
+        ]
+      },
+      {
+        "name": "Allied & Paramedical Sciences",
+        "courses": [
+          "BMLT",
+          "B.Sc. Optometry",
+          "B.Sc. Operation Theatre Technology",
+          "B.Sc. Radiology & Imaging Technology",
+          "B.Sc. Nursing",
+          "B.Sc. Anaesthesia",
+          "Bachelor of Physiotherapy (BPT)"
+        ]
+      },
+      {
+        "name": "Hotel Management & Tourism",
+        "courses": [
+          "Bachelor of Hotel Management & Catering Technology (BHMCT)",
+          "BHMCT (Lateral Entry)",
+          "MHM (Master of Hotel Management)",
+          "Diploma in Hotel Management"
+        ]
+      },
+      {
+        "name": "Liberal Arts & Journalism",
+        "courses": [
+          "BA (Hons.) Psychology",
+          "BA (Hons.) English",
+          "BA Journalism & Mass Communication",
+          "MA Journalism & Mass Communication"
+        ]
+      },
+      {
+        "name": "Law",
+        "courses": [
+          "BA LLB (Hons.)",
+          "BBA LLB (Hons.)",
+          "LLB",
+          "LLM"
+        ]
+      },
+      {
+        "name": "Architecture",
+        "courses": [
+          "B.Arch",
+          "Diploma in Architecture"
+        ]
+      },
+      {
+        "name": "Doctoral Programs",
+        "courses": [
+          "Ph.D. in Engineering",
+          "Ph.D. in Management",
+          "Ph.D. in Pharmacy",
+          "Ph.D. in Agriculture",
+          "Ph.D. in Law"
+        ]
+      }
+    ]
+  },
+  "/lp/gniot-greater-noida": {
+    "id": "gniot",
+    "departments": [
+      {
+        "name": "Computer Science & Engineering",
+        "courses": [
+          "B.Tech CSE",
+          "B.Tech CSE (Data Science)",
+          "B.Tech CSE (AI & ML)",
+          "B.Tech CSE (Cyber Security)",
+          "M.Tech CSE"
+        ]
+      },
+      {
+        "name": "Information Technology",
+        "courses": [
+          "B.Tech Information Technology"
+        ]
+      },
+      {
+        "name": "Electronics & Communication Engineering",
+        "courses": [
+          "B.Tech ECE",
+          "M.Tech ECE"
+        ]
+      },
+      {
+        "name": "Mechanical Engineering",
+        "courses": [
+          "B.Tech Mechanical Engineering"
+        ]
+      },
+      {
+        "name": "Civil Engineering",
+        "courses": [
+          "B.Tech Civil Engineering"
+        ]
+      },
+      {
+        "name": "Computer Applications & Management",
+        "courses": [
+          "BCA",
+          "MCA",
+          "Integrated BCA + MCA",
+          "MBA"
+        ]
+      }
+    ]
+  },
+  "/lp/graphic-era-university-dehradun": {
+    "id": "geu",
+    "departments": [
+      {
+        "name": "Computer Science Engineering",
+        "courses": [
+          "B.Tech Computer Science and Engineering",
+          "B.Tech CSE (Hons.) with specialization in AI and Data Science",
+          "B.Tech CSE (Hons.) with specialization in Machine Learning and Artificial Intelligence",
+          "B.Tech CSE (Hons.) with specialization in Cybersecurity",
+          "B.Tech CSE (Regional Language Quota)",
+          "M.Tech (Computer Science and Engineering)",
+          "B.Tech CSE (Artificial Intelligence & Data Science)",
+          "B.Tech CSE (AI & ML)",
+          "B.Tech CSE (Cybersecurity)"
+        ]
+      },
+      {
+        "name": "Electronics and Communication",
+        "courses": [
+          "B.Tech in Electronics and Communication Engineering",
+          "B.Tech Electronics and Communication Engineering with Specialization in Embedded Systems and Robotics (ESR)",
+          "B.Tech Electronics and Communication Engineering with specialization in Internet of Things (IoT)",
+          "B.Tech in Electronics Engineering (VLSI Design and Technology)",
+          "B.Tech in Electronics and Communication Engineering for Working Professionals",
+          "M.Tech in Biomedical Engineering",
+          "Ph.D in Electronics and Communication Engineering"
+        ]
+      },
+      {
+        "name": "Mechanical Engineering",
+        "courses": [
+          "B.Tech Mechanical Engineering",
+          "B.Tech Mechanical Engineering (Hons) Automobile",
+          "B.Tech Mechanical Engineering Hons. (Robotics and Automation)",
+          "B.Tech in Mechanical Engineering with a minor specialization in Computer Science and Engineering",
+          "B.Tech in Mechanical Engineering with a minor specialization in Aerospace Engineering",
+          "B.Tech Mechanical Engineering for Working Professionals",
+          "M.Tech in CAD/CAM (Computer-Aided Design & Manufacturing)"
+        ]
+      },
+      {
+        "name": "Electrical Engineering",
+        "courses": [
+          "B.Tech in Electrical and Computer Engineering",
+          "M.Tech. in Electric Vehicle Technology"
+        ]
+      },
+      {
+        "name": "Civil Engineering",
+        "courses": [
+          "B.Tech in Civil Engineering",
+          "M.Tech Structural Engineering",
+          "B.Tech. in Civil Engineering for working professionals",
+          "M.Tech in Structural Engineering (Working Professionals)"
+        ]
+      },
+      {
+        "name": "Aerospace Engineering",
+        "courses": [
+          "B.Tech in Aerospace Engineering",
+          "B.Tech Aerospace with specialization in Space Technology",
+          "B.Sc in Aeronautics in association with IRDT \u2013 Govt. of UK"
+        ]
+      },
+      {
+        "name": "Petroleum Engineering & Earth Sciences",
+        "courses": [
+          "B.Sc. Geology",
+          "B.Sc (Hons.) Geology",
+          "M.Sc. Applied Geology"
+        ]
+      },
+      {
+        "name": "Computer Application",
+        "courses": [
+          "BCA",
+          "BCA industry integrated",
+          "BCA (Hons) in Cyber Security",
+          "BCA (Hons) in Artificial Intelligence (AI) and Data Science (DS)",
+          "BSc IT (Information Technology)",
+          "BSc IT integrated",
+          "BSc (Hons) Computer Science",
+          "MCA",
+          "MCA in Artificial Intelligence & Data Science (AI & DS)",
+          "M.Sc. I.T."
+        ]
+      },
+      {
+        "name": "Management",
+        "courses": [
+          "Master of Business Administration",
+          "MBA (IMPACT)",
+          "MBA Hospital Administration",
+          "MBA in Artificial Intelligence (AI) and Data Science (DS)",
+          "MBA in Aviation Management",
+          "MBA in Banking and Finance",
+          "MBA in Business Intelligence & Analytics",
+          "MBA in Digital Marketing",
+          "MBA in Entrepreneurship",
+          "MBA in Finance Management",
+          "MBA in Fintech",
+          "MBA in Human Resource Management",
+          "MBA in Information Technology",
+          "MBA in International Business",
+          "MBA in Logistics & Supply Chain Management",
+          "MBA in Marketing Management",
+          "MBA in Operations Management",
+          "MBA in Retail Management",
+          "MBA in Sports Management"
+        ]
+      },
+      {
+        "name": "Commerce",
+        "courses": [
+          "Bachelor of Business Administration",
+          "BBA International Finance And Accounting With ACCA",
+          "BBA with Specialization in Digital Marketing",
+          "BBA with Specialization in Hospital Administration",
+          "BBA with Specialization in Aviation Management",
+          "BBA (Hons.) in Artificial Intelligence and Data Science",
+          "BBA (Hons.) E-commerce and Digital Marketing",
+          "BBA Entrepreneurship",
+          "BBA (Hons)",
+          "BBA in Finance",
+          "B.Com. (Hons)",
+          "B.Com. (Hons) with Research",
+          "B.Com. (Hons) International Finance and Accounting with ACCA, UK",
+          "B.Com. (Hons) International Finance and Accounting with ACCA, UK with Research",
+          "B.Com. (Hons.) Corporate Accounting and Financial Analysis with CMA, US",
+          "B.Com. (Hons) Corporate Accounting and Financial Analysis with CMA, US with Research",
+          "B.Com. (Hons.) in Accounting, Auditing, and Taxation",
+          "B.Com. (Hons) in Accounting, Auditing & Taxation with Research",
+          "B.Com (Hons) in Banking & Finance",
+          "B.Com (Hons) Banking and Finance with Research",
+          "B.Com (Hons) with Integrated US CPA in Corporate Finance",
+          "B.Voc in BFSI"
+        ]
+      },
+      {
+        "name": "Paramedical Sciences",
+        "courses": [
+          "BPT (Bachelors in Physiotherapy)",
+          "BMRIT (Bachelor in Medical Radio Imaging Technology)",
+          "BMLT (Bachelor of Medical Laboratory Technology)",
+          "B.Sc. Operation Theatre",
+          "B.Sc. Medical Microbiology",
+          "B.Sc. in Optometry (B.Optom)"
+        ]
+      },
+      {
+        "name": "Department of Biosciences",
+        "courses": [
+          "B.Sc. (Hons.) Biotechnology",
+          "B.Sc. (Hons.) Forensic Science",
+          "B.Sc. (Hons.) Microbiology",
+          "B.Sc. Biotechnology",
+          "B.Sc. Forensic Sciences",
+          "B.Sc. Microbiology",
+          "M.Sc. Bioinformatics",
+          "M.Sc. Biotechnology",
+          "M.Sc. Microbiology",
+          "B.Tech in Biotechnology"
+        ]
+      },
+      {
+        "name": "Allied Sciences",
+        "courses": [
+          "M.Sc. Chemistry",
+          "M.Sc. Environmental Science"
+        ]
+      },
+      {
+        "name": "Hospitality Management",
+        "courses": [
+          "Bachelor of Hotel Management",
+          "Master in Hotel Management (MHM)",
+          "Certificate Course in Hotel Operations (CCHO)"
+        ]
+      },
+      {
+        "name": "Food Technology",
+        "courses": [
+          "B.Sc. (Hons.) Food Technology",
+          "B.Sc. (Hons.) Nutrition & Dietetics",
+          "B.Sc. Food Technology",
+          "B.Sc. Nutrition & Dietetics",
+          "M.Sc. Food Technology",
+          "M.Sc. Foods & Nutrition"
+        ]
+      },
+      {
+        "name": "Nursing",
+        "courses": [
+          "B.Sc. Nursing"
+        ]
+      },
+      {
+        "name": "Humanities",
+        "courses": [
+          "BA English (Hons.)",
+          "BA English (Hons) with Research",
+          "M.A. English",
+          "BA Economics (Hons.)",
+          "BA Economics (Hons) with Research",
+          "M.A. Economics",
+          "BA Psychology (Hons.)",
+          "BA Psychology (Hons) with Research",
+          "M.A. Applied Psychology",
+          "Bachelor of Arts",
+          "BA Political Science (Hons.)",
+          "BA Political Science (Hons) with Research",
+          "M.A. Political Science",
+          "BA Sociology (Hons.)",
+          "BA Sociology (Hons) with Research",
+          "M.A. Sociology"
+        ]
+      },
+      {
+        "name": "Pharmacy",
+        "courses": [
+          "B.Pharma"
+        ]
+      },
+      {
+        "name": "Design",
+        "courses": [
+          "B.Des (Animation and Game Design)",
+          "B.Des (Graphic and Visual Communication Design)",
+          "B.Des (User Experience and Interaction Design)",
+          "B.Des (Industrial Product Design)"
+        ]
+      },
+      {
+        "name": "Law",
+        "courses": [
+          "BA LLB (Hons.)",
+          "BBA LLB (Hons.)",
+          "LLB (Hons.)",
+          "LLM (Master of Laws)"
+        ]
+      }
+    ]
+  },
+  "/lp/iilm-university-gurugram": {
+    "id": "iilm",
+    "departments": [
+      {
+        "name": "School of Management",
+        "courses": [
+          "BBA (Hons)",
+          "MBA",
+          "Executive MBA",
+          "PhD in Management"
+        ]
+      },
+      {
+        "name": "School of Law",
+        "courses": [
+          "BA LLB (Hons)",
+          "BBA LLB (Hons)",
+          "LLM"
+        ]
+      },
+      {
+        "name": "School of Computer Science & Engineering",
+        "courses": [
+          "B.Tech CSE",
+          "B.Tech Robotic Intelligence",
+          "M.Tech CSE (Generative AI)",
+          "BCA"
+        ]
+      },
+      {
+        "name": "School of Liberal Arts & Social Sciences",
+        "courses": [
+          "BA Liberal Arts",
+          "BA/BSc Psychology",
+          "MA Psychology",
+          "BA Journalism",
+          "BA Corporate Communication",
+          "MA Mass Communication"
+        ]
+      },
+      {
+        "name": "Department of Design",
+        "courses": [
+          "B.Design (Fashion)",
+          "B.Design (Digital Product)",
+          "B.Design (Interior)",
+          "BSc Animation & UI/UX"
+        ]
+      }
+    ]
+  },
+  "/lp/ims-unison-university-dehradun": {
+    "id": "imsUnison",
+    "departments": [
+      {
+        "name": "School of Management & Liberal Arts",
+        "courses": [
+          "MBA",
+          "BBA",
+          "BBA (Hons.)",
+          "B.Com",
+          "B.Com (Hons.)",
+          "BA",
+          "PhD"
+        ]
+      },
+      {
+        "name": "School of Law",
+        "courses": [
+          "BA LLB",
+          "BBA LLB",
+          "BA LLB (Hons.)",
+          "BBA LLB (Hons.)",
+          "LLM"
+        ]
+      },
+      {
+        "name": "School of Media, Communication & Design",
+        "courses": [
+          "BAJMC",
+          "BAJMC (Hons.)",
+          "MAJMC"
+        ]
+      },
+      {
+        "name": "School of Hospitality Management",
+        "courses": [
+          "BHM (Bachelor of Hotel Management)"
+        ]
+      },
+      {
+        "name": "School of Computer Applications",
+        "courses": [
+          "BCA",
+          "MCA"
+        ]
+      }
+    ]
+  },
+  "/lp/noida-international-university": {
+    "id": "niu",
+    "departments": [
+      {
+        "name": "School of Engineering & Technology",
+        "courses": [
+          "B.Tech Computer Science",
+          "B.Tech Biotechnology",
+          "B.Tech Civil",
+          "M.Tech",
+          "BCA",
+          "MCA"
+        ]
+      },
+      {
+        "name": "School of Business Management",
+        "courses": [
+          "BBA",
+          "MBA",
+          "Integrated BBA-MBA",
+          "PhD Management"
+        ]
+      },
+      {
+        "name": "School of Law & Legal Affairs",
+        "courses": [
+          "BA LLB",
+          "BBA LLB",
+          "LLB",
+          "LLM"
+        ]
+      },
+      {
+        "name": "Noida International Institute of Medical Sciences (NIIMS)",
+        "courses": [
+          "MBBS",
+          "MD/MS",
+          "B.Sc Nursing",
+          "Allied Health Sciences"
+        ]
+      },
+      {
+        "name": "School of Pharmacy",
+        "courses": [
+          "B.Pharm",
+          "M.Pharm",
+          "D.Pharm",
+          "PhD Pharmacy"
+        ]
+      },
+      {
+        "name": "School of Fine Arts & Design",
+        "courses": [
+          "B.Des",
+          "B.Des VFX & Animation",
+          "M.Des"
+        ]
+      },
+      {
+        "name": "School of Journalism & Mass Communication",
+        "courses": [
+          "BA JMC",
+          "MA JMC"
+        ]
+      },
+      {
+        "name": "School of Education",
+        "courses": [
+          "B.Ed",
+          "M.Ed",
+          "D.El.Ed"
+        ]
+      }
+    ]
+  },
+  "/lp/quantum": {
+    "id": "quantum",
+    "departments": [
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech CSE",
+          "B.Tech AI & Robotics",
+          "B.Tech AI & Data Science",
+          "B.Tech Cyber Security",
+          "B.Tech Cloud Computing",
+          "B.Tech Full Stack Development",
+          "B.Tech Mechanical (L&T)",
+          "B.Tech Civil (L&T)",
+          "B.Tech ECE Semiconductors (L&T)",
+          "B.Tech Electrical",
+          "BCA",
+          "BCA AI/ML",
+          "BCA IoT",
+          "M.Tech",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Management & Commerce",
+        "courses": [
+          "BBA",
+          "BBA Digital Marketing",
+          "BBA Hospital Management",
+          "BBA Import & Export",
+          "MBA",
+          "MBA Global",
+          "B.Com (Hons.)",
+          "B.Com Accounting & Taxation - ACCA UK",
+          "M.Com"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "B.Pharma",
+          "D.Pharma",
+          "BPT",
+          "B.Sc Nutrition & Dietetics",
+          "BMLT",
+          "BMRIT",
+          "B.Sc Optometry",
+          "M.Pharma"
+        ]
+      },
+      {
+        "name": "Arts, Sciences & Law",
+        "courses": [
+          "BA (Hons.) Psychology",
+          "BA (Hons.) Economics",
+          "BA (Hons.) English",
+          "B.Sc (Hons.) Agriculture",
+          "BA Journalism & Mass Comm",
+          "B.Sc Animation & VFX",
+          "BBA LLB (Hons.)",
+          "BA LLB (Hons.)",
+          "BHM - Hotel Management"
+        ]
+      }
+    ]
+  },
+  "/lp/roorkee-institute-of-technology-roorkee": {
+    "id": "rit",
+    "departments": [
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech Computer Science & Engineering",
+          "B.Tech CSE (AI & Machine Learning)",
+          "B.Tech Civil Engineering",
+          "B.Tech Mechanical Engineering",
+          "B.Tech Electronics & Communication",
+          "B.Tech Electrical Engineering",
+          "B.Tech (Lateral Entry)",
+          "M.Tech Civil Engineering",
+          "M.Tech Mechanical Engineering",
+          "M.Tech Electrical Engineering"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "courses": [
+          "BCA",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Management Studies",
+        "courses": [
+          "BBA",
+          "MBA",
+          "MBA (Marketing)",
+          "MBA (Finance)",
+          "MBA (HR)",
+          "MBA (Operations)"
+        ]
+      },
+      {
+        "name": "Applied Sciences",
+        "courses": [
+          "B.Sc. (Hons.) Agriculture",
+          "B.Sc. Optometry",
+          "B.Sc. Medical Lab Technology",
+          "B.Sc. Forestry"
+        ]
+      },
+      {
+        "name": "Diploma Programs",
+        "courses": [
+          "Diploma in Civil Engineering",
+          "Diploma in Mechanical Engineering",
+          "Diploma in Electrical Engineering"
+        ]
+      }
+    ]
+  },
+  "/lp/upes-dehradun": {
+    "id": "upes",
+    "departments": [
+      {
+        "name": "School of Advanced Engineering",
+        "courses": [
+          "B.Tech. Aerospace Engineering",
+          "B.Tech. Chemical Engineering",
+          "B.Tech. Civil Engineering",
+          "B.Tech. Electrical Engineering",
+          "B.Tech. Mechanical Engineering",
+          "B.Tech. Mechatronics",
+          "B.Sc. (Hons.) Applied Mathematics",
+          "B.Sc. (Hons.) Applied Physics",
+          "M.Tech. Petroleum Engineering",
+          "M.Sc. Applied Mathematics"
+        ]
+      },
+      {
+        "name": "School of Business",
+        "courses": [
+          "BBA",
+          "B.Com. (Hons)",
+          "Integrated BBA-MBA",
+          "Integrated B.Com. (Hons)-MBA",
+          "MBA (Oil & Gas)",
+          "MBA (Logistics & Supply Chain)",
+          "MBA (International Business)",
+          "MBA (Digital Business)",
+          "MBA (Business Analytics)",
+          "MBA (Power Management)"
+        ]
+      },
+      {
+        "name": "School of Computer Science",
+        "courses": [
+          "B.Tech. CSE",
+          "B.Tech. CSE \u2013 AI & ML",
+          "B.Tech. CSE \u2013 Cloud Computing",
+          "B.Tech. CSE \u2013 Cyber Security",
+          "B.Tech. CSE \u2013 Data Science",
+          "B.Tech. CSE \u2013 DevOps",
+          "B.Tech. CSE \u2013 Graphics & Gaming",
+          "B.Tech. CSE \u2013 Mathematics & Computing",
+          "BCA",
+          "B.Sc. (Data Science)",
+          "M.Tech. CSE",
+          "MCA"
+        ]
+      },
+      {
+        "name": "School of Design",
+        "courses": [
+          "B.Des. (Interaction Design)",
+          "B.Des. (Game Design)",
+          "B.Des. (Graphic Design)",
+          "B.Des. (Industrial Design)",
+          "B.Des. (Transportation Design)",
+          "M.Des."
+        ]
+      },
+      {
+        "name": "School of Health Sciences & Technology",
+        "courses": [
+          "B.Pharm.",
+          "B.Sc. (Food, Nutrition & Dietetics)",
+          "B.Sc. (Microbiology)",
+          "B.Tech. (Biotech)",
+          "B.Tech. (Food Technology)",
+          "M.Sc. (Microbiology)",
+          "MD Pathway Program \u2013 5 Years"
+        ]
+      },
+      {
+        "name": "School of Law",
+        "courses": [
+          "BA LL.B. (Hons.)",
+          "BBA LL.B. (Hons.)",
+          "LL.B. \u2013 3 Years",
+          "LL.M."
+        ]
+      },
+      {
+        "name": "School of Liberal Studies & Humanities",
+        "courses": [
+          "BA (Hons.) Economics",
+          "BA (Hons.) English",
+          "BA (Hons.) Psychology",
+          "BA (Hons.) Political Science",
+          "B.Sc. (Hons.) Mathematics",
+          "MA (English)",
+          "MA (Public Policy)"
+        ]
+      }
+    ]
+  },
+  "/lp/uttaranchal-university-uit-dehradun": {
+    "id": "uttaranchal",
+    "departments": [
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech. Electronics & Computer Engineering",
+          "B.Tech (Hons.) CSE with specialization in Cloud Computing",
+          "B.Tech (Hons.) CSE with specialization in Cyber Security",
+          "B.Tech Computer Science & Engineering",
+          "B.Tech Electronics & Communication Engineering",
+          "B.Tech Mechanical Engineering",
+          "B.Tech Civil Engineering",
+          "B.Tech Electrical Engineering",
+          "M.Tech in Computer Science & Engineering",
+          "M.Tech in Construction Technology & Management",
+          "Executive M.Tech. (Energy Management)"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "courses": [
+          "BCA",
+          "BCA in Cyber Security",
+          "BCA in Data Analytics",
+          "BCA in Artificial Intelligence & Machine Learning",
+          "MCA",
+          "MCA in Cloud Computing",
+          "MCA in Artificial Intelligence & Machine Learning"
+        ]
+      },
+      {
+        "name": "Management Studies",
+        "courses": [
+          "BBA",
+          "BBA with ACCA Certification",
+          "BBA with CMA Certification",
+          "BBA (Aviation Management)",
+          "MBA",
+          "MBA in International Business",
+          "MBA in Logistics and Supply Chain Management",
+          "MBA (Agribusiness Management)",
+          "Executive MBA",
+          "Master of Hospital Administration (MHA)"
+        ]
+      },
+      {
+        "name": "Commerce",
+        "courses": [
+          "B.Com.",
+          "B.Com. with ACCA Certification",
+          "B.Com. with CMA Certification"
+        ]
+      },
+      {
+        "name": "Law",
+        "courses": [
+          "LLB (Hons.)",
+          "BA+LLB (Hons.)",
+          "BBA+LLB (Hons.)",
+          "LLM"
+        ]
+      },
+      {
+        "name": "Pharmacy",
+        "courses": [
+          "B.Pharm",
+          "B.Pharm (Lateral Entry)",
+          "M.Pharm (Pharmacology)",
+          "M.Pharm in Pharmaceutics",
+          "M.Pharm in Pharmaceutical Chemistry",
+          "D.Pharm",
+          "Pharm.D"
+        ]
+      },
+      {
+        "name": "Science",
+        "courses": [
+          "B.Sc. in Chemistry",
+          "B.Sc. (Hons.) Chemistry with Research",
+          "B.Sc. in Physics",
+          "B.Sc. (Hons.) Physics with Research",
+          "B.Sc. in Mathematics",
+          "B.Sc. in Biotechnology",
+          "M.Sc. in Chemistry",
+          "M.Sc. in Physics",
+          "M.Sc. in Mathematics",
+          "M.Sc. in Data Science",
+          "M.Sc. in Biotechnology"
+        ]
+      },
+      {
+        "name": "Agriculture",
+        "courses": [
+          "B.Sc. (Hons.) in Agriculture",
+          "Ph.D. in Agriculture"
+        ]
+      },
+      {
+        "name": "Arts & Humanities",
+        "courses": [
+          "Bachelor of Arts (BA)",
+          "BA in English",
+          "BA (Hons.) English With Research",
+          "BA in Psychology",
+          "BA (Hons.) Psychology With Research",
+          "MA in English",
+          "MA in Clinical Psychology",
+          "MA in Political Science",
+          "MA in Journalism & Mass Communication (MA-JMC)"
+        ]
+      },
+      {
+        "name": "Allied Health Sciences",
+        "courses": [
+          "Bachelor of Physiotherapy (BPT)",
+          "Bachelor of Optometry (B.Optom)",
+          "Master of Public Health (MPH)"
+        ]
+      },
+      {
+        "name": "Hospitality & Hotel Management",
+        "courses": [
+          "Bachelor of Hotel Management & Catering Technology (BHMCT)",
+          "BHMCT (Lateral Entry)",
+          "Diploma in Hotel Management",
+          "Certificate Course in Art of Bartending"
+        ]
+      },
+      {
+        "name": "Doctoral Programs",
+        "courses": [
+          "Ph.D. in English",
+          "Ph.D. in Chemistry",
+          "Ph.D. in Physics",
+          "Ph.D. in Management",
+          "Ph.D. in Computer Science",
+          "Ph.D. in Law",
+          "Ph.D. in Pharmacy"
+        ]
+      }
+    ]
+  },
+  "/privacy-policy": {
+    "id": "privacy-policy",
+    "departments": []
+  },
+  "/terms": {
+    "id": "terms",
+    "departments": []
+  },
+  "/lp/amity-university-noida": {
+    "id": "amity-noida",
+    "departments": [
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "M.A. (Clinical Psychology)",
+          "B.Sc. (Clinical Psychology) (Honours/Honours with Research)",
+          "Bachelor of Physiotherapy",
+          "Bachelor of Pharmacy",
+          "B.A. - M.A. (Clinical Psychology) \u2013 Dual Degree",
+          "M.Sc. (Clinical Embryology)",
+          "M.Pharm (Industrial Pharmacy)",
+          "M.Pharm (Pharmaceutics)",
+          "M.Pharm (Pharmacology)",
+          "M.Pharm (Pharmaceutical Analysis)",
+          "B.Sc. (Medical Biotechnology) (Honours/Honours with Research)",
+          "Master of Public Health"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Computer Science & Engineering)",
+          "B.Tech Computer Science & Engineering (Data Science)",
+          "B.Tech (Biotechnology)",
+          "B.Tech. (Artificial Intelligence)",
+          "B.Tech Computer Science & Engineering  (Internet of Things and Cyber Security Including Block Chain Technology)",
+          "B.Tech (Bioinformatics)",
+          "B.Tech (Information Technology)",
+          "B.Tech (Aerospace Engineering)",
+          "M.Tech (Computer Science & Engineering)",
+          "B.Tech (Mechanical Engineering)",
+          "B.Tech (Electronics & Communication Engg.)",
+          "B.Tech (Food Technology)"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "MCA",
+          "BCA",
+          "M.Sc. (Cyber Forensic and Cyber Security)",
+          "M.Sc. (Artificial Intelligence & Data Analytics)",
+          "M.Sc. (Data Science)",
+          "BCA (Honours/Honours with Research)",
+          "B.Sc. (Artificial Intelligence & Data Science) (Honours/Honours with Research)",
+          "BCA + MCA (Dual Degree)",
+          "MCA (with specialization in Generative AI)",
+          "MCA (with specialization in Cyber Security)",
+          "MCA (with specialization in Data Science)",
+          "B.Sc. (Cyber Security) (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "B.A.,LL.B (Hons)",
+          "B.A. (Applied Psychology) (Honours/Honours with Research)",
+          "B.A. (Hons) - Applied Psychology",
+          "M.A. (Counselling Psychology)",
+          "B.Ed.",
+          "M.A. (Organisational Psychology)",
+          "B.A. LL.B",
+          "B.P. Ed. (Bachelor of Physical Education)",
+          "B.A. (Hons) - Political Science",
+          "M.A. (Applied Psychology)",
+          "Bachelor of Physical Education & Sports",
+          "M.A. (Journalism & Mass Communication)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "BBA",
+          "MBA",
+          "BBA LL.B. (Hons)",
+          "B.Com. (Hons)",
+          "MBA (Finance)",
+          "MBA (Marketing & Sales)",
+          "MBA (HR)",
+          "BBA (Business Intelligence & Data Analytics)",
+          "BBA (International Business)",
+          "MBA (International Business)",
+          "MBA (Business Analytics)",
+          "MBA (Logistics & Supply Chain Management)"
+        ]
+      },
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B. Des. (Fashion Design)",
+          "Bachelor of Interior Design",
+          "B.Des. (User Experience Design)",
+          "BFA (Animation)",
+          "B. Des. (Product Design)",
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Communication)",
+          "B.A. (Visual Effects, Animation & Comics)",
+          "B.A. (Visual Effects, Animation & Comics) (Honours/Honours with Research)",
+          "M.A. (Visual Effects, Animation & Comics)",
+          "M. Design (Fashion & Textiles)",
+          "B. Des. (Fashion Technology)"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "M.Sc. (Biotechnology)",
+          "B.Sc. (Forensic Sciences) (Honours/Honours with Research)",
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "B.Sc. (Hons) - Biotechnology",
+          "B.Sc. (Neurosciences) (Honours/Honours with Research)",
+          "M.Sc. (Forensic Sciences)",
+          "M.Sc. (Microbiology)",
+          "M.Sc. (Geographic Information System & Remote Sensing)",
+          "B.Sc. (IT)",
+          "M.Sc. (Bioinformatics)",
+          "B.Sc. (Hons) Life Sciences",
+          "B.Sc. (Hons) - Microbiology"
+        ]
+      },
+      {
+        "name": "Law",
+        "courses": [
+          "LLM (Criminal Law)",
+          "LLM (Intellectual Property)",
+          "LLM (Business Law)",
+          "LLM (Corporate Banking & Insurance Law)",
+          "LLM (Constitutional Law)",
+          "LLM (Tax Law)",
+          "LLM (Family Law)",
+          "LLM (Cyber Law & Cyber Security)",
+          "LLM (International Trade & Economic Law)",
+          "LLM (Human Rights)"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-gurugram": {
+    "id": "amity-gurugram",
+    "departments": [
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B.Sc. (Animation & Visual Graphics) (Honours/Honours with Research)",
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Design & Technology) (Honours/Honours With Research)",
+          "B. Des. (Fashion Design & Technology) (Honours/Honours With Research) - Apprenticeship Embedded Degree Programme",
+          "B. Des. (Fashion Design) - 3 Continent",
+          "M. Des. (Fashion Design & Technology)",
+          "Bachelor of Interior Design (Honours/Honours with Research)",
+          "Bachelor of Interior Design (Honours/Honours with Research) - Apprenticeship Embedded Degree Programme"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "B.Sc (Mathematics) (Honours/Honours with Research)",
+          "B.Sc. (Chemistry) (Honours/Honours with Research)",
+          "B.Sc. (Physics) (Honours/Honours with Research)",
+          "M.Sc. (Applied Chemistry)",
+          "M.Sc. (Applied Mathematics)",
+          "M.Sc. (Applied Physics)",
+          "M.Sc. (Renewable Energy)",
+          "M.Sc. (Renewable Energy) Part Time",
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "M.Sc. (Biotechnology)",
+          "Master of Science (Biotechnology) - GATB",
+          "B.Sc. (IT) (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "M.Tech (Urban & Regional)",
+          "B.Tech (Biotechnology) (Honours/Honours With Research)",
+          "M.Tech (Biotechnology)",
+          "B.Tech (Defence Technology) (Honours/Honours With Research)",
+          "M.Tech. (Defence Technology)",
+          "B. Tech (Civil Engg.) - 3 Continent",
+          "B. Tech (Computer Science & Engg.) - 3 Continent",
+          "B. Tech (Electronics & Communications Engg.) - 3 Continent",
+          "B.Tech (Aerospace Engineering) (Honours/Honours With Research)",
+          "B.Tech (Artificial Intelligence & Machine Learning) (Honours/Honours With Research)",
+          "B.Tech (Biomedical Engineering) (Honours/Honours With Research)",
+          "B.Tech (Civil Engineering) (Honours/Honours With Research)"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "B.Sc. (Clinical Research) (Honours/Honours with Research)",
+          "Bachelor of Medical Laboratory Science",
+          "M.Sc. (Clinical Research)",
+          "Master of Medical Laboratory Science",
+          "Bachelor of Optometry",
+          "Master of Optometry",
+          "Bachelor of Pharmacy",
+          "M.Pharm (Pharmaceutical Chemistry)",
+          "M.Pharm (Pharmaceutics)",
+          "B.Sc. (Clinical Psychology) (Honours/Honours with Research)",
+          "Bachelor in Clinical Psychology",
+          "M.Sc. (Clinical Psychology)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Honours/Honours with Research)",
+          "B.Com. (Honours/Honours with Research)(ACCA Optional) - Apprenticeship Embedded Degree Programme",
+          "M.Com.",
+          "B.Com., LL.B. (Hons)",
+          "BBA LL.B. (Hons)",
+          "BBA (3 Continent)",
+          "BBA (Banking & Finance) (Honours/Honours with Research)",
+          "BBA (Business Analytics) (Honours/Honours with Research)",
+          "BBA (Digital Marketing) (Honours/Honours with Research)",
+          "BBA (Fashion Business Management) (Honours/Honours with Research)",
+          "BBA (Honours/Honours with Research)",
+          "BBA (Honours/Honours with Research) - Apprenticeship Embedded Degree Programme"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "BCA (Honours/Honours with Research)",
+          "MCA",
+          "M.Sc. (Cyber Security)",
+          "M.Sc. (Data Sciences)"
+        ]
+      },
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "B.A. (Economics) (Honours/Honours with Research)",
+          "MA (Economics)",
+          "B.A. (English) (Honours/Honours with Research)",
+          "M.A. (English)",
+          "Bachelor of Fine Arts (Honours/Honours With Research)",
+          "MFA",
+          "B.A. (French) (Honours/Honours with Research)",
+          "B.A. (German) (Honours/Honours with Research)",
+          "B.A. (Spanish) (Honours/Honours with Research)",
+          "Bachelor of Audiology & Speech Language Pathology",
+          "Bachelor of Hotel Management (Honours/Honours With Research)",
+          "Bachelor of Hotel Management (Honours/Honours With Research) - Apprenticeship Embedded Degree Programme"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-jaipur": {
+    "id": "amity-jaipur",
+    "departments": [
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B.Sc. IT (Animation & Visual Graphics) (Honours/Honours with Research)",
+          "M.Sc. IT (Graphics & Animation)",
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Design)",
+          "M. Des. (Design)",
+          "Bachelor of Interior Design"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "M.Sc. (Information Technology) - Artificial Intelligence",
+          "BCA (Honours/Honours with Research)",
+          "MCA",
+          "M.Sc. (Cyber Security)",
+          "M.Sc. (Data Sciences)"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "M.Sc. (Bioinformatics)",
+          "M.Sc. (Biotechnology)",
+          "B.Sc. (IT) (Honours/Honours with Research)",
+          "M.Sc. (Food Technology)",
+          "B.Sc. (Forensic Sciences) (Honours/Honours with Research)",
+          "M.Sc. (Forensic Sciences)",
+          "B.Sc. (Microbiology) (Honours/Honours with Research)",
+          "M.Sc. (Industrial Microbiology)",
+          "B.Sc. (Applied Psychology) (Honours/Honours with Research)",
+          "M.Sc. (Psychology)",
+          "M.Sc. (Information Technology) - Quantum Technologies"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Bioinformatics)",
+          "B.Tech (Biotechnology)",
+          "B.Tech (Chemical Engineering)",
+          "B.Tech (Civil Engineering)",
+          "B.Tech (Computer Science & Engineering)",
+          "B.Tech (Electrical & Electronics Engineering)",
+          "B.Tech (Electronics & Communication Engg.)",
+          "B.Tech (Information Technology)",
+          "B.Tech (Mechanical & Automation Engg.)",
+          "B.Tech Computer Science & Engineering (Artificial Intelligence & Machine Learning)",
+          "B.Tech Computer Science & Engineering (Cyber Security)",
+          "B.Tech Computer Science & Engineering (Data Science)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Honours/Honours with Research)",
+          "BBA LL.B. (Hons)",
+          "BBA (Honours/Honours with Research)",
+          "MBA"
+        ]
+      },
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "B.A. (Economics) (Honours/Honours with Research)",
+          "B.A. (English) (Honours/Honours with Research)",
+          "M.A. (English)",
+          "Bachelor of Fine Arts",
+          "Master of Fine Arts",
+          "B.A. (French) (Honours/Honours with Research)",
+          "Bachelor of Hotel Management",
+          "Bachelor of Hotel Management (Honours/Honours With Research)",
+          "Master of Hospitality Administration",
+          "B.A. (Journalism & Mass Communication) (Honours/Honours with Research)",
+          "M.A. (Journalism & Mass Communication)",
+          "B.A.,LL.B (Hons)"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "Bachelor of Pharmacy",
+          "Bachelor of Physiotherapy",
+          "Bachelor in Clinical Psychology",
+          "Master in Clinical Psychology"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-mumbai": {
+    "id": "amity-mumbai",
+    "departments": [
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "M.A. (Advertising & PR)",
+          "B.A. (Multimedia & Gaming) (Honours/Honours with Research)",
+          "Bachelor of Planning",
+          "B.A. (Economics) (Honours/Honours with Research)",
+          "B.A. (English) (Honours/Honours with Research)",
+          "B.A. (Film Making) (Honours/Honours with Research)",
+          "M.A. (Film & TV)",
+          "Bachelor of Fine Arts (Honours/Honours With Research)",
+          "Master of Fine Arts",
+          "B.A. (French) (Honours/Honours with Research)",
+          "B.A. (Journalism & Mass Communication) (Honours/Honours with Research)",
+          "B.A. (Journalism & Mass Communication) - 3 Continent"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Aeronautical Engineering) (Honours/Honours with Research)",
+          "B.Tech (Automobile Engineering) (Honours/Honours with Research)",
+          "B.Tech (Bioinformatics) (Honours/Honours with Research)",
+          "B.Tech (Biotechnology) (Honours/Honours With Research)",
+          "B.Tech. + M.Tech (Biotechnology) Dual Degree",
+          "M.Tech (Biotechnology)",
+          "M.Tech. (Defence Technology)",
+          "B. Tech (Civil Engg.) - 3 Continent",
+          "B. Tech (Computer Science & Engg.) - 3 Continent",
+          "B. Tech (Electronics & Communications Engg.) - 3 Continent",
+          "B.Tech (Aerospace Engineering & Avionics) (Honours/Honours With Research)",
+          "B.Tech (Artificial Intelligence & Machine Learning) (Honours/Honours With Research)"
+        ]
+      },
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B.Sc. (Animation & VFX) (Honours/Honours with Research)",
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Communication) (Honours/Honours with Research)",
+          "B. Des. (Fashion Design) (Honours/Honours with Research)",
+          "B. Des. (Fashion Design) - 3 Continent",
+          "B. Des. (Fashion Styling & Image Design) (Honours/Honours with Research)",
+          "B. Des. (Textile Product Design) (Honours/Honours with Research)",
+          "M. A. (Fashion Retail Management)",
+          "M. Des. (Fashion Technology)",
+          "M.A. (Fashion Communication & Journalism)",
+          "Bachelor of Interior Design (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "B.Sc (Mathematics) (Honours/Honours with Research)",
+          "B.Sc. (Physics) (Honours/Honours with Research)",
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "M.Sc. (Astrobiology & Space Sciences)",
+          "M.Sc. (Biotechnology)",
+          "B.Sc. (Chemistry) (Honours/Honours with Research)",
+          "M.Sc. (Applied Chemistry)",
+          "B.Sc. (IT) (Honours/Honours with Research)",
+          "B.Sc. (Digital Media & Immersive Technology) (Honours/Honours with Research)",
+          "M.Sc. (Applied Mathematics)",
+          "M.Sc. (Applied Physics)",
+          "B.Sc. (Criminal Psychology) (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Finance & Accounting) (Honours/Honours with Research)",
+          "BBA (Banking & Finance) (Honours/Honours with Research)",
+          "B.Com. (Honours/Honours with Research)",
+          "MBA (Construction Project Management)",
+          "BBA LL.B. (Hons)",
+          "MBA (Logistics & Supply Chain Management)",
+          "BBA (3 Continent)",
+          "BBA (Artificial Intelligence & Emerging Technologies) (Honours/Honours with Research)",
+          "BBA (Business Analytics) (Honours/Honours with Research)",
+          "BBA (Business Psychology) (Honours/Honours with Research)",
+          "BBA (FinTech) (Honours/Honours with Research)",
+          "BBA (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "BCA (Honours/Honours with Research)",
+          "B.Sc. (Data Science) (Honours/Honours with Research)",
+          "MCA",
+          "M.Sc. (Cyber Security)"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "Bachelor of Pharmacy",
+          "B.Sc. (Clinical Psychology) (Honours/Honours with Research)"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-gwalior": {
+    "id": "amity-gwalior",
+    "departments": [
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B.Sc. (Animation & Visual Graphics) (Honours/Honours with Research)",
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Design)",
+          "M. Des. (Fashion Design)",
+          "Bachelor of Interior Design"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "M.Sc. (Applied Chemistry)",
+          "M.Sc. (Applied Mathematics)",
+          "M.Sc. (Applied Physics)",
+          "B.Sc. (Biology) (Honours/Honours with Research)",
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "B.Sc. + M.Sc. - Biotechnology (Dual Degree)",
+          "M.Sc. (Biotechnology)",
+          "B.Sc. (IT) (Honours/Honours with Research)",
+          "M.Sc. (Environmental Sciences)",
+          "B.Sc. (Forensic Sciences) (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "Master of Planning (Urban & Regional Planning)",
+          "B.A. (Economics) (Honours/Honours with Research)",
+          "B.A. (English) (Honours/Honours with Research)",
+          "M.A. (English)",
+          "B.A. (Journalism & Mass Communication) (Honours/Honours with Research)",
+          "M.A. (Journalism & Mass Communication)",
+          "B.A.,LL.B (Hons)",
+          "B.A. (Applied Psychology) (Honours/Honours with Research)",
+          "M.A. (Applied Psychology)",
+          "B.A. (History) (Honours/Honours with Research)",
+          "B.A. (Political Science) (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "M.Sc. (Artificial Intelligence & Cyber Security)",
+          "B.Sc. (Computer Science) (Honours/Honours with Research)",
+          "BCA (Artificial Intelligence & Cyber Security) (Honours/Honours with Research)",
+          "BCA (Honours/Honours with Research)",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Biotechnology)",
+          "M.Tech (Biotechnology)",
+          "B.Tech (Civil Engineering)",
+          "B.Tech (Computer Science & Engineering)",
+          "B.Tech (Electronics & Communication Engg.)",
+          "B.Tech (Information Technology)",
+          "B.Tech (Mechanical Engineering)",
+          "M.Tech (Civil Engineering)",
+          "M.Tech (Computer Science & Engineering)",
+          "M.Tech (Electronics & Communication Engg.)",
+          "M.Tech (Mechanical Engineering)",
+          "M.Tech (Structural Engineering)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Honours/Honours with Research)",
+          "BBA LL.B. (Hons)",
+          "BBA (Honours/Honours with Research)",
+          "MBA"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "Bachelor of Pharmacy",
+          "M.Pharm (Pharmaceutics)",
+          "M.Pharm (Pharmacology)",
+          "B.Sc. (Clinical Psychology) (Honours/Honours with Research)",
+          "Bachelor in Clinical Psychology",
+          "M.A. (Clinical Psychology)",
+          "Master in Clinical Psychology"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-raipur": {
+    "id": "amity-raipur",
+    "departments": [
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B.Sc. (Animation & Visual Graphics) (Honours/Honours with Research)",
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Design)",
+          "Bachelor of Interior Design"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "B.Sc. (Microbiology) (Honours/Honours with Research)",
+          "M.Sc. (Biotechnology)",
+          "B.Sc. (IT) (Honours/Honours with Research)",
+          "M.Sc. (Microbiology)",
+          "B.Sc. (Applied Psychology) (Honours/Honours with Research)"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Biotechnology)",
+          "M.Tech (Biotechnology)",
+          "B.Tech (Civil Engineering)",
+          "B.Tech (Computer Science & Engineering)",
+          "B.Tech (Electronics & Communication Engg.)",
+          "B.Tech (Information Technology)",
+          "B.Tech (Mechanical Engineering)",
+          "M.Tech (Civil Engineering)",
+          "M.Tech (Computer Science & Engineering)",
+          "M.Tech (Electronics & Communication Engg.)",
+          "M.Tech (Mechanical Engineering)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Corporate Secretaryship) (Honours/Honours with Research)",
+          "B.Com. (Honours/Honours with Research)",
+          "BBA LL.B. (Hons)",
+          "BBA (Business Analytics & AI) (Honours/Honours with Research)",
+          "BBA (Family Business & Entrepreneurship) (Honours/Honours with Research)",
+          "BBA (Honours/Honours with Research)",
+          "MBA",
+          "MBA ( Hospital & Healthcare Management)"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "BCA (Honours/Honours with Research)",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "B.A. (Economics) (Honours/Honours with Research)",
+          "B.A. (English) (Honours/Honours with Research)",
+          "M.A. (English)",
+          "B.A. (Journalism & Mass Communication) (Honours/Honours with Research)",
+          "M.A. (Journalism & Mass Communication)",
+          "B.A.,LL.B (Hons)",
+          "B.A. (Applied Psychology) (Honours/Honours with Research)",
+          "M.A. (Applied Psychology)"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "Bachelor of Pharmacy",
+          "Bachelor in Clinical Psychology",
+          "Master in Clinical Psychology"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-lucknow": {
+    "id": "amity-lucknow",
+    "departments": [
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "MA (Advertising & Marketing Management)",
+          "B.Ed.",
+          "B.El.Ed. (Bachelor of Elementary Education)",
+          "M.Ed.",
+          "B.A. (English) (Honours/Honours with Research)",
+          "M.A. (English)",
+          "Bachelor of Fine Arts",
+          "MFA (Applied Arts)",
+          "MFA (Painting)",
+          "Bachelor of Hotel Management",
+          "B.A. (Journalism & Mass Communication) (Honours/Honours with Research)",
+          "B.A. (Journalism & Mass Communication) - 3 Continent"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "B.Sc (Mathematics) (Honours/Honours with Research)",
+          "B.Sc. (Chemistry) (Honours/Honours with Research)",
+          "B.Sc. (Physics) (Honours/Honours with Research)",
+          "M.Sc. (Applied Physics)",
+          "B.Sc. (Biotechnology) (Honours/Honours with Research)",
+          "B.Sc. (Microbiology) (Honours/Honours with Research)",
+          "M.Sc. (Biotechnology)",
+          "M.Sc. (Applied Chemistry)",
+          "B.Sc. (IT)",
+          "B.Sc. (IT) (Honours/Honours with Research)",
+          "M.Sc. (Environmental Sciences)",
+          "M.Sc. (Applied Mathematics)"
+        ]
+      },
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "Bachelor of Architecture",
+          "B. Des. (Fashion Communication)",
+          "B. Des. (Fashion Design)",
+          "B. Des. (Fashion Design) - 3 Continent",
+          "M. Design (Fashion & Textiles)",
+          "BFA (Animation)",
+          "Bachelor of Interior Design",
+          "Master of Interior Design"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Biotechnology)",
+          "M.Tech (Biotechnology)",
+          "B. Tech (Civil Engg.) - 3 Continent",
+          "B. Tech (Computer Science & Engg.) - 3 Continent",
+          "B. Tech (Electronics & Communications Engg.) - 3 Continent",
+          "B.Tech (Aerospace Engineering)",
+          "B.Tech (Civil Engineering)",
+          "B.Tech (Computer Science & Engineering)",
+          "B.Tech (Electrical & Electronics Engineering)",
+          "B.Tech (Electronics & Communication Engg.)",
+          "B.Tech (Information Technology)",
+          "B.Tech (Internet of Things)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Honours/Honours with Research)",
+          "M.Com.",
+          "MBA (Hospitality Management)",
+          "B.Com., LL.B. (Hons)",
+          "BBA LL.B. (Hons)",
+          "BBA (3 Continent)",
+          "BBA (Business Intelligence & Data Analytics) (Honours/Honours with Research)",
+          "BBA (Honours/Honours with Research)",
+          "BBA(International)",
+          "MBA",
+          "MBA (3 Continent)",
+          "MBA (Digital Marketing)"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "BCA (Honours/Honours with Research)",
+          "MCA",
+          "M.Sc. (Data Sciences)"
+        ]
+      },
+      {
+        "name": "Law",
+        "courses": [
+          "LLB",
+          "LLM (Criminal Law)",
+          "LLM (Cyber Law & Cyber Security)"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "Bachelor of Pharmacy",
+          "M.Pharm (Pharmaceutics)",
+          "M.Pharm (Pharmacology)",
+          "Bachelor in Clinical Psychology",
+          "M.A. (Clinical Psychology)",
+          "Master in Clinical Psychology"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-bengaluru": {
+    "id": "amity-bengaluru",
+    "departments": [
+      {
+        "name": "Design & Architecture",
+        "courses": [
+          "B.Sc. (Animation & VFX)",
+          "B. Des. (Fashion Design)"
+        ]
+      },
+      {
+        "name": "Computing & Data",
+        "courses": [
+          "B.Sc. (Computer Science, Mathematics, & Statistics)",
+          "B.Sc. (Physics, Maths & Computer Science)",
+          "B.Sc. (Artificial Intelligence & Machine Learning)",
+          "BCA",
+          "MCA",
+          "MCA (Artificial Intelligence & Machine Learning)",
+          "M.Sc. (Cyber Security)",
+          "M.Sc. (Data Sciences)"
+        ]
+      },
+      {
+        "name": "Sciences",
+        "courses": [
+          "B.Sc. (Economics, Mathematics & Statistics)",
+          "B.Sc. (Physics, Chemistry & Mathematics)",
+          "M.Sc. (Chemistry)",
+          "M.Sc. (Physics)",
+          "B.Sc. (Hons) - Biotechnology",
+          "M.Sc. (Biotechnology)",
+          "M.Sc. (Microbial Technology)",
+          "M.Sc - Statistics"
+        ]
+      },
+      {
+        "name": "Engineering & Technology",
+        "courses": [
+          "B.Tech (Biotechnology)",
+          "B.Tech (Computer Science & Engineering)",
+          "B.Tech (Electronics & Communication Engg.)",
+          "B.Tech (Embedded System & VLSI)",
+          "B.Tech Computer Science & Engineering (Artificial Intelligence & Machine Learning)",
+          "B.Tech Computer Science & Engineering (Cloud Computing)",
+          "B.Tech Computer Science & Engineering (Data Analytics)",
+          "B.Tech Computer Science & Engineering (DevOps)",
+          "B.Tech Computer Science & Engineering (Full Stack Development)",
+          "B.Tech Computer Science & Engineering (Internet of Things)",
+          "B.Tech Computer Science & Engineering (Robotics)",
+          "B.Tech Electrical & Electronics Engineering (Electric Vehicle Technology)"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "B.Com. (Hons)",
+          "BBA",
+          "MBA",
+          "MBA (Business Analytics & Artificial Intelligence)",
+          "BBA (Real Estate and Urban Infrastructure)",
+          "MBA (Construction Project Management)",
+          "MBA(Real Estate and Urban Infrastructure)"
+        ]
+      },
+      {
+        "name": "Humanities & Other Programmes",
+        "courses": [
+          "M.A. (English)",
+          "B.A. (Journalism & Mass Communication)",
+          "B.A.,LL.B (Hons)",
+          "B.A. (English, Psychology & Political Science)",
+          "B.A. (Psychology, Sociology & Economics)",
+          "B.A. (Hons) - Applied Psychology"
+        ]
+      },
+      {
+        "name": "Health Sciences",
+        "courses": [
+          "Bachelor of Pharmacy",
+          "B.Sc. (Clinical Psychology)",
+          "M.Sc. (Clinical Psychology)"
+        ]
+      }
+    ]
+  },
+  "/lp/amity-university-all-campuses": {
+    "id": "amity-all",
+    "departments": [
+      {
+        "name": "Campus comparison",
+        "courses": [
+          "Compare Noida programmes",
+          "Compare Gurugram programmes",
+          "Compare Jaipur programmes",
+          "Compare Mumbai programmes",
+          "Compare Gwalior programmes",
+          "Compare Raipur programmes",
+          "Compare Lucknow programmes",
+          "Compare Bengaluru programmes"
+        ]
+      }
+    ]
+  },
+  "/lp/dayananda-sagar-university-bengaluru": {
+    "id": "dsu",
+    "departments": [
+      {
+        "name": "Engineering",
+        "courses": [
+          "B.Tech \u2014 Computer Science and Engineering",
+          "B.Tech \u2014 Artificial Intelligence and Robotics",
+          "B.Tech \u2014 Data Science"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "BBA",
+          "B.Com",
+          "MBA"
+        ]
+      }
+    ]
+  },
+  "/lp/apex-university-jaipur": {
+    "id": "apex",
+    "departments": [
+      {
+        "name": "Engineering & Computing",
+        "courses": [
+          "B.Tech \u2014 Computer Science and Engineering",
+          "B.Tech \u2014 Artificial Intelligence and Machine Learning",
+          "BCA",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Business & Commerce",
+        "courses": [
+          "BBA",
+          "MBA",
+          "B.Com",
+          "M.Com"
+        ]
+      },
+      {
+        "name": "Sciences & Law",
+        "courses": [
+          "B.Sc",
+          "M.Sc",
+          "BA LLB",
+          "LLB"
+        ]
+      }
+    ]
+  }
+}
