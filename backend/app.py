@@ -13,6 +13,8 @@ from datetime import datetime, timedelta, timezone
 from functools import wraps
 from pathlib import Path
 
+from backend.lms import SCHEMA as LMS_SCHEMA
+
 from flask import Flask, abort, g, jsonify, redirect, render_template, request, session, url_for, Response
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash
@@ -86,6 +88,7 @@ def create_app(overrides=None):
             if column not in columns:
                 db.execute(f'ALTER TABLE enquiries ADD COLUMN {column} {spec}')
         db.commit()
+        db.executescript(LMS_SCHEMA)
     os.chmod(data_path, 0o600)
 
     def db():

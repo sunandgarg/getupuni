@@ -31,11 +31,20 @@ install -m 0644 "$release/deploy/getupuni-maintenance.service" /etc/systemd/syst
 install -m 0644 "$release/deploy/getupuni-maintenance.timer" /etc/systemd/system/getupuni-maintenance.timer
 install -m 0644 "$release/deploy/Caddyfile" /etc/caddy/Caddyfile
 install -m 0644 "$release/deploy/getupuni-cache.service" /etc/systemd/system/getupuni-cache.service
+install -m 0644 "$release/deploy/getupuni-lms.service" /etc/systemd/system/getupuni-lms.service
+if [ -f /home/ubuntu/getupuni-lms.env ]; then
+    install -o root -g root -m 0600 /home/ubuntu/getupuni-lms.env /etc/getupuni-lms.env
+    rm /home/ubuntu/getupuni-lms.env
+fi
 systemctl daemon-reload
 systemctl enable getupuni-cache.service
 systemctl enable --now getupuni getupuni-maintenance.timer
 systemctl restart getupuni
 curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --retry-max-time 20 -H "Host: getupuni.in" http://127.0.0.1:8000/api/health
+if [ -s /etc/getupuni-lms.env ]; then
+    systemctl enable getupuni-lms
+    systemctl restart getupuni-lms
+fi
 systemctl reload caddy
 curl --fail --silent --show-error --max-time 30 --resolve getupuni.in:443:127.0.0.1 https://getupuni.in/ -o /dev/null
 trap - ERR

@@ -119,3 +119,9 @@ Google uses the homepage favicon for the hostname and chooses when it appears in
 The distribution request in `deploy/cloudfront-trial.json` uses the existing `getupuni.in` Lightsail origin over HTTPS. Public campus HTML advertises a five-minute shared cache lifetime. The distribution caches campus routes and public assets. Its default behavior disables caching and forwards the viewer host, cookies, and request headers for same-origin API and admin operations.
 
 AWS requires account verification before creating this distribution. Once approved, use the generated CloudFront hostname for public-page benchmarks. Before directing production visitors to CloudFront, attach a validated certificate and an alias for the viewer hostname, verify session and enquiry handling there, and check cache hits on the public pages. Keep the apex pointed at Lightsail while it is the configured origin. An apex cutover requires a separate origin hostname first.
+
+### Internal LMS delivery
+
+New enquiries and subsequent contact or preference changes are queued in SQLite in the same transaction as the local save. A single systemd worker sends the latest revision to DekhoCampus using the database enquiry ID as the external ID. An interrupted delivery can be retried with the same ID. Source and medium are DGG27. The selected campus takes priority over the college for campaign attribution.
+
+Provision `DEKHOCAMPUS_LMS_API_KEY` in the root-owned, mode 0600 file `/etc/getupuni-lms.env` on Lightsail. The service reads it at startup. The public build has no access to this file. Inspect `lms_delivery` for pending and acknowledged revisions. An authentication or access-denied response puts delivery on hold while new enquiries continue to queue. Once the receiving administrator confirms access, clear the single row in `lms_hold` to resume. Check acknowledgement and downstream updates before treating a queued lead as delivered.

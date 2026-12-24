@@ -1,5 +1,9 @@
 from contextlib import closing
 import csv
+import json
+from unittest.mock import MagicMock
+from urllib.error import HTTPError
+from backend.lms import deliver
 import io
 import re
 import sqlite3
@@ -56,6 +60,36 @@ class EnquiryTests(unittest.TestCase):
         self.assertEqual(row,('amity-all','amity-mohali','B.Tech (Computer Science & Engineering)','','contact_saved'))
         self.assertEqual(create_app(self.config).test_client().get('/api/health').status_code,200)
 
+    def test_lms_queues_contact_and_updates_the_same_external_id(self):
+        lead = self.create(collegeId='amity-all', campusId='amity-mohali').json['id']
+        opener = MagicMock()
+        reply = opener.open.return_value.__enter__.return_value
+        reply.status, reply.read.return_value = 201, b'{"success":true}'
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            db.row_factory = sqlite3.Row
+            self.assertTrue(deliver(db, 'test-key', opener))
+            def payload():
+                return json.loads(opener.open.call_args.args[0].data)
+            self.assertEqual((payload()['external_id'],payload()['campaign'],payload()['state']),
+                             (lead,'amity_mohali1',''))
+            self.assertFalse(deliver(db, 'test-key', opener))
+            prefs = dict(state='Punjab',city='Mohali',course='BBA',collegeId='amity-all',campusId='amity-mohali')
+            self.assertEqual(self.client.patch('/api/enquiries/'+lead+'/preferences',json=prefs,headers=self.headers).status_code,200)
+            self.assertTrue(deliver(db, 'test-key', opener))
+            self.assertEqual((payload()['external_id'],payload()['state'],payload()['course']),(lead,'Punjab','BBA'))
+
+    def test_lms_access_denial_holds_queue(self):
+        self.create()
+        opener = MagicMock()
+        opener.open.side_effect = HTTPError('https://example.com',403,'Forbidden',{},None)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            db.row_factory = sqlite3.Row
+            self.assertTrue(deliver(db, 'test-key', opener))
+            self.assertFalse(deliver(db, 'test-key', opener))
+            self.assertEqual(db.execute('SELECT delivered FROM lms_delivery').fetchone()[0],0)
+            self.assertEqual(db.execute('SELECT reason FROM lms_hold').fetchone()[0],'HTTP 403')
+            opener.open.assert_called_once()
+
     def test_mismatched_or_combined_campus_is_rejected(self):
         for college,campus in [('geu','amity-mohali'),('amity-all','amity-all'),('amity-all','invented')]:
             self.assertEqual(self.create(collegeId=college,campusId=campus).status_code,422)
@@ -64,6 +98,7 @@ class EnquiryTests(unittest.TestCase):
         self.create()
         # Recreate a v1 database in this test's temporary directory.
         with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            db.execute('DROP TRIGGER lms_withdrawn')
             for col in ['partner_consent','partner_consent_at','partner_withdrawn_at','contact_withdrawn_at']:
                 db.execute('ALTER TABLE enquiries DROP COLUMN '+col)
             db.commit()

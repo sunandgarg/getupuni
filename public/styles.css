@@ -219,3 +219,5 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
 }
 
 .initial-consent a{text-decoration:underline;text-underline-offset:2px}
+
+.card-institution-mark{background:#fff;padding:4px 8px;border-radius:5px}.contact-dock{grid-template-columns:1fr}

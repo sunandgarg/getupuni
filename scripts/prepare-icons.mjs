@@ -109,13 +109,11 @@ async function prepare({id,title,isCollege}){
   const fileRoot=id==='site'?publicDir:path.join(publicDir,'icons',id);
   await mkdir(fileRoot,{recursive:true});
   const mark=isCollege?await institution(id):{emblem:brandEmblem,bg:navy};
-  const campus=art.campuses[id],symbol=supportSymbols[id];
-  const emblem=await fit(mark.emblem,campus?315:symbol?300:452,campus?292:symbol?335:448);
-  const main=center(emblem,symbol?215:256,campus?167:symbol?226:256);
+  const symbol=supportSymbols[id];
+  const emblem=await fit(mark.emblem,symbol?300:452,symbol?335:448);
+  const main=center(emblem,symbol?215:256,symbol?226:256);
   const layers=[main];
-  if(campus){
-    layers.push({input:svg(512,512,rect(0,335,512,177,navy)+label(256,475,campus,148,white,700,'middle')),left:0,top:0});
-  }else if(symbol){
+  if(symbol){
     const badge=svg(512,512,rect(302,302,184,184,'#17446c',48)+'<g transform="translate(324 324) scale(2.9)" fill="none" stroke="white" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">'+symbol+'</g>');
     layers.push({input:badge,left:0,top:0});
   }

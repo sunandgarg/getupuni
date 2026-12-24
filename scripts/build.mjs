@@ -17,7 +17,7 @@ export async function build() {
   const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork] = await Promise.all(
     ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json'].map(async file => JSON.parse(await read(file)))
   );
-  if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain) || !/^\+[1-9]\d{7,14}$/.test(config.contactPhone)) throw new Error('Check the site brand, domain and international contact number.');
+  if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain)) throw new Error('Check the site brand, domain and international contact number.');
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(path.join(root, 'public'), output, { recursive: true });
@@ -58,7 +58,7 @@ export async function build() {
     const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
     const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
-    const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,CONTACT_E164:config.contactPhone,CONTACT_DIGITS:config.contactPhone.slice(1),ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
+    const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
     const id=college?.id || route.slice(1) || 'site';
     const title=college?.name || iconArtwork.support[id] || config.brand+' | College and course guidance';

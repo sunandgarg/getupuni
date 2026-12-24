@@ -1,7 +1,7 @@
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const iconRoot = id => id==='site' ? '' : '/icons/'+encodeURIComponent(id);
 export function iconLinks(id) {
-  const prefix=iconRoot(id);
+  const prefix=id.startsWith('amity-')?iconRoot('amity-all'):iconRoot(id);
   return [
     '<link rel="icon" type="image/png" sizes="512x512" href="'+prefix+'/favicon.png">',
     '<link rel="shortcut icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 256x256" href="'+prefix+'/favicon.ico">',

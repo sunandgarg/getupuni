@@ -64,7 +64,7 @@ async function verifyIdentity(html,file) {
   }
   const social=html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   const card=new URL(social);assert.equal(card.origin,'https://'+config.domain);
-  assert.equal(card.pathname,prefix+'/share.png');
+  assert.equal(card.pathname,path.posix.join(path.posix.dirname(manifestURL),'share.png'));
   await readPNG(card.pathname,1200,630);
   assert.ok(html.includes('<meta name="twitter:image" content="'+social+'"'));
   if(route.startsWith('/lp/'))assert.match(html,/<a[^>]*class="brand-via"[^>]*>\s*<span>\s*via\s*<\/span>/i);
@@ -74,7 +74,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   await verifyIdentity(html,file);
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
-  assert.deepEqual(contacts.sort(), ['https://wa.me/'+config.contactPhone.slice(1),'tel:'+config.contactPhone].sort(), file+' unexpected contact destinations');
+  assert.deepEqual(contacts.sort(), [], file+' unexpected contact destinations');
   assert.ok(html.includes('third-party education'),file+' missing independent-service notice');
   if(html.includes('data-enquiry')){
     assert.match(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
@@ -90,7 +90,8 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.ok(!/Step 1 of 2|Email \(optional\)|Nothing is sent or saved/i.test(html), `${file}: outdated enquiry copy`);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,`${file}: expected exactly one page heading`);
 }
-assert.equal(distinctIcons.size,count,'Every public page has a distinct visual icon.');
+const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
+assert.equal(distinctIcons.size,count-amityCount+1,'Expected one crest per institution and separate support icons.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {

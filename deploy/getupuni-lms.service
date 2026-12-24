@@ -1,0 +1,26 @@
+[Unit]
+Description=GetUpUni internal LMS delivery - enquiry service
+After=network.target getupuni.service
+[Service]
+User=getupuni
+Group=getupuni
+WorkingDirectory=/opt/getupuni/current
+EnvironmentFile=/etc/getupuni.env
+EnvironmentFile=/etc/getupuni-lms.env
+ExecStart=/opt/getupuni/venv/bin/python -m backend.lms
+Restart=always
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/getupuni
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=384M
+[Install]
+WantedBy=multi-user.target
