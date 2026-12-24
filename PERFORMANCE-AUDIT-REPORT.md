@@ -57,3 +57,16 @@ With Lighthouse’s slower simulated mobile network and CPU profile, Amity Noida
 Campaign HTML includes first-screen styles, the mobile campus image and optimized marks. Desktop uses responsive photographs. Campaign pages render with local system fonts. The programme finder starts with its own college data, and city suggestions load after a state is chosen. The private S3 release contains every public asset. A precompressed RAM copy on the existing Lightsail instance serves visits and restores from S3 at boot.
 
 Three cold samples for each route, warm comparisons, release information and Lighthouse results are recorded in `SUMMARY.json`.
+
+## Amity Noida slow-mobile production retest
+
+Cold Lighthouse 13.9.1 navigations to the live www Amity Noida URL used simulated 150 ms RTT, 1,638.4 Kbps throughput and 4× CPU slowdown. The release trimmed unused utility CSS and reduced inline header and mobile hero image bytes.
+
+| Run | Simulated first byte (ms) | Simulated LCP (ms) | HTML transferred (bytes) |
+| --- | ---: | ---: | ---: |
+| Before | 603 | 1300 | 55,831 |
+| After 1 | 605 | 1094 | 45,664 |
+| After 2 | 633 | 1140 | 45,664 |
+| After 3 | 603 | 1203 | 45,664 |
+
+The 500 ms LCP target remains unmet. The simulated first byte alone exceeded the target on each run.

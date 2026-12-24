@@ -2,6 +2,8 @@ import { readFile, writeFile, mkdir, readdir, cp, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import postcss from 'postcss';
+import sharp from 'sharp';
 import { iconLinks, iconRoot, pageIdentity, pageManifest } from './page-icons.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +35,12 @@ export async function build() {
   const logoMime = {'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[path.extname(smallLogo).toLowerCase()];
   if(!logoMime)throw new Error('Use an SVG, PNG, JPEG or WebP site logo.');
   const logoData = await inlineImage(smallLogo,logoMime);
+  async function compactImage(file, width, quality, grayscale = false) {
+    const image = sharp(path.join(root, 'public', file)).resize({width, withoutEnlargement:true});
+    if (grayscale) image.grayscale();
+    const bytes = await image.webp({quality, effort:6}).toBuffer();
+    return 'data:image/webp;base64,' + bytes.toString('base64');
+  }
   const pageByRoute=new Map(colleges.map(college=>[college.route,college]));
   const cssCache=new Map();
   const sourceDir=path.join(root,'src/pages');
@@ -61,23 +69,38 @@ export async function build() {
       .replace('src="/app.js"','src="'+appURL+'"');
     const cssLink=html.match(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
     if (college && cssLink) {
+      const compactNoida = college.id === 'amity-noida';
       let css=cssCache.get(cssLink[1]);
       if (!css) {
         css=(await read('public'+cssLink[1])).replace(/@font-face\s*\{[^}]*\}/g,'')+'\n'+styles;
         cssCache.set(cssLink[1],css);
       }
+      if (compactNoida) {
+        const sheet = postcss.parse(css);
+        const markupAndControls = html + app;
+        sheet.walkAtRules('layer', layer => {
+          if (layer.params !== 'utilities') return;
+          for (const rule of [...(layer.nodes || [])]) {
+            // Only prune selectors that consist of a single literal utility class.
+            const match = rule.selector?.match(/^\.((?:[\w-]|\\[^\da-fA-F])+)$/u);
+            if (match && !markupAndControls.includes(match[1].replace(/\\(.)/g, '$1'))) rule.remove();
+          }
+        });
+        css = sheet.toString();
+      }
       html=html.replace(cssLink[0],()=>'<style>'+css+'</style>')
         .replace(/<link\b[^>]*href="\/styles\.css"[^>]*>/,'')
         .replace(/<link\b(?=[^>]*\bas="font")[^>]*>/g,'');
       // Render the first screen in one response, including the brand and mobile hero.
-      html=html.replace('src="'+smallLogo+'"','src="'+logoData+'"');
+      const headerLogo = compactNoida ? await compactImage(smallLogo, 260, 82) : logoData;
+      html=html.replace('src="'+smallLogo+'"','src="'+headerLogo+'"');
     }
     const tags=[...html.matchAll(/<img\b[^>]*>/gi)];
     for (const [tag] of tags) {
       const url=tag.match(/\bsrc="([^"]+)"/)?.[1];
       if (college && marks[url]) {
         const mark=marks[url];
-        const data=await inlineImage(mark.src,'image/webp');
+        const data=college.id==='amity-noida' ? await compactImage(mark.src, 263, 80) : await inlineImage(mark.src,'image/webp');
         let embedded=tag.replace('src="'+url+'"','src="'+data+'"').replace(/\s(?:width|height)="[^"]*"/g,'')
           .replace(/\s*\/?>$/, ' width="'+mark.w+'" height="'+mark.h+'">');
         if(mark.reversed)embedded=embedded.replace('class="','class="masthead-reversed ');
@@ -92,7 +115,8 @@ export async function build() {
       const clean=tag.replace(/\s(?:src|srcset|sizes|width|height|loading|decoding|fetchpriority)="[^"]*"/g,'').replace(/\s*\/?>$/,'');
       let img=clean+' width="'+large.w+'" height="'+large.h+'"';
       if(hero) {
-        const mobile=await inlineImage(mobileHeroes[url] || small.src,'image/webp');
+        const mobileFile = mobileHeroes[url] || small.src;
+        const mobile=college.id==='amity-noida' ? await compactImage(mobileFile, 384, 38, true) : await inlineImage(mobileFile,'image/webp');
         img='<picture><source media="(min-width: 701px)" srcset="'+srcset+'" sizes="100vw">'+img+' src="'+mobile+'" fetchpriority="high" decoding="sync" alt="" aria-hidden="true"></picture>';
         img=img.replace(/alt="[^"]*"(?=[^>]*alt="")/,'');
       } else {
