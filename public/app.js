@@ -386,6 +386,46 @@
       $('.planning-status',section).textContent=count===boxes.length?'Your checklist is complete. Confirm current details with the university before applying.':`${count} of ${boxes.length} planning steps checked. Your choices stay on this page only.`;
     }));
   });
+  $$('[data-geu-rail]').forEach((rail, index) => {
+    const cards = [...rail.children];
+    rail.id = 'geu-carousel-' + index;
+    const nav = document.createElement('div');
+    nav.className = 'geu-rail-nav';
+    const count = document.createElement('span');
+    const buttons = [-1, 1].map(direction => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = direction < 0 ? '←' : '→';
+      button.setAttribute('aria-label', (direction < 0 ? 'Previous: ' : 'Next: ') + rail.dataset.geuRail);
+      button.setAttribute('aria-controls', rail.id);
+      return button;
+    });
+    nav.append(count, ...buttons);
+    rail.after(nav);
+    function position() {
+      const start = cards[0].getBoundingClientRect().left;
+      return cards.map(card => card.getBoundingClientRect().left - start);
+    }
+    function sync() {
+      if (!rail.clientWidth) return;
+      const atEnd = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+      const offsets = position();
+      const current = atEnd ? cards.length - 1 : offsets.reduce((best, x, i) =>
+        Math.abs(x - rail.scrollLeft) < Math.abs(offsets[best] - rail.scrollLeft) ? i : best, 0);
+      count.textContent = (current + 1) + ' / ' + cards.length;
+      buttons[0].disabled = rail.scrollLeft <= 2;
+      buttons[1].disabled = atEnd;
+      return current;
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      const next = Math.max(0, Math.min(cards.length - 1, sync() + (i ? 1 : -1)));
+      rail.scrollTo({left:position()[next],behavior:reduceMotion ? 'instant' : 'smooth'});
+    }));
+    rail.addEventListener('scroll', sync, {passive:true});
+    new ResizeObserver(sync).observe(rail);
+    sync();
+  });
+
   const collegeCards=$$('[data-college-card]');
   if(collegeCards.length){
     const searchBox=document.createElement('div');searchBox.className='college-search course-search';

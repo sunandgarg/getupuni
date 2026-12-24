@@ -221,3 +221,27 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
 .initial-consent a{text-decoration:underline;text-underline-offset:2px}
 
 .card-institution-mark{background:#fff;padding:4px 8px;border-radius:5px}.contact-dock{grid-template-columns:1fr}
+
+.geu-rail-nav{display:none}
+@media(max-width:700px){
+ body[data-route="/lp/graphic-era-university-dehradun"] main{--geu-space:1.75rem}
+ body[data-route="/lp/graphic-era-university-dehradun"] main :is(.py-20,.planning-section,.sources-section){padding-block:var(--geu-space)}
+ body[data-route="/lp/graphic-era-university-dehradun"] main :is(.mt-12,.mt-14){margin-top:1.15rem}
+ body[data-route="/lp/graphic-era-university-dehradun"] main :is(.gap-10,.gap-12){gap:1.25rem}
+ body[data-route="/lp/graphic-era-university-dehradun"] main h2{line-height:1.12}
+ body[data-route="/lp/graphic-era-university-dehradun"] #placements dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-route="/lp/graphic-era-university-dehradun"] #placements dl>div{padding:.7rem}
+ body[data-route="/lp/graphic-era-university-dehradun"] #placements dd{font-size:1.3rem}
+ body[data-route="/lp/graphic-era-university-dehradun"] .sources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .geu-rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(85%,22rem);grid-auto-rows:auto;gap:.7rem;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-block:.2rem .5rem;min-width:0}
+ .geu-rail>*{grid-column:auto;grid-row:auto;scroll-snap-align:start;width:100%;min-width:0;margin:0}
+ .geu-rail[data-geu-rail="Application highlights"] article{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ .geu-rail[data-geu-rail="Application highlights"] .ph{height:8rem;min-height:8rem;aspect-ratio:auto;order:0}
+ .geu-rail article>.p-6,.geu-rail article.p-7{padding:1rem}
+ .geu-rail[data-geu-rail="Campus photos"]>*{height:10rem}
+ .geu-rail[data-geu-rail="Placement highlights"]{grid-auto-columns:62%;padding-bottom:.5rem}
+ .geu-rail-nav{display:flex;align-items:center;justify-content:flex-end;gap:.55rem;margin:.25rem 0 .5rem;font:600 .8rem/1 system-ui}
+ .geu-rail-nav button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:inherit;background:transparent;font:600 1.1rem/1 system-ui;cursor:pointer}
+ .geu-rail-nav button:disabled{opacity:.35}
+ #placements .geu-rail-nav{padding:0 1rem 1rem}
+}
