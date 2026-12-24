@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 27, 'Expected homepage, twenty-two college pages, and four supporting pages.');
+assert.equal(count, 32, 'Expected homepage, twenty-seven college pages, and four supporting pages.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -28,6 +28,8 @@ async function checkReference(url, origin) {
 }
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
   const html=await readFile(file,'utf8');
+  assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
+  assert.ok(!/<a\b[^>]*href="(?:https?:|\/\/|mailto:|tel:)/i.test(html),`${file}: outgoing link remains`);
   assert.ok(html.includes(config.brand),`${file}: brand missing`);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(html),`${file}: unresolved template token`);
   assert.ok(!/CollegeApply|collegeapply\.org|Kampudekho|\{\{BRAND\}\}/i.test(html),`${file}: reference brand leaked`);
@@ -45,7 +47,7 @@ for(const file of files.filter(f=>f.endsWith('.css'))) {
 }
 const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'));
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
-assert.equal(colleges.length,22);
+assert.equal(colleges.length,27);
 let departments=0,courses=0;
 for(const college of colleges) {
   assert.equal(pages[college.route].id,college.id);

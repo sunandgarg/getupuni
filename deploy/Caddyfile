@@ -4,10 +4,7 @@
         disable_tlsalpn_challenge
     }
 }
-www.getupuni.in {
-    redir https://getupuni.in{uri} permanent
-}
-getupuni.in {
+getupuni.in, www.getupuni.in {
     encode zstd gzip
     header {
         Strict-Transport-Security "max-age=31536000"
@@ -17,23 +14,108 @@ getupuni.in {
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
         -Server
     }
+    map {path} {site_object} {
+        /about /about/index.html
+        /about/ /about/index.html
+        /contact /contact/index.html
+        /contact/ /contact/index.html
+        / /index.html
+        /lp/amity-university-all-campuses /lp/amity-university-all-campuses/index.html
+        /lp/amity-university-all-campuses/ /lp/amity-university-all-campuses/index.html
+        /lp/amity-university-bengaluru /lp/amity-university-bengaluru/index.html
+        /lp/amity-university-bengaluru/ /lp/amity-university-bengaluru/index.html
+        /lp/amity-university-greater-noida /lp/amity-university-greater-noida/index.html
+        /lp/amity-university-greater-noida/ /lp/amity-university-greater-noida/index.html
+        /lp/amity-university-gurugram /lp/amity-university-gurugram/index.html
+        /lp/amity-university-gurugram/ /lp/amity-university-gurugram/index.html
+        /lp/amity-university-gwalior /lp/amity-university-gwalior/index.html
+        /lp/amity-university-gwalior/ /lp/amity-university-gwalior/index.html
+        /lp/amity-university-jaipur /lp/amity-university-jaipur/index.html
+        /lp/amity-university-jaipur/ /lp/amity-university-jaipur/index.html
+        /lp/amity-university-kolkata /lp/amity-university-kolkata/index.html
+        /lp/amity-university-kolkata/ /lp/amity-university-kolkata/index.html
+        /lp/amity-university-lucknow /lp/amity-university-lucknow/index.html
+        /lp/amity-university-lucknow/ /lp/amity-university-lucknow/index.html
+        /lp/amity-university-mohali /lp/amity-university-mohali/index.html
+        /lp/amity-university-mohali/ /lp/amity-university-mohali/index.html
+        /lp/amity-university-mumbai /lp/amity-university-mumbai/index.html
+        /lp/amity-university-mumbai/ /lp/amity-university-mumbai/index.html
+        /lp/amity-university-noida /lp/amity-university-noida/index.html
+        /lp/amity-university-noida/ /lp/amity-university-noida/index.html
+        /lp/amity-university-patna /lp/amity-university-patna/index.html
+        /lp/amity-university-patna/ /lp/amity-university-patna/index.html
+        /lp/amity-university-raipur /lp/amity-university-raipur/index.html
+        /lp/amity-university-raipur/ /lp/amity-university-raipur/index.html
+        /lp/amity-university-ranchi /lp/amity-university-ranchi/index.html
+        /lp/amity-university-ranchi/ /lp/amity-university-ranchi/index.html
+        /lp/apex-university-jaipur /lp/apex-university-jaipur/index.html
+        /lp/apex-university-jaipur/ /lp/apex-university-jaipur/index.html
+        /lp/dayananda-sagar-university-bengaluru /lp/dayananda-sagar-university-bengaluru/index.html
+        /lp/dayananda-sagar-university-bengaluru/ /lp/dayananda-sagar-university-bengaluru/index.html
+        /lp/dbs-doon-business-school-dehradun /lp/dbs-doon-business-school-dehradun/index.html
+        /lp/dbs-doon-business-school-dehradun/ /lp/dbs-doon-business-school-dehradun/index.html
+        /lp/dev-bhoomi-uttarakhand-university-dehradun /lp/dev-bhoomi-uttarakhand-university-dehradun/index.html
+        /lp/dev-bhoomi-uttarakhand-university-dehradun/ /lp/dev-bhoomi-uttarakhand-university-dehradun/index.html
+        /lp/gniot-greater-noida /lp/gniot-greater-noida/index.html
+        /lp/gniot-greater-noida/ /lp/gniot-greater-noida/index.html
+        /lp/graphic-era-university-dehradun /lp/graphic-era-university-dehradun/index.html
+        /lp/graphic-era-university-dehradun/ /lp/graphic-era-university-dehradun/index.html
+        /lp/iilm-university-gurugram /lp/iilm-university-gurugram/index.html
+        /lp/iilm-university-gurugram/ /lp/iilm-university-gurugram/index.html
+        /lp/ims-unison-university-dehradun /lp/ims-unison-university-dehradun/index.html
+        /lp/ims-unison-university-dehradun/ /lp/ims-unison-university-dehradun/index.html
+        /lp/noida-international-university /lp/noida-international-university/index.html
+        /lp/noida-international-university/ /lp/noida-international-university/index.html
+        /lp/quantum /lp/quantum/index.html
+        /lp/quantum/ /lp/quantum/index.html
+        /lp/roorkee-institute-of-technology-roorkee /lp/roorkee-institute-of-technology-roorkee/index.html
+        /lp/roorkee-institute-of-technology-roorkee/ /lp/roorkee-institute-of-technology-roorkee/index.html
+        /lp/upes-dehradun /lp/upes-dehradun/index.html
+        /lp/upes-dehradun/ /lp/upes-dehradun/index.html
+        /lp/uttaranchal-university-uit-dehradun /lp/uttaranchal-university-uit-dehradun/index.html
+        /lp/uttaranchal-university-uit-dehradun/ /lp/uttaranchal-university-uit-dehradun/index.html
+        /privacy-policy /privacy-policy/index.html
+        /privacy-policy/ /privacy-policy/index.html
+        /terms /terms/index.html
+        /terms/ /terms/index.html
+        default {path}
+    }
     @backend path /api/* /admin /admin/*
     handle @backend {
         reverse_proxy 127.0.0.1:8000
     }
     handle {
-        root * /opt/getupuni/current/dist
         header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
-        @private path /.git/* /.env* /backend/* /deploy/*
-        respond @private 404
-        @assets path /assets/*
-        header @assets Cache-Control "public, max-age=86400"
-        try_files {path} {path}/index.html
-        file_server
+        @unsupported not method GET HEAD
+        respond @unsupported 405
+        route {
+            rewrite * /site/20261224T132035Z{site_object}?
+            reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
+                header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
+                header_up -Cookie
+                header_up -Authorization
+                header_up -X-CSRF-Token
+                header_up -Referer
+                header_up -Origin
+                header_up -X-Forwarded-For
+                header_up -X-Forwarded-Host
+                header_down -Server
+                header_down -X-Amz-Request-Id
+                header_down -X-Amz-Id-2
+                header_down -X-Amz-Version-Id
+                header_down -X-Amz-Server-Side-Encryption
+                @missing status 403 404
+                handle_response @missing {
+                    root * /opt/getupuni/current/dist
+                    rewrite * /404.html
+                    file_server {
+                        status 404
+                    }
+                }
+            }
+        }
     }
     handle_errors {
-        root * /opt/getupuni/current/dist
-        rewrite * /404.html
-        file_server
+        respond "The website is temporarily unavailable. Please try again shortly." 503
     }
 }

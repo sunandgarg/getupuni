@@ -28,6 +28,7 @@ def create_app(overrides=None):
         DATABASE=os.environ.get('DATABASE_PATH', '/var/lib/getupuni/leads.sqlite3'),
         ADMIN_USER=os.environ.get('ADMIN_USER', 'owner'),
         ADMIN_PASSWORD_HASH=os.environ.get('ADMIN_PASSWORD_HASH', ''),
+        ADMIN_AUTH_VERSION=os.environ.get('ADMIN_AUTH_VERSION', 'initial'),
         SESSION_COOKIE_NAME='getupuni_session',
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SECURE=os.environ.get('APP_ENV') == 'production',
@@ -171,7 +172,13 @@ def create_app(overrides=None):
         college = text(data, 'collegeId', 70)
         if college and college not in college_names:
             errors['university'] = 'Choose a listed college.'
-        return (name, email, phone, college), errors
+        campus = text(data, 'campusId', 70)
+        course = text(data, 'course', 240)
+        if campus and (campus not in college_names or not campus.startswith('amity-') or campus == 'amity-all' or college not in ('amity-all', campus)):
+            errors['campus'] = 'Choose a listed campus for this university.'
+        if data.get('course') and not course:
+            errors['course'] = 'Choose a shorter course description.'
+        return (name, email, phone, college, campus, course), errors
 
     @app.get('/api/session')
     def get_session():
@@ -210,8 +217,8 @@ def create_app(overrides=None):
         lead_id, timestamp = str(uuid.uuid4()), now()
         with db() as connection:
             connection.execute('''INSERT OR IGNORE INTO enquiries
-              (id,owner_id,request_key,name,email,phone,college_id,landing_path,attribution,consent_version,consent_at,created_at,updated_at)
-              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+              (id,owner_id,request_key,name,email,phone,college_id,campus_id,course,landing_path,attribution,consent_version,consent_at,created_at,updated_at)
+              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
               (lead_id,owner,key,*values,landing,json.dumps(attribution),CONSENT_VERSION,timestamp,timestamp,timestamp))
         saved = db().execute('SELECT id,status FROM enquiries WHERE owner_id=? AND request_key=?',(owner,key)).fetchone()
         return jsonify(id=saved['id'],status=saved['status']), 201
@@ -232,7 +239,7 @@ def create_app(overrides=None):
         if errors:
             return jsonify(error='Check the highlighted fields.',fields=errors),422
         with db() as connection:
-            connection.execute('UPDATE enquiries SET name=?,email=?,phone=?,college_id=?,consent_at=?,updated_at=? WHERE id=? AND owner_id=?', (*values,now(),now(),lead_id,session['visitor_id']))
+            connection.execute('UPDATE enquiries SET name=?,email=?,phone=?,college_id=?,campus_id=?,course=?,consent_at=?,updated_at=? WHERE id=? AND owner_id=?', (*values,now(),now(),lead_id,session['visitor_id']))
         return jsonify(id=lead_id,status=owned_lead(lead_id)['status'])
 
     @app.patch('/api/enquiries/<lead_id>/preferences')
@@ -244,14 +251,14 @@ def create_app(overrides=None):
         data = request.get_json(silent=True)
         if not isinstance(data,dict):
             return jsonify(error='Send valid study preferences.'),400
-        state, city, course = text(data,'state',70), text(data,'city',100), text(data,'course',120)
+        state, city, course = text(data,'state',70), text(data,'city',100), text(data,'course',240)
         college, campus = text(data,'collegeId',70), text(data,'campusId',70)
         errors={}
         if state not in states: errors['state']='Select your state.'
         if len(city)<2: errors['city']='Enter your city.'
         if len(course)<2: errors['course']='Select a course or area of interest.'
         if college and college not in college_names: errors['university']='Choose a listed college.'
-        if campus and (campus not in college_names or not campus.startswith('amity-')): errors['campus']='Choose a listed campus.'
+        if campus and (campus not in college_names or not campus.startswith('amity-') or campus=='amity-all' or college not in ('amity-all',campus)): errors['campus']='Choose a listed campus for this university.'
         if errors: return jsonify(error='Check the highlighted fields.',fields=errors),422
         with db() as connection:
             connection.execute('''UPDATE enquiries SET state=?,city=?,course=?,college_id=?,campus_id=?,
@@ -262,7 +269,7 @@ def create_app(overrides=None):
     def admin_required(fn):
         @wraps(fn)
         def wrapped(*args,**kwargs):
-            if not session.get('admin'):
+            if not session.get('admin') or session.get('admin_version') != app.config['ADMIN_AUTH_VERSION']:
                 return redirect(url_for('login'))
             return fn(*args,**kwargs)
         return wrapped
@@ -274,11 +281,11 @@ def create_app(overrides=None):
         if request.method=='POST':
             if limited('admin-login',5,900):
                 return render_template('login.html',csrf=session['csrf'],error='Please wait before trying again.'),429
-            user=request.form.get('username','')
+            user=request.form.get('username','').strip().lower()
             password=request.form.get('password','')
             valid=check_password_hash(app.config['ADMIN_PASSWORD_HASH'],password[:512])
-            if secrets.compare_digest(user,app.config['ADMIN_USER']) and valid:
-                session.clear();visitor();session['admin']=True
+            if secrets.compare_digest(user,app.config['ADMIN_USER'].lower()) and valid:
+                session.clear();visitor();session['admin']=True;session['admin_version']=app.config['ADMIN_AUTH_VERSION']
                 return redirect(url_for('dashboard'))
             error='The sign-in details are not correct.'
         return render_template('login.html',csrf=session['csrf'],error=error)
@@ -308,7 +315,7 @@ def create_app(overrides=None):
         leads=db().execute('SELECT * FROM enquiries'+where+' ORDER BY created_at DESC LIMIT 50 OFFSET ?',(*params,(page-1)*50)).fetchall()
         total=db().execute('SELECT count(*) FROM enquiries'+where,params).fetchone()[0]
         counts=dict(db().execute('SELECT status,count(*) FROM enquiries GROUP BY status').fetchall())
-        return render_template('dashboard.html',leads=leads,counts=counts,total=total,page=page,status=status,college=college,colleges=college_names,csrf=session['csrf'])
+        return render_template('dashboard.html',leads=leads,counts=counts,total=total,page=page,status=status,college=college,colleges=college_names,csrf=session['csrf'],admin_user=app.config['ADMIN_USER'])
 
     @app.get('/admin/export.csv')
     @admin_required

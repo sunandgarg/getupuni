@@ -18,7 +18,7 @@ class EnquiryTests(unittest.TestCase):
 
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
-        self.config={'TESTING':True,'SECRET_KEY':'test-session-secret-not-for-production','DATABASE':str(Path(self.tmp.name)/'leads.sqlite3'),'ADMIN_PASSWORD_HASH':self.password_hash,'SESSION_COOKIE_SECURE':False}
+        self.config={'TESTING':True,'SECRET_KEY':'test-session-secret-not-for-production','DATABASE':str(Path(self.tmp.name)/'leads.sqlite3'),'ADMIN_PASSWORD_HASH':self.password_hash,'ADMIN_USER':'owner','SESSION_COOKIE_SECURE':False}
         self.app=create_app(self.config)
         self.client=self.app.test_client()
         self.csrf=self.client.get('/api/session').json['csrfToken']
@@ -47,6 +47,26 @@ class EnquiryTests(unittest.TestCase):
         with closing(sqlite3.connect(self.config['DATABASE'])) as db:
             self.assertEqual(db.execute('SELECT count(*) FROM enquiries').fetchone()[0],1)
             self.assertEqual(db.execute('SELECT state,city,course,status FROM enquiries').fetchone(),('Uttarakhand','Dehradun','B.Tech CSE','preferences_saved'))
+
+    def test_campus_and_shortlist_interest_survive_abandonment(self):
+        response=self.create(collegeId='amity-all',campusId='amity-mohali',course='B.Tech (Computer Science & Engineering)')
+        self.assertEqual(response.status_code,201)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            row=db.execute('SELECT college_id,campus_id,course,state,status FROM enquiries').fetchone()
+        self.assertEqual(row,('amity-all','amity-mohali','B.Tech (Computer Science & Engineering)','','contact_saved'))
+        self.assertEqual(create_app(self.config).test_client().get('/api/health').status_code,200)
+
+    def test_mismatched_or_combined_campus_is_rejected(self):
+        for college,campus in [('geu','amity-mohali'),('amity-all','amity-all'),('amity-all','invented')]:
+            self.assertEqual(self.create(collegeId=college,campusId=campus).status_code,422)
+
+    def test_admin_session_is_revoked_when_credentials_rotate(self):
+        response=self.client.post('/admin/login',data={'username':'owner','password':'test-password-only','csrf':self.csrf},headers={'Origin':'http://localhost'})
+        self.assertEqual(response.status_code,302)
+        self.assertEqual(self.client.get('/admin').status_code,200)
+        self.app.config['ADMIN_AUTH_VERSION']='rotated-credentials'
+        self.assertEqual(self.client.get('/admin').status_code,302)
+        self.assertEqual(self.client.get('/admin/export.csv').status_code,302)
 
     def test_email_and_consent_are_required(self):
         response=self.create(email='',consent=False)

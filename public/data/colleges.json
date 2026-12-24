@@ -96,7 +96,7 @@
   },
   {
     "id": "amity-all",
-    "name": "Amity University \u2014 All Campuses",
+    "name": "Amity University",
     "route": "/lp/amity-university-all-campuses"
   },
   {
@@ -108,5 +108,30 @@
     "id": "apex",
     "name": "Apex University",
     "route": "/lp/apex-university-jaipur"
+  },
+  {
+    "id": "amity-mohali",
+    "name": "Amity University Mohali",
+    "route": "/lp/amity-university-mohali"
+  },
+  {
+    "id": "amity-patna",
+    "name": "Amity University Patna",
+    "route": "/lp/amity-university-patna"
+  },
+  {
+    "id": "amity-kolkata",
+    "name": "Amity University Kolkata",
+    "route": "/lp/amity-university-kolkata"
+  },
+  {
+    "id": "amity-ranchi",
+    "name": "Amity University Ranchi",
+    "route": "/lp/amity-university-ranchi"
+  },
+  {
+    "id": "amity-greater-noida",
+    "name": "Amity University Greater Noida",
+    "route": "/lp/amity-university-greater-noida"
   }
 ]

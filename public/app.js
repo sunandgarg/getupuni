@@ -11,6 +11,7 @@
   const fetchJSON = url => fetch(url).then(response => { if (!response.ok) throw new Error(`Could not load ${url}`); return response.json(); });
   const dataPromise = Promise.all([fetchJSON('/data/colleges.json'), fetchJSON('/data/pages.json'), fetchJSON('/data/places.json')]);
   dataPromise.catch(() => {}); // handled by each dependent widget
+  const requestEnquiry = (detail = {}) => document.dispatchEvent(new CustomEvent('getupuni:enquire', { detail }));
 
   if (config.logoCrop) {
     Object.entries(config.logoCrop).forEach(([key, value]) => document.documentElement.style.setProperty(`--logo-${key}`, value));
@@ -74,7 +75,7 @@
       const tabLayout = panel.parentElement;
       const explorer = document.createElement('div');
       explorer.className = 'course-tools';
-      explorer.innerHTML = '<div class="course-search"><label for="programme-search">Find your programme</label><div><input id="programme-search" type="search" placeholder="Search a course or department…" maxlength="120" aria-controls="course-results"><button type="button" class="search-clear" hidden>Clear search</button></div><p>Explore the catalogue without sharing your contact details.</p></div><div class="shortlist-box" hidden><div class="shortlist-heading"><strong>Your course shortlist</strong><button type="button" class="shortlist-clear">Clear shortlist</button></div><ul></ul><p>Saved for this page only. Confirm current course availability with the university.</p></div><p class="course-result-count" role="status" aria-live="polite"></p><div id="course-results" hidden></div>';
+      explorer.innerHTML = '<div class="course-search"><label for="programme-search">Find your programme</label><div><input id="programme-search" type="search" placeholder="Search a course or department…" maxlength="120" aria-controls="course-results"><button type="button" class="search-clear" hidden>Clear search</button></div><p>Find your course, then request personalised admission guidance.</p></div><div class="shortlist-box" hidden><div class="shortlist-heading"><strong>Your course shortlist</strong><button type="button" class="shortlist-clear">Clear shortlist</button></div><ul></ul><p>Your submitted course interest is saved with your enquiry. Confirm current availability before applying.</p></div><p class="course-result-count" role="status" aria-live="polite"></p><div id="course-results" hidden></div>';
       tabLayout.before(explorer);
       const search = $('#programme-search', explorer);
       const results = $('#course-results', explorer);
@@ -93,16 +94,19 @@
         });
         $$('[data-course-key]', $('#programs')).forEach(button=>{
           const saved=chosen.has(button.dataset.courseKey);
-          button.setAttribute('aria-pressed',String(saved));button.textContent=saved?'Saved ✓':'Shortlist +';
+          button.setAttribute('aria-pressed',String(saved));button.textContent=saved?'Shortlisted ✓':'Shortlist +';
         });
       }
       function shortlistButton(course) {
         const button=document.createElement('button');button.type='button';button.className='course-save';button.dataset.courseKey=course.key;
-        button.textContent=chosen.has(course.key)?'Saved ✓':'Shortlist +';button.setAttribute('aria-pressed',String(chosen.has(course.key)));
+        button.textContent=chosen.has(course.key)?'Shortlisted ✓':'Shortlist +';button.setAttribute('aria-pressed',String(chosen.has(course.key)));
         button.setAttribute('aria-label',`Shortlist ${course.name}`);
         button.addEventListener('click',()=>{
-          if(chosen.has(course.key))chosen.delete(course.key);else chosen.set(course.key,course);
-          updateShortlist();resultCount.textContent=`${chosen.size} ${chosen.size === 1 ? 'course' : 'courses'} in your shortlist. Selections stay on this page only.`;
+          const campus = route.includes('amity-university-all-campuses') ? departments.find(d=>d.name===course.department)?.campusId : '';
+          requestEnquiry({course:course.name,campusId:campus,action:'shortlist',onSaved:savedCourse=>{
+            if(savedCourse!==course.name)return false;
+            chosen.set(course.key,course);updateShortlist();resultCount.textContent='Shortlisted. Your course interest and contact enquiry are saved.';return true;
+          }});
         });return button;
       }
       function runSearch() {
@@ -141,7 +145,8 @@
           const icon = $('svg', item)?.cloneNode(true);
           item.replaceChildren();
           if (icon) item.append(icon);
-          const name=document.createElement('span');name.textContent=course;name.className='course-name';
+          const name=document.createElement('button');name.type='button';name.textContent=course;name.className='course-name course-name-action';
+          name.addEventListener('click',()=>requestEnquiry({course,campusId:department.campusId||''}));
           item.classList.add('course-with-action');
           item.append(name,shortlistButton({key:`${index}:${courseIndex}`,name:course,department:department.name})); list.append(item);
         });
@@ -149,14 +154,14 @@
         const icon = $('svg', link)?.cloneNode(true);
         link.replaceChildren(document.createTextNode(`Get fees and eligibility for ${department.name}`));
         if (icon) link.append(icon);
-        link.addEventListener('click', () => { document.dispatchEvent(new CustomEvent('getupuni:interest', { detail: department.name })); });
+        link.addEventListener('click', event => { event.preventDefault();event.stopPropagation();requestEnquiry({course:department.name,campusId:department.campusId||''}); });
         panel.append(heading, list, link);
         panel.setAttribute('aria-labelledby', tabs[index].id);
         if (focus) tabs[index].focus();
       }
       tabs.forEach((tab, i) => {
         tab.id = `department-${i}`; tab.setAttribute('aria-controls', panel.id); tab.tabIndex = i ? -1 : 0;
-        tab.addEventListener('click', () => selectTab(i));
+        tab.addEventListener('click', () => {selectTab(i);if(departments[i]?.campusId)requestEnquiry({campusId:departments[i].campusId});});
         tab.addEventListener('keydown', event => {
           let next;
           if (['ArrowRight', 'ArrowDown'].includes(event.key)) next = (i + 1) % tabs.length;
@@ -201,6 +206,31 @@
     let selection = form.dataset.college || '';
     let collegeList = [], pageData = {}, places = {}, preferencePanel, success;
     let details = { state: '', city: '', course: '', campus: '' };
+    let pendingSaved;
+    const context=document.createElement('p');context.className='enquiry-context';context.hidden=true;contactPanel.before(context);
+    const placeholder=document.createComment('Enquiry form home');container.before(placeholder);
+    const modal=document.createElement('dialog');modal.className='lead-dialog';modal.setAttribute('aria-label','GetUpUni admission enquiry');
+    modal.innerHTML='<div class="lead-dialog-bar"><span>GetUpUni · Admission guidance</span><button type="button" aria-label="Close enquiry form">×</button></div><div class="lead-dialog-content"></div>';
+    (container.closest('.min-h-dvh')||document.body).append(modal);
+    let returnFocus;
+    $('button',modal).addEventListener('click',()=>modal.close());
+    modal.addEventListener('click',event=>{if(event.target===modal)modal.close();});
+    modal.addEventListener('close',()=>{placeholder.after(container);document.body.classList.remove('enquiry-modal-open');returnFocus?.focus({preventScroll:true});});
+    function openForm(detail={}){
+      if(stage==='preferences')remember();
+      const next=detail.collegeId||selection;
+      if(next!==selection){selection=next;leadId=null;requestKey=crypto.randomUUID();details={state:details.state,city:details.city,course:'',campus:''};success?.remove();success=null;showContact();}
+      if(detail.campusId&&detail.campusId!==details.campus){details.campus=detail.campusId;if(!detail.course)details.course='';}
+      if(detail.course)details.course=detail.course.slice(0,240);
+      if(detail.onSaved||detail.course||detail.campusId||detail.collegeId)pendingSaved=detail.onSaved;
+      const label=collegeList.find(c=>c.id===(details.campus||selection))?.name||originalHeading;
+      context.textContent=[label,details.course,detail.action==='shortlist'?'Submit your enquiry to shortlist this course.':''].filter(Boolean).join(' - ');context.hidden=false;
+      if(stage==='complete'&&(detail.course||detail.campusId)){success?.remove();success=null;showPreferences();}
+      else if(stage==='preferences')renderPreferences();
+      if(!modal.open){returnFocus=document.activeElement;$('.lead-dialog-content',modal).append(container);modal.showModal();document.body.classList.add('enquiry-modal-open');}
+      (stage==='contact'?form.elements.name:stage==='preferences'?form.elements.state:success)?.focus({preventScroll:true});
+    }
+    document.addEventListener('getupuni:enquire',event=>openForm(event.detail));
     dataPromise.then(([colleges,pages,cities])=>{collegeList=colleges;pageData=pages;places=cities;}).catch(()=>{});
     const id = name => `enquiry-${formIndex}-${name}`;
     const message = document.createElement('p'); message.className='enquiry-feedback';message.setAttribute('role','status');message.hidden=true;
@@ -234,7 +264,7 @@
       const university=form.dataset.college?'':field('university','College',`<select class="local-input" name="university" id="${id('university')}"><option value="">Help me choose</option>${collegeList.map(c=>`<option value="${escape(c.id)}">${escape(c.name)}</option>`).join('')}</select>`);
       const campus=selection==='amity-all'?field('campus','Preferred Amity campus',`<select class="local-input" name="campus" id="${id('campus')}"><option value="">Help me choose</option>${collegeList.filter(c=>c.id.startsWith('amity-')&&c.id!=='amity-all').map(c=>`<option value="${escape(c.id)}">${escape(c.name)}</option>`).join('')}</select>`):'';
       preferencePanel.innerHTML='<p class="enquiry-saved-note">Your contact enquiry is saved. Add your preferences for more relevant guidance.</p>'+university+campus+`<div class="local-two-col">${field('state','State',`<select name="state" id="${id('state')}" class="local-input" autocomplete="address-level1" required><option value="">Select state</option>${options(states)}</select>`)}${field('city','City',`<input name="city" id="${id('city')}" list="${id('cities')}" autocomplete="address-level2" class="local-input" placeholder="Your city" maxlength="100" required><datalist id="${id('cities')}"></datalist>`)}</div>`+
-        field('course','Course',`<input name="course" id="${id('course')}" class="local-input" list="${id('courses')}" placeholder="Choose or type your preferred course" maxlength="120" required><datalist id="${id('courses')}"></datalist>`)+
+        field('course','Course',`<input name="course" id="${id('course')}" class="local-input" list="${id('courses')}" placeholder="Choose or type your preferred course" maxlength="240" required><datalist id="${id('courses')}"></datalist>`)+
         `<div class="local-form-actions"><button type="button" class="local-back" aria-label="Edit contact details">←</button><button type="submit" class="local-primary press">Save my preferences ${arrow}</button></div>`;
       contactPanel.after(preferencePanel);
       if(form.elements.university)form.elements.university.value=selection;
@@ -242,13 +272,13 @@
       const updateCities=()=>{const list=document.getElementById(id('cities'));list.replaceChildren();(places[form.elements.state.value]||[]).forEach(city=>{const option=document.createElement('option');option.value=city;list.append(option);});};
       const updateCourses=()=>{const list=document.getElementById(id('courses'));list.replaceChildren();const selected=form.elements.campus?.value||form.elements.university?.value||selection;const page=Object.values(pageData).find(page=>page.id===selected);const courseNames=page?.departments?.flatMap(d=>d.courses)||courses;Array.from(new Set(courseNames)).forEach(course=>{const option=document.createElement('option');option.value=course;list.append(option);});};
       form.elements.state.addEventListener('change',()=>{form.elements.city.value='';updateCities();});
-      form.elements.university?.addEventListener('change',()=>{remember();renderPreferences();});
-      form.elements.campus?.addEventListener('change',updateCourses);
+      form.elements.university?.addEventListener('change',()=>{remember();details.campus='';details.course='';renderPreferences();});
+      form.elements.campus?.addEventListener('change',()=>{details.campus=form.elements.campus.value;details.course='';form.elements.course.value='';updateCourses();});
       $('.local-back',preferencePanel).addEventListener('click',()=>{remember();showContact();});
       updateCities();updateCourses();
     }
     function showContact(){stage='contact';contactPanel.hidden=false;if(preferencePanel)preferencePanel.hidden=true;if(heading)heading.textContent=originalHeading;feedback('');form.elements.name.focus({preventScroll:true});}
-    function showPreferences(){stage='preferences';renderPreferences();contactPanel.hidden=true;if(heading)heading.textContent='Your study preferences';(form.elements.university||form.elements.state).focus({preventScroll:true});container.scrollIntoView({behavior:reduceMotion?'instant':'smooth',block:'start'});}
+    function showPreferences(){stage='preferences';renderPreferences();contactPanel.hidden=true;if(heading)heading.textContent='Your study preferences';(form.elements.university||form.elements.state).focus({preventScroll:true});if(!modal.open)container.scrollIntoView({behavior:reduceMotion?'instant':'smooth',block:'start'});else modal.scrollTop=0;}
     form.addEventListener('input',event=>{if(event.target.name)error(event.target.name,'');});
     form.addEventListener('submit',async event=>{
       event.preventDefault();if(form.elements.website?.value)return;feedback('');
@@ -256,11 +286,12 @@
       const button=$('button[type="submit"]',active);if(button.disabled)return;
       if(stage==='contact'){
         const errors=validateContact();if(Object.keys(errors).length){report(errors);return;}
-        const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),phone:normalizePhone(form.elements.phone.value),consent:form.elements.contactConsent.checked,collegeId:selection,landingPath:route,requestKey,website:'',attribution:{}};
+        const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),phone:normalizePhone(form.elements.phone.value),consent:form.elements.contactConsent.checked,collegeId:selection,campusId:details.campus,course:details.course,landingPath:route,requestKey,website:'',attribution:{}};
         const query=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(key=>{if(query.has(key))payload.attribution[key]=query.get(key).slice(0,150);});
         button.disabled=true;button.setAttribute('aria-busy','true');const label=button.innerHTML;button.textContent='Saving your enquiry…';
         try{
           const saved=await apiCall(leadId?`/api/enquiries/${encodeURIComponent(leadId)}/contact`:'/api/enquiries',leadId?'PATCH':'POST',payload);leadId=saved.id;
+          if(pendingSaved){const shortlisted=pendingSaved(details.course);context.textContent=[collegeList.find(c=>c.id===(details.campus||selection))?.name,details.course,shortlisted?'Shortlisted. Your course interest is saved.':'Your course interest is saved.'].filter(Boolean).join(' - ');}pendingSaved=null;
           const [colleges,pages,cities]=await dataPromise;collegeList=colleges;pageData=pages;places=cities;showPreferences();
         }catch(err){if(err.fields)report(err.fields);feedback(leadId?'Your contact enquiry is saved, but we could not load your preferences. Please refresh to continue.':(['Failed to fetch','The operation was aborted due to timeout'].includes(err.message)?'We could not save your enquiry. Check your connection and try again.':err.message),true);}
         finally{button.disabled=false;button.removeAttribute('aria-busy');button.innerHTML=label;}
@@ -270,54 +301,33 @@
         remember();button.disabled=true;const label=button.innerHTML;button.textContent='Saving…';
         try{
           await apiCall(`/api/enquiries/${encodeURIComponent(leadId)}/preferences`,'PATCH',{state:details.state,city:details.city.trim(),course:details.course.trim(),collegeId:selection,campusId:details.campus});
+          if(pendingSaved){const shortlisted=pendingSaved(details.course);context.textContent=[collegeList.find(c=>c.id===(details.campus||selection))?.name,details.course,shortlisted?'Shortlisted. Your course interest is saved.':'Your course interest is saved.'].filter(Boolean).join(' - ');}pendingSaved=null;
           preferencePanel.hidden=true;stage='complete';if(heading)heading.textContent='Thank you for your enquiry';
           success=document.createElement('div');success.className='local-success';success.setAttribute('role','status');success.tabIndex=-1;
           success.innerHTML=`<div class="local-success-icon" aria-hidden="true">✓</div><h3>Your preferences are saved.</h3><p>${escape(config.brand)} has received your contact details and study preferences. An enquiry does not reserve a university seat.</p><button class="local-primary press" type="button">Make another enquiry ${arrow}</button>`;
           preferencePanel.after(success);success.focus();
-          $('button',success).addEventListener('click',()=>{form.reset();details={state:'',city:'',course:'',campus:''};selection=form.dataset.college||'';leadId=null;requestKey=crypto.randomUUID();success.remove();success=null;showContact();});
+          $('button',success).addEventListener('click',()=>{form.reset();details={state:'',city:'',course:'',campus:''};selection=form.dataset.college||'';leadId=null;requestKey=crypto.randomUUID();success.remove();success=null;context.hidden=true;showContact();});
         }catch(err){if(err.fields)report(err.fields);feedback('Your contact details are already saved. '+(err.message||'Please retry saving your preferences.'),true);}
         finally{button.disabled=false;button.innerHTML=label;}
       }
     });
-    $$('[data-college-select]').forEach(button=>button.addEventListener('click',()=>{
-      selection=button.dataset.collegeSelect;
-      if(stage==='complete'){success?.remove();success=null;leadId=null;requestKey=crypto.randomUUID();form.reset();showContact();}
-      if(stage==='preferences'){remember();selection=button.dataset.collegeSelect;renderPreferences();}
-      const college=collegeList.find(c=>c.id===selection);if(college&&heading)heading.textContent=`Enquire about ${college.name}`;
-      container.scrollIntoView({behavior:reduceMotion?'instant':'smooth',block:'start'});(stage==='contact'?form.elements.name:form.elements.state)?.focus({preventScroll:true});
-    }));
-    document.addEventListener('getupuni:interest',event=>{if(preferencePanel)remember();details.course=event.detail;if(stage==='preferences')renderPreferences();});
     const sticky=document.createElement('div');sticky.className='mobile-enquiry';sticky.dataset.show='false';sticky.innerHTML=`<a href="#apply">Get admission guidance ${arrow}</a>`;container.parentElement.append(sticky);
     if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{sticky.dataset.show=String(!entry.isIntersecting&&entry.boundingClientRect.bottom<0);},{threshold:0}).observe(container);
   });
 
-  // Image gallery and campus-preview overlays. No embedded video or audio is loaded.
-  let dialog;
-  let returnFocus;
-  function showImage(src,title,note='') {
-    if(!dialog) {
-      dialog=document.createElement('dialog');dialog.className='local-preview-dialog';dialog.setAttribute('aria-labelledby','campus-preview-title');
-      dialog.innerHTML='<div class="dialog-top"><h2 id="campus-preview-title"></h2><button type="button" aria-label="Close preview">×</button></div><img alt=""><p></p>';
-      document.body.append(dialog);
-      $('button',dialog).addEventListener('click',()=>dialog.close());
-      dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-      dialog.addEventListener('close',()=>{document.body.style.overflow='';returnFocus?.focus();});
-    }
-    returnFocus=document.activeElement;
-    $('h2',dialog).textContent=title;$('img',dialog).src=src;$('img',dialog).alt=title;
-    $('p',dialog).textContent=note;$('p',dialog).hidden=!note;
-    dialog.showModal();document.body.style.overflow='hidden';
-  }
-  $$('#campus img, #placements img').forEach(img=>{
-    if(img.closest('button'))return;
-    img.classList.add('campus-zoom');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',`View ${img.alt||'campus photo'}`);
-    img.addEventListener('click',()=>showImage(img.src,img.alt||'Campus photo'));
-    img.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showImage(img.src,img.alt||'Campus photo');}});
+  // Promotional actions stay on this page and open the same accessible enquiry form.
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('a[href="#apply"],[data-college-select],[data-campus-select],[data-campus-preview]');
+    if(!trigger||!$('form[data-enquiry]'))return;
+    event.preventDefault();
+    requestEnquiry({collegeId:trigger.dataset.collegeSelect,campusId:trigger.dataset.campusSelect});
   });
-  $$('[data-campus-preview]').forEach(button=>button.addEventListener('click',()=>{
-    const image=$('img',button)||$('#campus img')||$('main img');
-    if(image)showImage(image.src,button.dataset.campusPreview,'Still-image preview.');
-  }));
+  $$('#campus img, #placements img').forEach(img=>{
+    if(img.closest('button,a'))return;
+    img.classList.add('campus-zoom');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enquire about campus facilities');
+    img.addEventListener('click',()=>requestEnquiry());
+    img.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();requestEnquiry();}});
+  });
 
   $$('.planning-section').forEach(section=>{
     const boxes=$$('input[type="checkbox"]',section);

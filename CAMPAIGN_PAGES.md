@@ -1,0 +1,33 @@
+# Campaign page URLs
+
+The www address works immediately while any earlier apex DNS caches expire. Public campus cards intentionally open enquiries; use these direct URLs to review individual pages or set campaign destinations.
+
+| University | Direct page |
+| --- | --- |
+| Graphic Era University | https://www.getupuni.in/lp/graphic-era-university-dehradun |
+| University of Petroleum and Energy Studies | https://www.getupuni.in/lp/upes-dehradun |
+| Uttaranchal University | https://www.getupuni.in/lp/uttaranchal-university-uit-dehradun |
+| DBS Global University | https://www.getupuni.in/lp/dbs-doon-business-school-dehradun |
+| Quantum University | https://www.getupuni.in/lp/quantum |
+| IMS Unison University | https://www.getupuni.in/lp/ims-unison-university-dehradun |
+| Dev Bhoomi Uttarakhand University | https://www.getupuni.in/lp/dev-bhoomi-uttarakhand-university-dehradun |
+| Roorkee Institute of Technology | https://www.getupuni.in/lp/roorkee-institute-of-technology-roorkee |
+| Noida International University | https://www.getupuni.in/lp/noida-international-university |
+| Greater Noida Institute of Technology | https://www.getupuni.in/lp/gniot-greater-noida |
+| IILM University | https://www.getupuni.in/lp/iilm-university-gurugram |
+| Amity University Noida | https://www.getupuni.in/lp/amity-university-noida |
+| Amity University Gurugram | https://www.getupuni.in/lp/amity-university-gurugram |
+| Amity University Jaipur | https://www.getupuni.in/lp/amity-university-jaipur |
+| Amity University Mumbai | https://www.getupuni.in/lp/amity-university-mumbai |
+| Amity University Gwalior | https://www.getupuni.in/lp/amity-university-gwalior |
+| Amity University Raipur | https://www.getupuni.in/lp/amity-university-raipur |
+| Amity University Lucknow | https://www.getupuni.in/lp/amity-university-lucknow |
+| Amity University Bengaluru | https://www.getupuni.in/lp/amity-university-bengaluru |
+| Amity University | https://www.getupuni.in/lp/amity-university-all-campuses |
+| Dayananda Sagar University | https://www.getupuni.in/lp/dayananda-sagar-university-bengaluru |
+| Apex University | https://www.getupuni.in/lp/apex-university-jaipur |
+| Amity University Mohali | https://www.getupuni.in/lp/amity-university-mohali |
+| Amity University Patna | https://www.getupuni.in/lp/amity-university-patna |
+| Amity University Kolkata | https://www.getupuni.in/lp/amity-university-kolkata |
+| Amity University Ranchi | https://www.getupuni.in/lp/amity-university-ranchi |
+| Amity University Greater Noida | https://www.getupuni.in/lp/amity-university-greater-noida |
