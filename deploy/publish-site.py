@@ -23,7 +23,8 @@ with tempfile.TemporaryDirectory() as scratch:
             if file.suffix not in {'.css','.js','.html','.json','.svg','.xml','.txt','.webmanifest'}: continue
             data=file.read_bytes()
             if len(data)<512: continue
-            compressed=subprocess.run(['brotli','-q','7','-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
+            quality = '11' if relative == 'lp/amity-university-noida/index.html' else '7'
+            compressed=subprocess.run(['brotli','-q',quality,'-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
             for suffix, blob in [('br',compressed),('gz',gzip.compress(data,compresslevel=6,mtime=0))]:
                 entry=tarfile.TarInfo(relative+'.'+suffix)
                 entry.size=len(blob)

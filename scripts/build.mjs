@@ -35,10 +35,15 @@ export async function build() {
   const logoMime = {'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[path.extname(smallLogo).toLowerCase()];
   if(!logoMime)throw new Error('Use an SVG, PNG, JPEG or WebP site logo.');
   const logoData = await inlineImage(smallLogo,logoMime);
-  async function compactImage(file, width, quality, grayscale = false) {
-    const image = sharp(path.join(root, 'public', file)).resize({width, withoutEnlargement:true});
-    if (grayscale) image.grayscale();
-    const bytes = await image.webp({quality, effort:6}).toBuffer();
+  async function inlineWordmark(file, width) {
+    const bytes = await sharp(path.join(root, 'public', file))
+      .resize({width, withoutEnlargement:true}).png({palette:true, colours:64, dither:0}).toBuffer();
+    return 'data:image/png;base64,' + bytes.toString('base64');
+  }
+  async function inlineNoidaHero(file) {
+    // The mobile photo sits beneath a dark gradient. Keep the original for desktop and the campus gallery.
+    const bytes = await sharp(path.join(root, 'public', file))
+      .resize({width:300, withoutEnlargement:true}).grayscale().webp({quality:34, effort:6}).toBuffer();
     return 'data:image/webp;base64,' + bytes.toString('base64');
   }
   const pageByRoute=new Map(colleges.map(college=>[college.route,college]));
@@ -80,11 +85,16 @@ export async function build() {
         const markupAndControls = html + app;
         sheet.walkAtRules('layer', layer => {
           if (layer.params !== 'utilities') return;
-          for (const rule of [...(layer.nodes || [])]) {
-            // Only prune selectors that consist of a single literal utility class.
-            const match = rule.selector?.match(/^\.((?:[\w-]|\\[^\da-fA-F])+)$/u);
-            if (match && !markupAndControls.includes(match[1].replace(/\\(.)/g, '$1'))) rule.remove();
-          }
+          layer.walkRules(rule => {
+            // Include responsive and interactive variants nested inside media/supports rules.
+            const selectors = rule.selectors.filter(selector => {
+              const requiredClass = selector.match(/^\.((?:[\w-]|\\[^\da-fA-F])+)(?=[:\s>+~.#\[]|$)/u);
+              return !requiredClass || markupAndControls.includes(requiredClass[1].replace(/\\(.)/g, '$1'));
+            });
+            if (selectors.length) rule.selectors = selectors;
+            else rule.remove();
+          });
+          layer.walkAtRules(group => { if (!group.nodes?.length) group.remove(); });
         });
         css = sheet.toString();
       }
@@ -92,7 +102,7 @@ export async function build() {
         .replace(/<link\b[^>]*href="\/styles\.css"[^>]*>/,'')
         .replace(/<link\b(?=[^>]*\bas="font")[^>]*>/g,'');
       // Render the first screen in one response, including the brand and mobile hero.
-      const headerLogo = compactNoida ? await compactImage(smallLogo, 260, 82) : logoData;
+      const headerLogo = compactNoida ? await inlineWordmark(config.logo, 240) : logoData;
       html=html.replace('src="'+smallLogo+'"','src="'+headerLogo+'"');
     }
     const tags=[...html.matchAll(/<img\b[^>]*>/gi)];
@@ -100,7 +110,7 @@ export async function build() {
       const url=tag.match(/\bsrc="([^"]+)"/)?.[1];
       if (college && marks[url]) {
         const mark=marks[url];
-        const data=college.id==='amity-noida' ? await compactImage(mark.src, 263, 80) : await inlineImage(mark.src,'image/webp');
+        const data=college.id==='amity-noida' ? await inlineWordmark(url, 263) : await inlineImage(mark.src,'image/webp');
         let embedded=tag.replace('src="'+url+'"','src="'+data+'"').replace(/\s(?:width|height)="[^"]*"/g,'')
           .replace(/\s*\/?>$/, ' width="'+mark.w+'" height="'+mark.h+'">');
         if(mark.reversed)embedded=embedded.replace('class="','class="masthead-reversed ');
@@ -116,7 +126,7 @@ export async function build() {
       let img=clean+' width="'+large.w+'" height="'+large.h+'"';
       if(hero) {
         const mobileFile = mobileHeroes[url] || small.src;
-        const mobile=college.id==='amity-noida' ? await compactImage(mobileFile, 384, 38, true) : await inlineImage(mobileFile,'image/webp');
+        const mobile=college.id==='amity-noida' ? await inlineNoidaHero(url) : await inlineImage(mobileFile,'image/webp');
         img='<picture><source media="(min-width: 701px)" srcset="'+srcset+'" sizes="100vw">'+img+' src="'+mobile+'" fetchpriority="high" decoding="sync" alt="" aria-hidden="true"></picture>';
         img=img.replace(/alt="[^"]*"(?=[^>]*alt="")/,'');
       } else {
