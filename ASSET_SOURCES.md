@@ -4,6 +4,10 @@ The supplied assets are used without redrawing, generated details or artificial
 resolution claims. They are saved in this repository and the GetUpUni S3 website
 release. Website storage does not transfer copyright, trademark or licensing rights.
 
+The homepage uses the campus photographs already stored in this project. No
+AI-generated imagery was added. The hero and directory request responsive 700 and
+1200 pixel WebP versions instead of stretching 384 pixel thumbnails.
+
 | Asset | Source | Original size |
 | --- | --- | --- |
 | `amity-university-logo.png` | User-supplied generic Amity logo | 263 x 73 pixels |

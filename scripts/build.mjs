@@ -94,16 +94,23 @@ export async function build() {
     const college=pageByRoute.get(route) || (simple ? originalById.get(simple.collegeId) : undefined) || (legacyUpes ? pageByRoute.get('/lp/upes') : undefined);
     let html=htmlOverride ?? await readFile(file,'utf8');
     if(route==='/') {
-      const tile=entry=>images[entry.image]?.[0]?.src || entry.image;
-      const heroTile=entry=>images[entry.image]?.find(variant=>variant.w>=700)?.src || tile(entry);
+      const photo=entry=>{
+        const variants=(images[entry.image]||[]).filter(variant=>variant.w>=700);
+        return {
+          src:variants[0]?.src||entry.image,
+          srcset:variants.map(variant=>`${variant.src} ${variant.w}w`).join(', ')
+        };
+      };
       const cards=simpleColleges.map(entry=>{
         const item=originalById.get(entry.collegeId);
-        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.id,entry.route,entry.city].join(' '))+'"><a class="simple-home-card-photo" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img src="'+escape(tile(entry))+'" alt="" width="384" height="240" loading="lazy" decoding="async"><span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><p>Independent college guide</p><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><p>Explore study areas and plan your next step.</p><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
+        const asset=photo(entry);
+        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.id,entry.route,entry.city].join(' '))+'"><a class="simple-home-card-photo" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img src="'+escape(asset.src)+'" srcset="'+escape(asset.srcset)+'" sizes="(max-width: 365px) 90vw, (max-width: 860px) 46vw, 400px" alt="" width="700" height="450" loading="lazy" decoding="async"><span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
       }).join('');
       const hero=simpleColleges.slice(0,3).map((entry,index)=>{
         const item=originalById.get(entry.collegeId);
         const label={geu:'Graphic Era',upes:'UPES',uttaranchal:'Uttaranchal',dbs:'DBS Global'}[item.id] || item.name;
-        return '<a class="spotlight-tile" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img alt="" decoding="async" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' src="'+escape(heroTile(entry))+'" width="700" height="450"><span><small>'+escape(entry.city)+'</small>'+escape(label)+'</span></a>';
+        const asset=photo(entry);
+        return '<a class="spotlight-tile" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img alt="" decoding="async" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' src="'+escape(asset.src)+'" srcset="'+escape(asset.srcset)+'" sizes="(max-width: 860px) 60vw, 500px" width="700" height="450"><span><small>'+escape(entry.city)+'</small>'+escape(label)+'</span></a>';
       }).join('');
       const footer=simpleColleges.map(entry=>{
         const item=originalById.get(entry.collegeId);
