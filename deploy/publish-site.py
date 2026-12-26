@@ -59,13 +59,6 @@ getupuni.in, www.getupuni.in {
             redir {uri} 308
         }
     }
-    @old_upes path /lp/upes-dehradun /lp/upes-dehradun/
-    handle @old_upes {
-        route {
-            rewrite * /lp/upes
-            redir {uri} 308
-        }
-    }
     map {path} {public_cache} {
         ~^/lp/ "public, max-age=0, s-maxage=300, must-revalidate"
         default "public, max-age=0, must-revalidate"

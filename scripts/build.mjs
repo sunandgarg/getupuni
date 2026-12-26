@@ -21,6 +21,9 @@ export async function build() {
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(path.join(root, 'public'), output, { recursive: true });
+  // The original UPES campaign page has its own identity metadata, but shares
+  // the institution artwork and lead routing with the newer UPES page.
+  await cp(path.join(output, 'icons/upes'), path.join(output, 'icons/upes-dehradun'), { recursive: true });
   await mkdir(path.join(output,'data/programmes'),{recursive:true});
   for (const college of colleges) {
     await writeFile(path.join(output,'data/programmes',college.id+'.json'), asJSON(catalogues[college.route].departments));
@@ -53,14 +56,15 @@ export async function build() {
   async function render(file) {
     const target=path.relative(sourceDir,file);
     const route='/'+target.replace(/index\.html$/,'').replace(/\/$/,'');
-    const college=pageByRoute.get(route);
+    const legacyUpes = route === '/lp/upes-dehradun';
+    const college=pageByRoute.get(route) || (legacyUpes ? pageByRoute.get('/lp/upes') : undefined);
     let html=await readFile(file,'utf8');
     const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
     const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
-    const id=college?.id || route.slice(1) || 'site';
+    const id=legacyUpes ? 'upes-dehradun' : college?.id || route.slice(1) || 'site';
     const title=college?.name || iconArtwork.support[id] || config.brand+' | College and course guidance';
     const descriptionTag=html.match(/<meta\b(?=[^>]*\bname="description")[^>]*>/i)?.[0];
     const description=(descriptionTag?.match(/\bcontent="([^"]*)"/i)?.[1] || title)
@@ -68,7 +72,7 @@ export async function build() {
     const identity={id,title,route,description,config};
     html=html.replace('{{PAGE_IDENTITY}}',()=>pageIdentity(identity));
     await writeFile(path.join(output,iconRoot(id),'site.webmanifest'),JSON.stringify(pageManifest(identity)));
-    const page=catalogues[route];
+    const page=catalogues[route] || (legacyUpes ? catalogues['/lp/upes'] : undefined);
     const info={config,colleges,departments:page?.departments||[]};
     html=html.replace(/<script\b[^>]*src="\/config\.js"[^>]*>\s*<\/script>/,'<script id="site-info" type="application/json">'+asJSON(info)+'</script>')
       .replace('src="/app.js"','src="'+appURL+'"');

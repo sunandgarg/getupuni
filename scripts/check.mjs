@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 36, 'Expected homepage, 29 college pages, and six supporting pages.');
+assert.equal(count, 37, 'Expected homepage, 29 college pages, the original UPES page, and six supporting pages.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -94,7 +94,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.equal((html.match(/<h1\b/g)||[]).length,1,`${file}: expected exactly one page heading`);
 }
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
-assert.equal(distinctIcons.size,count-amityCount+1,'Expected one crest per institution and separate support icons.');
+assert.equal(distinctIcons.size,count-amityCount,'Expected one crest per institution and separate support icons.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
