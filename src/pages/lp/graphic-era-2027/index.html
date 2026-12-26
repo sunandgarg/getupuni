@@ -47,13 +47,19 @@
     .u27-fullname{margin:20px 0 0;color:#f1f5fc;font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase}
     .u27-hero h1{max-width:680px;margin:10px 0 0;font:700 clamp(65px,7vw,102px)/.98 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
     .u27-hero-lede{max-width:650px;margin:19px 0 0;color:#fff;font-size:clamp(17px,1.8vw,22px);font-style:italic;font-weight:600;line-height:1.4}
-    .u27-hero-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:44px 0 0}
-    .u27-hero-facts div{display:flex;min-width:0;flex-direction:column;border-top:1px solid #ffffff55;padding-top:10px}
-    .u27-hero-facts div::before{content:"";width:44px;height:4px;margin:0 0 13px;border-radius:99px;background:linear-gradient(90deg,#ffca49,#ed4d84,#52aed5)}
-    .u27-hero-facts dt{order:2;margin-top:7px;color:#e4ebf4;font-size:11px;line-height:1.35}
-    .u27-hero-facts dd{order:1;margin:0;color:#fff;font:800 clamp(23px,2.5vw,35px)/1.06 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.055em;white-space:nowrap}
-    .u27-hero-source{max-width:665px;margin:22px 0 0;color:#dce5f0;font-size:11px;line-height:1.55}
-    .u27-hero-sources{margin-top:5px;color:#e8eef6;font-size:11px;line-height:1.55}
+    .u27-deadline{max-width:670px;margin-top:42px;padding:24px 28px 22px;border-radius:13px;background:#f5f0e7;color:#1d293a;box-shadow:0 18px 42px #091b3290}
+    .u27-deadline-label{display:flex;align-items:center;gap:13px;margin:0;color:#4b4a45;font-size:14px;font-weight:750;line-height:1.4}
+    .u27-deadline-label::before{content:"";flex:none;width:32px;height:4px;border-radius:99px;background:#ffcb05}
+    .u27-deadline time{display:block;margin:10px 0 4px;color:#171c28;font:700 clamp(34px,4.2vw,55px)/1.05 Georgia,serif;letter-spacing:-.055em}
+    .u27-deadline-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 15px;margin:0;color:#555d68;font-size:12px;line-height:1.45}
+    .u27-proof{padding:24px 0 22px;background:#f5f0e7;border-bottom:1px solid #ddd5c7}
+    .u27-proof-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:0}
+    .u27-proof-facts div{display:flex;min-width:0;flex-direction:column;border-top:1px solid #bdb7ae;padding-top:9px}
+    .u27-proof-facts div::before{content:"";width:40px;height:4px;margin:0 0 11px;border-radius:99px;background:linear-gradient(90deg,#ffca49,#ed4d84,#52aed5)}
+    .u27-proof-facts dt{order:2;margin-top:6px;color:#526075;font-size:11px;line-height:1.35}
+    .u27-proof-facts dd{order:1;margin:0;color:#1c304b;font:800 clamp(22px,2.5vw,33px)/1.06 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.055em;white-space:nowrap}
+    .u27-hero-source{margin:16px 0 0;color:#5b6573;font-size:11px;line-height:1.5}
+    .u27-hero-sources{margin-top:4px;color:#5b6573;font-size:11px;line-height:1.5}
     .u27-hero-sources summary{width:max-content;max-width:100%;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
     .u27-hero-sources p{max-width:650px;margin:8px 0 0}
     .u27-button{min-height:48px;padding:0 21px;border-radius:11px;font-size:14px}
@@ -207,16 +213,19 @@
       .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:26px 38px}
       .u27-hero-copy{display:contents}
       .u27-hero-intro{order:0}
-      .u27-form-card{order:1;margin-top:22px}
-      .u27-hero-stats{order:2}
+      .u27-hero-stats{order:1}
+      .u27-form-card{order:2;margin-top:22px}
       .u27-hero-background img{object-position:62% center}
       .u27-hero::before{background:linear-gradient(100deg,#1b2d48f4,#1b2d48dd)}
       .u27-fullname{margin-top:17px;font-size:10px}
       .u27-hero h1{margin-top:8px;font-size:clamp(44px,13vw,54px)}
       .u27-hero-lede{margin-top:12px;font-size:16px}
-      .u27-hero-facts{grid-auto-flow:column;grid-auto-columns:160px;grid-template-columns:none;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:29px;padding-bottom:9px}
-      .u27-hero-facts div{scroll-snap-align:start}
-      .u27-hero-facts dd{font-size:27px}
+      .u27-deadline{margin-top:21px;padding:16px 18px}
+      .u27-deadline-label{font-size:12px}
+      .u27-deadline time{font-size:clamp(32px,9vw,42px)}
+      .u27-proof-facts{grid-auto-flow:column;grid-auto-columns:155px;grid-template-columns:none;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:9px}
+      .u27-proof-facts div{scroll-snap-align:start}
+      .u27-proof-facts dd{font-size:27px}
       .u27-form-card{border-radius:14px}
       .u27-form-top{padding:16px 18px 17px}
       .u27-form-top h2{font-size:24px}
@@ -277,18 +286,15 @@
             <p class="u27-hero-lede">Find the right course. Plan your next move.</p>
           </div>
           <div class="u27-hero-stats">
-            <dl class="u27-hero-facts">
-              <div><dt>Highest reported package · 2025</dt><dd>₹61.99 L</dd></div>
-              <div><dt>University rank · NIRF 2025</dt><dd>#48</dd></div>
-              <div><dt>Total offers reported</dt><dd>6,200+</dd></div>
-              <div><dt>NAAC accreditation</dt><dd>A+</dd></div>
-            </dl>
-            <p class="u27-hero-source">Published historical figures. The highest package is one student's result, not a typical or guaranteed outcome.</p>
-            <details class="u27-hero-sources"><summary>View sources &amp; context</summary><p>Placement figures: Graphic Era's placements record and engineering admissions pages. NIRF 2025: University #48, Engineering #52 and Management #52. Accreditation: Graphic Era's awards and rankings page. Ask for current programme-specific outcomes.</p></details>
+            <div class="u27-deadline">
+              <p class="u27-deadline-label">GECET Phase I · last date to apply</p>
+              <time datetime="2027-01-12T17:30:00+05:30">12 January 2027</time>
+              <p class="u27-deadline-meta">By 5:30 pm IST · Graphic Era (Deemed to be University) announcement</p>
+            </div>
           </div>
         </div>
         <div class="u27-form-card" id="apply">
-          <div class="u27-form-top"><small>Enquiry form</small><h2>Explore Graphic Era admissions</h2><p>Get course and admission guidance from GetUpUni. This is an independent enquiry service.</p></div>
+          <div class="u27-form-top"><small>Admissions 2027 · GECET</small><h2>Explore Graphic Era admissions</h2><p>Get course and admission guidance from GetUpUni. This is an independent enquiry service.</p></div>
           <form action="#apply" method="post" data-enquiry data-college="geu" novalidate>
             <div hidden><label>Website <input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
             <div class="step-panel">
@@ -302,6 +308,16 @@
         </div>
       </div>
     </section>
+    <section class="u27-proof" aria-label="Graphic Era at a glance"><div class="u27-shell">
+      <dl class="u27-proof-facts">
+        <div><dt>Highest reported package · 2025</dt><dd>₹61.99 L</dd></div>
+        <div><dt>University rank · NIRF 2025</dt><dd>#48</dd></div>
+        <div><dt>Total offers reported</dt><dd>6,200+</dd></div>
+        <div><dt>NAAC accreditation</dt><dd>A+</dd></div>
+      </dl>
+      <p class="u27-hero-source">Published historical figures. The highest package is one student's result, not a typical or guaranteed outcome.</p>
+      <details class="u27-hero-sources"><summary>View sources &amp; context</summary><p>Placement figures: Graphic Era's placements record and engineering admissions pages. NIRF 2025: University #48, Engineering #52 and Management #52. Accreditation: Graphic Era's awards and rankings page. Ask for current programme-specific outcomes.</p></details>
+    </div></section>
     <div class="u27-band"><div class="u27-shell u27-band-inner">
       <article><strong>Explore courses</strong><span>See study areas and programmes</span></article>
       <article><strong>Understand costs</strong><span>Ask about fees and scholarships</span></article>
