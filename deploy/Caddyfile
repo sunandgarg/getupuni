@@ -373,7 +373,7 @@ getupuni.in, www.getupuni.in {
         @versioned path /assets/responsive/* /assets/app.*.js
         header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {
-            root * /run/getupuni-site/20261226T145456Z
+            root * /run/getupuni-site/20261226T150132Z
             @cached file {site_object}
             handle @cached {
                 rewrite * {site_object}
@@ -383,7 +383,7 @@ getupuni.in, www.getupuni.in {
                 }
             }
             handle {
-                rewrite * /site/20261226T145456Z{site_object}?
+                rewrite * /site/20261226T150132Z{site_object}?
                 reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
                     header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
                     header_up -Cookie
