@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171b5a">
+  <meta name="theme-color" content="#19163f">
   <meta name="format-detection" content="telephone=no">
   <meta name="application-name" content="{{BRAND}}">
-  <meta name="description" content="Explore Graphic Era (Deemed to be University) courses and campus life with independent 2027 admission guidance from GetUpUni.">
+  <meta name="description" content="Get independent GECET 2027 scholarship and admissions guidance for Graphic Era (Deemed to be University) and Graphic Era Hill University.">
   <meta name="robots" content="index, follow">
-  <title>Graphic Era 2027 course and admission guidance | {{BRAND}}</title>
+  <title>GECET 2027 scholarships and admissions | {{BRAND}}</title>
   <link rel="canonical" href="https://{{DOMAIN}}/lp/graphic-era-2027">
-  <link rel="preload" as="image" href="/assets/responsive/e59791e1ec-bg-geu-700-cff0959e.webp" media="(max-width: 719px)">
   <link rel="stylesheet" href="/assets/b61d309226-3bha32wu5g_l4.css">
   <link rel="stylesheet" href="/styles.css">
   {{PAGE_IDENTITY}}
@@ -25,7 +24,7 @@
     .u27-header .brand-logo-small{width:98px}
     .u27-header nav:not(.local-menu){display:flex;align-items:center;gap:22px}
     .u27-header nav:not(.local-menu) a{font-size:13px;font-weight:700;color:#233958;text-decoration:none}
-    .u27-header nav:not(.local-menu) a:hover{color:#df1463}
+    .u27-header nav:not(.local-menu) a:hover{color:var(--c-primary)}
     .u27-actions{display:flex;align-items:center;gap:9px}
     .u27-header-cta,.u27-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;text-decoration:none;font-weight:800;cursor:pointer;transition:transform .18s,background .18s}
     .u27-header-cta{min-height:42px;padding:0 20px;border-radius:100px;background:#ffcb05;color:#151a47;font-size:13px}
@@ -34,33 +33,110 @@
     .u27-header .local-menu a{color:#142647}
     .u27-identity{background:#f0f0f9;border-bottom:1px solid #d9e0e9;color:#44536a;font-size:12px;text-align:center;padding:8px 16px}
     .u27-identity a{color:#182f55;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-    .u27-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 38% 34%,#3535a5 0,#171b5a 65%);color:#fff}
-    .u27-hero::after{content:"";position:absolute;right:-120px;top:0;width:390px;height:100%;opacity:.22;background:repeating-linear-gradient(112deg,transparent 0 22px,#635fca 23px 35px,#ffcb05 36px 49px,#a31939 50px 63px,transparent 64px 90px);transform:skewX(-9deg);pointer-events:none}
-    .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:54px;align-items:start;padding-block:48px 54px}
-    .u27-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#dfeafa;font-size:12px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
-    .u27-eyebrow::before{content:"";width:25px;height:4px;background:#ffcb05;border-radius:3px;box-shadow:26px 0 #6c6acc,52px 0 #ac1d40;margin-right:49px}
-    .u27-fullname{margin:22px 0 0;color:#bcd5f1;font-size:12px;font-weight:760;letter-spacing:.13em;text-transform:uppercase}
-    .u27-hero h1{max-width:680px;margin:11px 0 0;font-size:clamp(42px,5.5vw,76px);font-weight:850;line-height:1.02;letter-spacing:-.065em}
-    .u27-hero h1 span{color:#ffcb05}
-    .u27-hero-lede{max-width:550px;margin:17px 0 0;color:#e1eaf6;font-size:clamp(16px,1.7vw,19px);line-height:1.5}
-    .u27-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+    .u27-hero {
+      background: radial-gradient(ellipse at 17% 4%, #352b6d, transparent 74%), #19163f;
+      color: #fff;
+    }
+    .u27-hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(345px, 420px);
+      align-items: center;
+      gap: clamp(28px, 6vw, 88px);
+      padding-block: clamp(40px, 5vw, 70px);
+    }
+    .geu-intake {
+      color: #e5dffe;
+      font-size: 12px;
+      font-weight: 720;
+      letter-spacing: .095em;
+      text-transform: uppercase;
+    }
+    .u27-hero h1 {
+      margin: 12px 0 0;
+      color: #ffdb46;
+      font-size: clamp(68px, 8.7vw, 126px);
+      font-weight: 890;
+      letter-spacing: -.075em;
+      line-height: .92;
+    }
+    .u27-hero h1 span {
+      display: block;
+      margin-top: 14px;
+      color: #fff;
+      font-size: clamp(25px, 3vw, 38px);
+      font-weight: 760;
+      letter-spacing: -.045em;
+      line-height: 1.14;
+    }
+    .u27-hero-lede {
+      max-width: 46ch;
+      margin: 17px 0 24px;
+      color: #e5e1f6;
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.52;
+    }
+    .u27-hero-lede strong { color: #fff; font-weight: 690; }
+    .geu-award {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+      max-width: 530px;
+      border: 1px solid #88764c;
+      border-radius: 12px;
+      background: #ffffff0c;
+    }
+    .geu-award-value {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 145px;
+      padding: 12px 18px;
+      border-radius: 11px 0 0 11px;
+      background: #ffdb46;
+      color: #20193e;
+    }
+    .geu-award-value span { font-size: 12px; font-weight: 770; }
+    .geu-award-value strong {
+      display: block;
+      font-size: clamp(38px, 4vw, 56px);
+      font-weight: 880;
+      letter-spacing: -.07em;
+      line-height: 1;
+    }
+    .geu-award-details { padding: 12px 17px; }
+    .geu-award-details strong { display: block; font-size: 16px; line-height: 1.25; }
+    .geu-award-details span { display: block; margin-top: 4px; color: #e5e1f6; font-size: 13px; line-height: 1.4; }
+    .geu-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      margin-top: 18px;
+    }
+    .geu-compare-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 670;
+      text-underline-offset: 4px;
+      text-decoration: underline;
+    }
     .u27-button{min-height:48px;padding:0 21px;border-radius:11px;font-size:14px}
     .u27-button-pink{background:#ffcb05;color:#151a47}
-    .u27-button-outline{border:1px solid #91a9cc;background:#fff0;color:#fff}
-    .u27-hero-photo{position:relative;overflow:hidden;margin:27px 0 0;border-radius:23px;background:#203965;border:1px solid #ffffff38;box-shadow:0 22px 44px #07132f55}
-    .u27-hero-photo img{display:block;width:100%;height:230px;object-fit:cover;object-position:center}
-    .u27-hero-photo figcaption{position:absolute;left:13px;bottom:13px;padding:7px 10px;background:#071b40d9;border:1px solid #ffffff3b;border-radius:7px;color:#fff;font-size:11px;font-weight:750}
     .u27-form-card{overflow:hidden;border-radius:19px;background:#fff;color:#17243b;box-shadow:0 24px 55px #06132e70}
-    .u27-form-top{padding:20px 24px 18px;background:#28288d;color:#fff;border-top:5px solid #ffcb05}
-    .u27-form-top small{display:block;font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#ffe27b}
-    .u27-form-top h2{margin:7px 0 4px;font-size:25px;line-height:1.13;font-weight:850;letter-spacing:-.035em}
-    .u27-form-top p{margin:0;color:#d9e7f8;font-size:13px;line-height:1.45}
-    .u27-form-card form{padding:21px 24px 24px}
+    .u27-form-top{padding:20px 24px 18px;background:#f7f5fc;color:#211c4d;border-bottom:1px solid #e2ddf1}
+    .u27-form-top h2{margin:0 0 5px;font-size:25px;line-height:1.13;font-weight:800;letter-spacing:-.035em}
+    .u27-form-top p{margin:0;color:#504b67;font-size:14px;line-height:1.4}
+    .u27-form-card form{padding:19px 24px 22px}
     .u27-form-card .u27-field{display:block;margin-bottom:12px}
     .u27-form-card .u27-field>span{display:block;margin-bottom:5px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#3f4b60}
     .u27-form-card input:not([type="checkbox"]){display:block;width:100%;height:46px;padding:0 12px;border:1px solid #cfd7e2;border-radius:9px;background:#fff;color:#17243b;font:16px system-ui;outline:0}
     .u27-form-card input:not([type="checkbox"]):focus{border-color:#292892;box-shadow:0 0 0 3px #29289226}
-    .u27-form-card input::placeholder{color:#8490a2}
+    .u27-form-card input::placeholder{color:#6b7283}
     .u27-form-card .consent-choices{margin:13px 0}
     .u27-form-card .initial-consent{font-size:12px;color:#526075;line-height:1.4}
     .u27-form-card .initial-consent input{accent-color:#292892}
@@ -68,35 +144,31 @@
     .u27-submit{display:block;width:100%;min-height:49px;padding:10px 14px;border:0;border-radius:10px;background:#ffcb05;color:#151a47;font:800 14px system-ui;cursor:pointer}
     .u27-submit:hover{background:#e4b900}
     .u27-form-foot{margin:10px 0 0;color:#667387;font-size:11px;line-height:1.4;text-align:center}
-    .u27-band{background:#fff;border-bottom:1px solid #dfe5ee}
-    .u27-band-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-    .u27-band article{padding:22px 25px;border-right:1px solid #e3e8f0}
-    .u27-band article:last-child{border-right:0}
-    .u27-band strong{display:block;color:#9b1638;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-    .u27-band span{display:block;margin-top:5px;color:#162e56;font-size:15px;font-weight:750;line-height:1.3}
-    .u27-section{padding:80px 0}
-    .u27-section-kicker{margin:0 0 8px;color:#a31939;font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    .u27-section{padding:64px 0}
     .u27-section h2{margin:0;color:#25256f;font-size:clamp(30px,3.6vw,47px);font-weight:850;line-height:1.09;letter-spacing:-.05em}
     .u27-section-intro{max-width:700px;margin:15px 0 0;color:#526178;font-size:16px;line-height:1.7}
-    .u27-about-grid{display:grid;grid-template-columns:1fr .85fr;gap:70px;align-items:center}
-    .u27-about-copy p:not(.u27-section-kicker){color:#536177;line-height:1.75}
-    .u27-about-copy ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:25px 0 27px;padding:0}
-    .u27-about-copy li{padding:13px 15px;border:1px solid #dce4ee;border-radius:11px;background:#fff;color:#1d355c;font-size:13px;font-weight:750}
-    .geu-scholarship{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:420px;padding:28px;border-radius:22px;background:#252482;color:#fff;box-shadow:0 20px 46px #1c1a6533}
-    .geu-scholarship::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 100% 0,#f9c90052,transparent 46%),radial-gradient(circle,#ffffff20 1.5px,transparent 2px);background-size:auto,24px 24px;mask-image:linear-gradient(115deg,transparent 24%,#000 100%);pointer-events:none}
-    .geu-scholarship-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .geu-scholarship-kicker{display:inline-flex;align-items:center;gap:9px;color:#ffde62;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-    .geu-scholarship-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffcb05}
-    .geu-scholarship-symbol{display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffffff80;border-radius:50%;font-size:23px;color:#ffde62}
-    .geu-scholarship h3{max-width:390px;margin:32px 0 9px;font-size:clamp(29px,3vw,38px);font-weight:850;letter-spacing:-.045em;line-height:1.12}
-    .geu-scholarship-intro{max-width:390px;margin:0;color:#e9e8ff;font-size:14px;line-height:1.55}
-    .geu-scholarship-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 22px}
-    .geu-scholarship-options div{padding:13px 14px;border:1px solid #ffffff48;border-radius:11px;background:#ffffff14}
-    .geu-scholarship-options strong{display:block;font-size:13px;line-height:1.3}
-    .geu-scholarship-options span{display:block;margin-top:4px;color:#e2e1fb;font-size:11px;line-height:1.45}
-    .geu-scholarship-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border-radius:9px;background:#ffcb05;color:#171347;text-decoration:none;font-size:14px;font-weight:850}
-    .geu-scholarship-cta:hover{background:#ffdd52}
-    .geu-scholarship-note{margin:12px 0 0;color:#deddf8;font-size:11px;line-height:1.45}
+    .geu-universities { background: #fff; }
+    .geu-university-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .geu-university {
+      padding: clamp(18px, 3vw, 30px);
+      border: 1px solid #ded9ef;
+      border-top: 4px solid #69579e;
+      border-radius: 12px;
+      background: #f7f5fc;
+    }
+    .geu-university h3 {
+      color: #272056;
+      font-size: clamp(19px, 2.25vw, 26px);
+      font-weight: 780;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+    .geu-university p { margin: 10px 0 0; color: #4d4961; font-size: 15px; line-height: 1.52; }
     .u27-programs{background:#f0f0fa}
     .u27-program-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:28px;margin-top:28px}
     .u27-tabs{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow-y:auto}
@@ -124,7 +196,6 @@
     .u27-faq details p{margin:0;padding:0 20px 19px;color:#546278;font-size:14px;line-height:1.7}
     .u27-last{padding:52px 0;background:#28288d;color:#fff;text-align:center}
     .u27-last h2{margin:0 auto 13px;max-width:750px;font-size:clamp(28px,4vw,44px);font-weight:850;line-height:1.1;letter-spacing:-.05em}
-    .u27-last p{margin:0 auto 21px;max-width:650px;color:#e2e3fb}
     .u27-footer{background:#151542;color:#dedef5;padding:33px 0 90px}
     .u27-footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
     .u27-footer strong{color:#fff}
@@ -140,8 +211,7 @@
     @media(max-width:900px){
       .u27-header nav:not(.local-menu){display:none}
       .u27-header .local-menu-button{display:grid}
-      .u27-hero-inner{grid-template-columns:minmax(0,1fr) 350px;gap:26px}
-      .u27-about-grid{gap:30px}
+      .u27-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,355px);gap:26px}
     }
     @media(max-width:719px){
       body[data-route="/lp/graphic-era-2027"]{--header-h:62px}
@@ -154,32 +224,26 @@
       .u27-header-cta{min-height:38px;padding:0 10px;font-size:12px}
       .u27-header .local-menu-button{width:36px;height:36px}
       .u27-identity{font-size:11px;line-height:1.4}
-      .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:24px 32px}
-      .u27-hero-copy{display:contents}
-      .u27-form-card{order:1;margin-top:18px}
-      .u27-hero-photo{order:2}
-      .u27-hero::after{width:150px;right:-68px}
-      .u27-fullname{margin-top:16px;font-size:10px}
-      .u27-hero h1{margin-top:8px;font-size:43px}
-      .u27-hero-lede{margin-top:10px;font-size:15px}
-      .u27-hero-actions{margin:16px 0 0}
-      .u27-hero-actions .u27-button{min-height:43px;padding:0 13px;font-size:12px}
-      .u27-hero-photo{margin:17px 0 19px;border-radius:14px}
-      .u27-hero-photo img{height:142px}
+      .u27-hero-inner{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:22px 28px}
+      .geu-intake{font-size:11px}
+      .u27-hero h1{margin-top:7px;font-size:clamp(54px,15vw,70px)}
+      .u27-hero h1 span{margin-top:7px;font-size:clamp(19px,5.3vw,25px)}
+      .u27-hero-lede{margin:11px 0 14px;font-size:14px;line-height:1.44}
+      .geu-award-value{min-width:0;padding:9px 12px}
+      .geu-award-value strong{font-size:37px}
+      .geu-award-details{padding:9px 12px}
+      .geu-award-details strong{font-size:14px}
+      .geu-award-details span{font-size:12px}
+      .geu-hero-actions{display:none}
       .u27-form-card{border-radius:14px}
-      .u27-form-top{padding:15px 18px}
+      .u27-form-top{padding:13px 16px}
       .u27-form-top h2{font-size:21px}
-      .u27-form-card form{padding:17px 18px 19px}
-      .u27-band-inner{grid-template-columns:1fr 1fr}
-      .u27-band article{padding:16px 12px;border-bottom:1px solid #e3e8f0}
-      .u27-band article:last-child{grid-column:span 2;border-bottom:0}
-      .u27-band span{font-size:13px}
-      .u27-section{padding:48px 0}
-      .u27-about-grid,.u27-campus-grid{grid-template-columns:1fr;gap:21px}
-      .u27-about-copy ul{margin:20px 0}
-      .geu-scholarship{min-height:0;padding:23px;border-radius:16px}
-      .geu-scholarship h3{margin-top:24px}
-      .geu-scholarship-options{margin:22px 0 18px}
+      .u27-form-top p{font-size:13px}
+      .u27-form-card form{padding:13px 16px 16px}
+      .u27-form-card .u27-field{margin-bottom:9px}
+      .u27-form-card .u27-field input{height:44px}
+      .u27-section{padding:40px 0}
+      .geu-university-grid,.u27-campus-grid{grid-template-columns:minmax(0,1fr);gap:12px}
       .u27-program-layout{display:block;margin-top:21px}
       .u27-tabs{flex-direction:row;max-height:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:14px}
       .u27-tab{flex:none;max-width:205px;scroll-snap-align:start}
@@ -195,9 +259,7 @@
       .u27-header .flex{gap:5px}
       .u27-header .brand-via>span:first-child{display:none!important}
       .u27-header-cta{font-size:11px;padding:0 8px}
-      .u27-hero h1{font-size:39px}
     }
-    @media(max-width:360px){.geu-scholarship-options{grid-template-columns:1fr}}
   </style>
   <script src="/config.js" defer></script>
   <script src="/app.js" defer></script>
@@ -210,33 +272,29 @@
         <img src="/assets/geu-official.webp" alt="Graphic Era" width="180" height="60">
         <a class="brand-via" href="/" aria-label="GetUpUni home"><span>via</span><span class="brand-logo brand-logo-small"><img src="{{LOGO}}" width="1536" height="1024" alt="{{BRAND}}"></span></a>
       </div>
-      <nav aria-label="Page sections"><a href="#about">About Graphic Era</a><a href="#programs">Courses</a><a href="#campus">Campus</a><a href="#faq">FAQs</a></nav>
+      <nav aria-label="Page sections"><a href="#gecet">GECET</a><a href="#about">Universities</a><a href="#programs">Courses</a><a href="#faq">FAQs</a></nav>
       <div class="u27-actions"><a class="u27-header-cta" href="#apply">Enquire now</a></div>
     </div>
   </header>
-  <aside class="u27-identity">Independent guidance by <a href="/about">{{LEGAL_NAME}}</a>. This is not the official Graphic Era (Deemed to be University) website.</aside>
+  <aside class="u27-identity">Independent admissions guidance by <a href="/about">{{LEGAL_NAME}}</a></aside>
   <main id="main-content" tabindex="-1">
-    <section class="u27-hero" aria-labelledby="u27-title">
+    <section class="u27-hero" id="gecet" aria-labelledby="u27-title" data-enquiry-hero>
       <div class="u27-shell u27-hero-inner">
         <div class="u27-hero-copy">
-          <p class="u27-eyebrow">Explore your 2027 options</p>
-          <p class="u27-fullname">Graphic Era (Deemed to be University) · Dehradun</p>
-          <h1 id="u27-title">Graphic Era.<br><span>Shape what's next.</span></h1>
-          <p class="u27-hero-lede">Find courses that fit your interests, compare what matters, and get independent admission guidance from GetUpUni.</p>
-          <div class="u27-hero-actions">
-            <a class="u27-button u27-button-pink" href="#apply">Get admission guidance <span aria-hidden="true">→</span></a>
-            <a class="u27-button u27-button-outline" href="#programs">Explore courses</a>
+          <p class="geu-intake">Scholarships for the 2027-28 intake</p>
+          <h1 id="u27-title">GECET <span>Graphic Era Common Entrance Test</span></h1>
+          <p class="u27-hero-lede">Explore scholarship options at <strong>Graphic Era (Deemed to be University)</strong> and <strong>Graphic Era Hill University</strong>.</p>
+          <div class="geu-award">
+            <p class="geu-award-value"><span>Up to</span> <strong>100%</strong></p>
+            <p class="geu-award-details"><strong>Tuition fee waiver</strong><span>For eligible top scorers. Terms vary by programme.</span></p>
           </div>
-          <figure class="u27-hero-photo">
-            <picture>
-              <source media="(min-width: 720px)" srcset="/assets/responsive/e59791e1ec-bg-geu-1200-cff0959e.webp">
-              <img src="/assets/responsive/e59791e1ec-bg-geu-700-cff0959e.webp" width="1200" height="500" alt="Aerial view of the Graphic Era campus" fetchpriority="high" decoding="async">
-            </picture>
-            <figcaption>Graphic Era campus, Dehradun</figcaption>
-          </figure>
+          <div class="geu-hero-actions">
+            <a class="u27-button u27-button-pink" href="#apply">Ask about GECET <span aria-hidden="true">→</span></a>
+            <a class="geu-compare-link" href="#about">Compare the universities <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
         <div class="u27-form-card" id="apply">
-          <div class="u27-form-top"><small>Free enquiry</small><h2>Plan your Graphic Era journey</h2><p>Share your details and get course and admission guidance.</p></div>
+          <div class="u27-form-top"><h2>Get GECET guidance</h2><p>Ask about eligibility, fees and how to apply.</p></div>
           <form action="#apply" method="post" data-enquiry data-college="geu" novalidate>
             <div hidden><label>Website <input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
             <div class="step-panel">
@@ -244,42 +302,31 @@
               <label class="u27-field"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Your mobile number" required></label>
               <label class="u27-field"><span>Email address</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
               {{CONSENT_FIELDS}}
-              <button class="u27-submit" type="submit">Agree and request guidance →</button>
-              <p class="u27-form-foot">This is an enquiry with GetUpUni, not a university application.</p>
+              <button class="u27-submit" type="submit">Agree and request guidance <span aria-hidden="true">→</span></button>
+              <p class="u27-form-foot">Free enquiry with GetUpUni. Register for the exam through Graphic Era.</p>
             </div>
           </form>
         </div>
       </div>
     </section>
-    <div class="u27-band"><div class="u27-shell u27-band-inner">
-      <article><strong>Explore</strong><span>Programmes across twenty fields</span></article>
-      <article><strong>Compare</strong><span>Eligibility, fees and scholarships</span></article>
-      <article><strong>Plan</strong><span>Your next admission step</span></article>
-    </div></div>
-    <section class="u27-section" id="about"><div class="u27-shell u27-about-grid">
-      <div class="u27-about-copy">
-        <p class="u27-section-kicker">About the university</p>
-        <h2>A Dehradun campus to discover.</h2>
-        <p>Graphic Era (Deemed to be University) is based in Dehradun. Explore study options spanning engineering, computer applications, management, commerce, health sciences, humanities, design and law. Confirm current eligibility, fees and programme availability before you apply.</p>
-        <ul><li>Explore different schools</li><li>Compare course choices</li><li>Ask about fees</li><li>Plan your application</li></ul>
-        <a class="u27-button u27-button-pink" href="#apply">Ask about Graphic Era <span aria-hidden="true">→</span></a>
+    <section class="u27-section geu-universities" id="about"><div class="u27-shell">
+      <h2>Explore both Graphic Era universities</h2>
+      <p class="u27-section-intro">GECET is a Graphic Era Group of Institutions test. Available courses and scholarship terms vary by university and campus.</p>
+      <div class="geu-university-grid">
+        <article class="geu-university">
+          <h3>Graphic Era (Deemed to be University)</h3>
+          <p>Dehradun, Uttarakhand</p>
+        </article>
+        <article class="geu-university">
+          <h3>Graphic Era Hill University</h3>
+          <p>Dehradun, Bhimtal and Haldwani, Uttarakhand</p>
+        </article>
       </div>
-      <aside class="geu-scholarship" aria-labelledby="geu-scholarship-title">
-        <div class="geu-scholarship-top"><span class="geu-scholarship-kicker">Scholarship guidance</span><span class="geu-scholarship-symbol" aria-hidden="true">✦</span></div>
-        <h3 id="geu-scholarship-title">Explore ways to fund your next step.</h3>
-        <p class="geu-scholarship-intro">Ask which Graphic Era scholarship routes may apply to the programme you have in mind.</p>
-        <div class="geu-scholarship-options">
-          <div><strong>Academic merit</strong><span>Check how your qualifying results are considered.</span></div>
-          <div><strong>GECET score</strong><span>Ask whether this route applies to your course.</span></div>
-        </div>
-        <a class="geu-scholarship-cta" href="#apply">Ask about scholarships <span aria-hidden="true">→</span></a>
-        <p class="geu-scholarship-note">Eligibility and awards depend on current university policy. An enquiry does not guarantee a scholarship.</p>
-      </aside>
+      <a class="u27-button u27-button-pink" href="#apply">Ask about either university <span aria-hidden="true">→</span></a>
     </div></section>
     <section class="u27-section u27-programs" id="programs"><div class="u27-shell">
-      <p class="u27-section-kicker">Find your direction</p>
-      <h2>Courses for every kind of ambition.</h2>
-      <p class="u27-section-intro">Explore the study areas below and ask about the current course list, eligibility and fees. Programme availability can vary by intake.</p>
+      <h2>Courses at Graphic Era (Deemed to be University)</h2>
+      <p class="u27-section-intro">Browse the Dehradun course list. For Graphic Era Hill University, ask which courses are available at your preferred campus.</p>
       <div class="u27-program-layout">
         <div class="u27-tabs" role="tablist" aria-label="Graphic Era study areas">
           <button class="u27-tab" type="button" role="tab" aria-selected="true" aria-controls="program-panel">Computer Science Engineering</button>
@@ -307,21 +354,21 @@
       </div>
     </div></section>
     <section class="u27-section u27-campus" id="campus"><div class="u27-shell">
-      <p class="u27-section-kicker">Life in Dehradun</p><h2>See the place behind the programme.</h2>
+      <h2>Studying in Dehradun</h2>
       <div class="u27-campus-grid">
-        <figure class="u27-campus-photo"><img src="/assets/responsive/e59791e1ec-bg-geu-700-cff0959e.webp" srcset="/assets/responsive/e59791e1ec-bg-geu-700-cff0959e.webp 700w, /assets/responsive/e59791e1ec-bg-geu-1200-cff0959e.webp 1200w" sizes="(max-width: 719px) 92vw, 660px" width="700" height="394" loading="lazy" decoding="async" alt="Aerial view of the Graphic Era campus"></figure>
-        <div class="u27-campus-panel"><h3>Find your place in Dehradun.</h3><p>Ask about courses, campus facilities, accommodation and the details that matter to your decision.</p><a class="u27-button u27-button-pink" href="#apply">Enquire about campus <span aria-hidden="true">→</span></a></div>
+        <figure class="u27-campus-photo"><img src="/assets/responsive/e59791e1ec-bg-geu-700-cff0959e.webp" srcset="/assets/responsive/e59791e1ec-bg-geu-384-cff0959e.webp 384w, /assets/responsive/e59791e1ec-bg-geu-700-cff0959e.webp 700w, /assets/responsive/e59791e1ec-bg-geu-1200-cff0959e.webp 1200w" sizes="(max-width: 719px) 92vw, 660px" width="700" height="394" loading="lazy" decoding="async" alt="Aerial view of Graphic Era (Deemed to be University) in Dehradun"></figure>
+        <div class="u27-campus-panel"><h3>Campus and accommodation</h3><p>Ask which courses, facilities and accommodation options are available at the campus you’re considering.</p><a class="u27-button u27-button-pink" href="#apply">Ask about campus options <span aria-hidden="true">→</span></a></div>
       </div>
     </div></section>
     <section class="u27-section u27-faq" id="faq"><div class="u27-shell">
-      <p class="u27-section-kicker">Good questions to ask</p><h2>Know before you enquire.</h2>
+      <h2>GECET and scholarship FAQs</h2>
       <div class="u27-faq-list">
-        <details><summary>How do I explore Graphic Era courses?</summary><p>Start with your preferred subject and compare the course structure, eligibility, fees and career paths. Use the enquiry form if you want guidance on where to begin.</p></details>
-        <details><summary>Are fees and scholarships the same for every programme?</summary><p>Fees and scholarships can differ by programme and intake. Ask for the current details before making a decision.</p></details>
-        <details><summary>Does an enquiry reserve a seat or submit an application?</summary><p>No. This page is an independent GetUpUni enquiry service. Admission decisions and formal applications are handled by the university through its own process.</p></details>
+        <details><summary>How does GECET affect my scholarship?</summary><p>Your GECET score can qualify you for a waiver on tuition fees. The award depends on your score, course eligibility and the university’s current rules. Ask which costs the waiver covers before applying.</p></details>
+        <details><summary>Are there scholarships based on school or university marks?</summary><p>Both universities publish academic merit scholarships. Ask which qualifying marks or exam scores they accept for your programme.</p></details>
+        <details><summary>How do I register for GECET?</summary><p>Use the university’s official application process to register for the exam. GetUpUni can help you understand the requirements before you apply.</p></details>
       </div>
     </div></section>
-    <section class="u27-last"><div class="u27-shell"><h2>Ready to explore Graphic Era with a clearer plan?</h2><p>Tell us what you are interested in and our guidance team can help with your next step.</p><a class="u27-button u27-button-pink" href="#apply">Get guidance <span aria-hidden="true">→</span></a></div></section>
+    <section class="u27-last"><div class="u27-shell"><h2>Want to check your scholarship options?</h2><a class="u27-button u27-button-pink" href="#apply">Ask about GECET <span aria-hidden="true">→</span></a></div></section>
   </main>
   <footer class="u27-footer"><div class="u27-shell u27-footer-inner">
     <div><p class="site-disclaimer">{{FOOTER_DISCLAIMER}}</p><p class="u27-support">Support and privacy: {{CONTACT_EMAIL}}</p></div>
