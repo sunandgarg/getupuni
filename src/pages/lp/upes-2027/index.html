@@ -35,8 +35,8 @@
     .u27-identity{background:#eef2f7;border-bottom:1px solid #d9e0e9;color:#44536a;font-size:12px;text-align:center;padding:8px 16px}
     .u27-identity a{color:#182f55;font-weight:800;text-decoration:underline;text-underline-offset:2px}
     .u27-hero{position:relative;overflow:hidden;background:#293645;color:#fff}
-    .u27-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#263345e8,#263345cc),url('/assets/6c73daa11c-bg-upes.webp') center 49%/cover no-repeat;pointer-events:none}
-    .u27-hero::after{content:"";position:absolute;inset:0;opacity:.55;background:repeating-radial-gradient(circle at 83% 45%,transparent 0 55px,#ffffff17 56px 57px,transparent 58px 99px),repeating-linear-gradient(105deg,transparent 0 109px,#ffffff0d 110px 111px,transparent 112px 220px);pointer-events:none}
+    .u27-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15283fe8 0%,#203a53c7 55%,#203b56a6 100%),url('/assets/upes-entrance-hero.webp') center 42%/cover no-repeat;pointer-events:none}
+    .u27-hero::after{content:"";position:absolute;inset:0;opacity:.22;background:repeating-radial-gradient(circle at 83% 45%,transparent 0 55px,#ffffff17 56px 57px,transparent 58px 99px),repeating-linear-gradient(105deg,transparent 0 109px,#ffffff0d 110px 111px,transparent 112px 220px);pointer-events:none}
     .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:64px;align-items:start;padding-block:66px}
     .u27-hero-intro{max-width:710px}
     .u27-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0;padding:7px 12px;border-radius:100px;background:#ee3d83;color:#fff;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
@@ -61,7 +61,7 @@
     .u27-feature-note strong{margin-top:8px;font-size:19px;line-height:1.15;letter-spacing:-.04em}
     .u27-feature-note a{margin-top:15px;color:#0b4685;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
     .u27-form-card{position:relative;overflow:hidden;border:1px solid #e6e8ec;border-radius:20px;background:#fffdfa;color:#17243b;box-shadow:0 24px 50px #101f4161}
-    .u27-form-top{position:relative;padding:24px 26px 8px;border-top:5px solid #ffcf56;background:#fffdfa;color:#192f53}
+    .u27-form-top{position:relative;padding:24px 26px 8px;border-top:5px solid #e51b69;background:#fffdfa;color:#192f53}
     .u27-form-top small{display:block;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:#b31e59}
     .u27-form-top h2{margin:9px 0 8px;font:850 28px/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.045em}
     .u27-form-top p{margin:0;color:#59687c;font-size:13px;line-height:1.5}
@@ -75,8 +75,8 @@
     .u27-form-card .initial-consent{font-size:12px;color:#526075;line-height:1.4}
     .u27-form-card .initial-consent input{accent-color:#e51b69}
     .u27-form-card .initial-consent a{font-weight:750;color:#193b75}
-    .u27-submit{display:block;width:100%;min-height:50px;padding:10px 14px;border:0;border-radius:5px;background:#ffcf56;color:#17243b;font:800 14px system-ui;box-shadow:inset 0 -3px #ddb347;cursor:pointer}
-    .u27-submit:hover{background:#f3bd3e}
+    .u27-submit{display:block;width:100%;min-height:50px;padding:10px 14px;border:0;border-radius:5px;background:#e51b69;color:#fff;font:800 14px system-ui;box-shadow:inset 0 -3px #b9124e;cursor:pointer}
+    .u27-submit:hover{background:#c91359}
     .u27-form-foot{margin:10px 0 0;color:#667387;font-size:11px;line-height:1.4;text-align:center}
     .u27-section{padding:80px 0}
     .u27-section-kicker{margin:0 0 8px;color:#cf155b;font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
@@ -148,6 +148,7 @@
       .u27-header .local-menu-button{width:36px;height:36px}
       .u27-identity{font-size:11px;line-height:1.4}
       .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:24px 34px}
+      .u27-hero::before{background-image:linear-gradient(180deg,#15283fc0 0%,#203a53b3 53%,#15283fe0 100%),url('/assets/upes-entrance-hero.webp');background-position:center,58% -95px;background-size:100% 100%,auto 760px;background-repeat:no-repeat}
       .u27-hero-copy{display:contents}
       .u27-hero-intro{order:0}
       .u27-fullname{margin-top:14px;font-size:10px}
