@@ -1,7 +1,7 @@
 """Upload the complete static site and generate its Lightsail S3 origin configuration."""
 from pathlib import Path
 from datetime import datetime, timezone
-import json, subprocess, argparse, gzip, hashlib, io, tarfile, tempfile
+import json, subprocess, argparse, gzip, hashlib, io, tarfile
 
 project=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
@@ -13,29 +13,40 @@ if not (project/'dist/index.html').is_file():raise SystemExit('Run node scripts/
 subprocess.run([*aws,'s3','sync',str(project/'dist'),f's3://{bucket}/site/{release}/','--only-show-errors','--cache-control','public, max-age=0, must-revalidate'],check=True)
 # Store an additional compact snapshot for a cold start of the private RAM cache.
 # Only the same public directory that was uploaded above belongs in this archive.
-with tempfile.TemporaryDirectory() as scratch:
-    bundle=Path(scratch)/'site.tar.gz'
-    with tarfile.open(bundle,'w:gz',compresslevel=1) as archive:
-        for file in sorted((project/'dist').rglob('*')):
-            if not file.is_file(): continue
-            relative=file.relative_to(project/'dist').as_posix()
-            archive.add(file,arcname=relative,recursive=False)
-            if file.suffix not in {'.css','.js','.html','.json','.svg','.xml','.txt','.webmanifest'}: continue
-            data=file.read_bytes()
-            if len(data)<512: continue
-            quality = '11' if relative == 'lp/amity-university-noida/index.html' else '7'
-            compressed=subprocess.run(['brotli','-q',quality,'-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
-            for suffix, blob in [('br',compressed),('gz',gzip.compress(data,compresslevel=6,mtime=0))]:
-                entry=tarfile.TarInfo(relative+'.'+suffix)
-                entry.size=len(blob)
-                archive.addfile(entry,io.BytesIO(blob))
-    cache_hash=hashlib.sha256(bundle.read_bytes()).hexdigest()
-    subprocess.run([*aws,'s3','cp',str(bundle),f's3://{bucket}/site/_cache/{release}.tar.gz','--only-show-errors'],check=True)
+bundle=io.BytesIO()
+with tarfile.open(fileobj=bundle,mode='w:gz',compresslevel=1) as archive:
+    for file in sorted((project/'dist').rglob('*')):
+        if not file.is_file(): continue
+        relative=file.relative_to(project/'dist').as_posix()
+        archive.add(file,arcname=relative,recursive=False)
+        if file.suffix not in {'.css','.js','.html','.json','.svg','.xml','.txt','.webmanifest'}: continue
+        data=file.read_bytes()
+        if len(data)<512: continue
+        quality = '11' if relative == 'lp/amity-university-noida/index.html' else '7'
+        compressed=subprocess.run(['brotli','-q',quality,'-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
+        for suffix, blob in [('br',compressed),('gz',gzip.compress(data,compresslevel=6,mtime=0))]:
+            entry=tarfile.TarInfo(relative+'.'+suffix)
+            entry.size=len(blob)
+            archive.addfile(entry,io.BytesIO(blob))
+bundle_bytes=bundle.getvalue()
+cache_hash=hashlib.sha256(bundle_bytes).hexdigest()
+subprocess.run([*aws,'s3','cp','-',f's3://{bucket}/site/_cache/{release}.tar.gz','--only-show-errors'],input=bundle_bytes,check=True)
 mapping=[]
 for path in sorted((project/'dist').rglob('index.html')):
  relative='/'+path.relative_to(project/'dist').as_posix();route=relative.removesuffix('/index.html') or '/'
  mapping.append(f'        {route} {relative}')
  if route!='/':mapping.append(f'        {route}/ {relative}')
+moved_guides=[]
+for index,guide in enumerate(json.loads((project/'src/simple-colleges.json').read_text())):
+ if guide.get('existing'):continue
+ old='/lp'+guide['route']
+ moved_guides.append(f'''    @moved_guide_{index} path {old} {old}/
+    handle @moved_guide_{index} {{
+        route {{
+            rewrite * {guide['route']}
+            redir {{uri}} 308
+        }}
+    }}''')
 caddy='''{
     email info@getupuni.in
     cert_issuer acme {
@@ -59,6 +70,7 @@ getupuni.in, www.getupuni.in {
             redir {uri} 308
         }
     }
+__MOVED_GUIDES__
     map {path} {public_cache} {
         ~^/lp/ "public, max-age=0, s-maxage=300, must-revalidate"
         default "public, max-age=0, must-revalidate"
@@ -122,7 +134,7 @@ __MAPPING__
         respond "The website is temporarily unavailable. Please try again shortly." 503
     }
 }
-'''.replace('__MAPPING__','\n'.join(mapping)).replace('__RELEASE__',release).replace('__ORIGIN__',origin)
+'''.replace('__MAPPING__','\n'.join(mapping)).replace('__MOVED_GUIDES__','\n'.join(moved_guides)).replace('__RELEASE__',release).replace('__ORIGIN__',origin)
 (project/'deploy/Caddyfile').write_text(caddy)
 record={**config,'cache_sha256':cache_hash,'release':release,'files':sum(p.is_file() for p in (project/'dist').rglob('*'))}
 (project/'deploy/s3-current.json').write_text(json.dumps(record,indent=2)+'\n')

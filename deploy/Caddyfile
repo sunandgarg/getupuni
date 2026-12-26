@@ -21,6 +21,76 @@ getupuni.in, www.getupuni.in {
             redir {uri} 308
         }
     }
+    @moved_guide_0 path /lp/graphic-era-university-geu /lp/graphic-era-university-geu/
+    handle @moved_guide_0 {
+        route {
+            rewrite * /graphic-era-university-geu
+            redir {uri} 308
+        }
+    }
+    @moved_guide_2 path /lp/uttaranchal-university-uu /lp/uttaranchal-university-uu/
+    handle @moved_guide_2 {
+        route {
+            rewrite * /uttaranchal-university-uu
+            redir {uri} 308
+        }
+    }
+    @moved_guide_3 path /lp/dbs-global-university-dbs /lp/dbs-global-university-dbs/
+    handle @moved_guide_3 {
+        route {
+            rewrite * /dbs-global-university-dbs
+            redir {uri} 308
+        }
+    }
+    @moved_guide_4 path /lp/quantum-university-qu /lp/quantum-university-qu/
+    handle @moved_guide_4 {
+        route {
+            rewrite * /quantum-university-qu
+            redir {uri} 308
+        }
+    }
+    @moved_guide_5 path /lp/ims-unison-university-ims /lp/ims-unison-university-ims/
+    handle @moved_guide_5 {
+        route {
+            rewrite * /ims-unison-university-ims
+            redir {uri} 308
+        }
+    }
+    @moved_guide_6 path /lp/dev-bhoomi-uttarakhand-university-dbuu /lp/dev-bhoomi-uttarakhand-university-dbuu/
+    handle @moved_guide_6 {
+        route {
+            rewrite * /dev-bhoomi-uttarakhand-university-dbuu
+            redir {uri} 308
+        }
+    }
+    @moved_guide_7 path /lp/roorkee-institute-of-technology-rit /lp/roorkee-institute-of-technology-rit/
+    handle @moved_guide_7 {
+        route {
+            rewrite * /roorkee-institute-of-technology-rit
+            redir {uri} 308
+        }
+    }
+    @moved_guide_8 path /lp/noida-international-university-niu /lp/noida-international-university-niu/
+    handle @moved_guide_8 {
+        route {
+            rewrite * /noida-international-university-niu
+            redir {uri} 308
+        }
+    }
+    @moved_guide_9 path /lp/greater-noida-institute-of-technology-gniot /lp/greater-noida-institute-of-technology-gniot/
+    handle @moved_guide_9 {
+        route {
+            rewrite * /greater-noida-institute-of-technology-gniot
+            redir {uri} 308
+        }
+    }
+    @moved_guide_10 path /lp/iilm-university-iilm /lp/iilm-university-iilm/
+    handle @moved_guide_10 {
+        route {
+            rewrite * /iilm-university-iilm
+            redir {uri} 308
+        }
+    }
     map {path} {public_cache} {
         ~^/lp/ "public, max-age=0, s-maxage=300, must-revalidate"
         default "public, max-age=0, must-revalidate"
@@ -30,8 +100,20 @@ getupuni.in, www.getupuni.in {
         /about/ /about/index.html
         /contact /contact/index.html
         /contact/ /contact/index.html
+        /dbs-global-university-dbs /dbs-global-university-dbs/index.html
+        /dbs-global-university-dbs/ /dbs-global-university-dbs/index.html
+        /dev-bhoomi-uttarakhand-university-dbuu /dev-bhoomi-uttarakhand-university-dbuu/index.html
+        /dev-bhoomi-uttarakhand-university-dbuu/ /dev-bhoomi-uttarakhand-university-dbuu/index.html
         /disclaimer /disclaimer/index.html
         /disclaimer/ /disclaimer/index.html
+        /graphic-era-university-geu /graphic-era-university-geu/index.html
+        /graphic-era-university-geu/ /graphic-era-university-geu/index.html
+        /greater-noida-institute-of-technology-gniot /greater-noida-institute-of-technology-gniot/index.html
+        /greater-noida-institute-of-technology-gniot/ /greater-noida-institute-of-technology-gniot/index.html
+        /iilm-university-iilm /iilm-university-iilm/index.html
+        /iilm-university-iilm/ /iilm-university-iilm/index.html
+        /ims-unison-university-ims /ims-unison-university-ims/index.html
+        /ims-unison-university-ims/ /ims-unison-university-ims/index.html
         / /index.html
         /lp/amity-university /lp/amity-university/index.html
         /lp/amity-university/ /lp/amity-university/index.html
@@ -67,40 +149,22 @@ getupuni.in, www.getupuni.in {
         /lp/dayananda-sagar-university-bengaluru/ /lp/dayananda-sagar-university-bengaluru/index.html
         /lp/dbs-doon-business-school-dehradun /lp/dbs-doon-business-school-dehradun/index.html
         /lp/dbs-doon-business-school-dehradun/ /lp/dbs-doon-business-school-dehradun/index.html
-        /lp/dbs-global-university-dbs /lp/dbs-global-university-dbs/index.html
-        /lp/dbs-global-university-dbs/ /lp/dbs-global-university-dbs/index.html
-        /lp/dev-bhoomi-uttarakhand-university-dbuu /lp/dev-bhoomi-uttarakhand-university-dbuu/index.html
-        /lp/dev-bhoomi-uttarakhand-university-dbuu/ /lp/dev-bhoomi-uttarakhand-university-dbuu/index.html
         /lp/dev-bhoomi-uttarakhand-university-dehradun /lp/dev-bhoomi-uttarakhand-university-dehradun/index.html
         /lp/dev-bhoomi-uttarakhand-university-dehradun/ /lp/dev-bhoomi-uttarakhand-university-dehradun/index.html
         /lp/gniot-greater-noida /lp/gniot-greater-noida/index.html
         /lp/gniot-greater-noida/ /lp/gniot-greater-noida/index.html
         /lp/graphic-era-university-dehradun /lp/graphic-era-university-dehradun/index.html
         /lp/graphic-era-university-dehradun/ /lp/graphic-era-university-dehradun/index.html
-        /lp/graphic-era-university-geu /lp/graphic-era-university-geu/index.html
-        /lp/graphic-era-university-geu/ /lp/graphic-era-university-geu/index.html
-        /lp/greater-noida-institute-of-technology-gniot /lp/greater-noida-institute-of-technology-gniot/index.html
-        /lp/greater-noida-institute-of-technology-gniot/ /lp/greater-noida-institute-of-technology-gniot/index.html
         /lp/iilm-university-gurugram /lp/iilm-university-gurugram/index.html
         /lp/iilm-university-gurugram/ /lp/iilm-university-gurugram/index.html
-        /lp/iilm-university-iilm /lp/iilm-university-iilm/index.html
-        /lp/iilm-university-iilm/ /lp/iilm-university-iilm/index.html
         /lp/ims-unison-university-dehradun /lp/ims-unison-university-dehradun/index.html
         /lp/ims-unison-university-dehradun/ /lp/ims-unison-university-dehradun/index.html
-        /lp/ims-unison-university-ims /lp/ims-unison-university-ims/index.html
-        /lp/ims-unison-university-ims/ /lp/ims-unison-university-ims/index.html
         /lp/lovely-professional-university-phagwara /lp/lovely-professional-university-phagwara/index.html
         /lp/lovely-professional-university-phagwara/ /lp/lovely-professional-university-phagwara/index.html
         /lp/noida-international-university /lp/noida-international-university/index.html
         /lp/noida-international-university/ /lp/noida-international-university/index.html
-        /lp/noida-international-university-niu /lp/noida-international-university-niu/index.html
-        /lp/noida-international-university-niu/ /lp/noida-international-university-niu/index.html
         /lp/quantum /lp/quantum/index.html
         /lp/quantum/ /lp/quantum/index.html
-        /lp/quantum-university-qu /lp/quantum-university-qu/index.html
-        /lp/quantum-university-qu/ /lp/quantum-university-qu/index.html
-        /lp/roorkee-institute-of-technology-rit /lp/roorkee-institute-of-technology-rit/index.html
-        /lp/roorkee-institute-of-technology-rit/ /lp/roorkee-institute-of-technology-rit/index.html
         /lp/roorkee-institute-of-technology-roorkee /lp/roorkee-institute-of-technology-roorkee/index.html
         /lp/roorkee-institute-of-technology-roorkee/ /lp/roorkee-institute-of-technology-roorkee/index.html
         /lp/unitedworld-institute-of-design /lp/unitedworld-institute-of-design/index.html
@@ -111,14 +175,22 @@ getupuni.in, www.getupuni.in {
         /lp/upes-dehradun/ /lp/upes-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun /lp/uttaranchal-university-uit-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun/ /lp/uttaranchal-university-uit-dehradun/index.html
-        /lp/uttaranchal-university-uu /lp/uttaranchal-university-uu/index.html
-        /lp/uttaranchal-university-uu/ /lp/uttaranchal-university-uu/index.html
+        /noida-international-university-niu /noida-international-university-niu/index.html
+        /noida-international-university-niu/ /noida-international-university-niu/index.html
         /privacy-policy /privacy-policy/index.html
         /privacy-policy/ /privacy-policy/index.html
+        /quantum-university-qu /quantum-university-qu/index.html
+        /quantum-university-qu/ /quantum-university-qu/index.html
         /refund-policy /refund-policy/index.html
         /refund-policy/ /refund-policy/index.html
+        /roorkee-institute-of-technology-rit /roorkee-institute-of-technology-rit/index.html
+        /roorkee-institute-of-technology-rit/ /roorkee-institute-of-technology-rit/index.html
         /terms /terms/index.html
         /terms/ /terms/index.html
+        /upes /upes/index.html
+        /upes/ /upes/index.html
+        /uttaranchal-university-uu /uttaranchal-university-uu/index.html
+        /uttaranchal-university-uu/ /uttaranchal-university-uu/index.html
         default {path}
     }
     @backend path /api/* /admin /admin/*
@@ -135,7 +207,7 @@ getupuni.in, www.getupuni.in {
         @versioned path /assets/responsive/* /assets/app.*.js
         header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {
-            root * /run/getupuni-site/20261226T102136Z
+            root * /run/getupuni-site/20261226T104955Z
             @cached file {site_object}
             handle @cached {
                 rewrite * {site_object}
@@ -145,7 +217,7 @@ getupuni.in, www.getupuni.in {
                 }
             }
             handle {
-                rewrite * /site/20261226T102136Z{site_object}?
+                rewrite * /site/20261226T104955Z{site_object}?
                 reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
                     header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
                     header_up -Cookie

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 47, 'Expected the existing 37 pages plus ten simple college guides.');
+assert.equal(count, 48, 'Expected the existing 37 pages plus eleven public college guides.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -67,7 +67,7 @@ async function verifyIdentity(html,file) {
   assert.equal(card.pathname,path.posix.join(path.posix.dirname(manifestURL),'share.png'));
   await readPNG(card.pathname,1200,630);
   assert.ok(html.includes('<meta name="twitter:image" content="'+social+'"'));
-  if(route.startsWith('/lp/')){
+  if(route.startsWith('/lp/') || html.includes('class="simple-page"')){
     const header=html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] || '';
     assert.match(header,/<span class="institution-type-logo(?: institution-type-logo-long)?"/);
     assert.doesNotMatch(header,/<img[^>]*class="(?:university-masthead|campus-wordmark|institution-emblem)/);
@@ -86,6 +86,10 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
     assert.doesNotMatch(html,/name="partnerConsent"|Submitting saves your contact enquiry/);
     assert.match(html,/18 or older and agree to the <a href="\/privacy-policy">Privacy Policy<\/a> and <a href="\/terms">Terms of Use/);
   }
+  if(html.includes('class="simple-page"')){
+    assert.ok((html.match(/<article>/g)||[]).length>=1,`${file}: study areas must render as cards`);
+    assert.doesNotMatch(html,/&lt;article&gt;/,`${file}: encoded study area markup`);
+  }
   assert.doesNotMatch(html, /\bRML\b|tel:|wa\.me\/|api\.whatsapp\.com/i, `${file}: old company name or public phone link`);
   const visibleText = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(visibleText, /(?:\+91[\s.-]*)?[6-9]\d{9}\b/, `${file}: public phone number`);
@@ -100,7 +104,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
 }
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
 const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
-assert.equal(distinctIcons.size,count-amityCount-simpleGuides.filter(guide=>!guide.existing).length,'Simple guides reuse their institution crest.');
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length,'Public guides reuse their institution crest.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
@@ -115,6 +119,7 @@ const home=await readFile(path.join(output,'index.html'),'utf8');
 assert.equal((home.match(/data-college-card/g)||[]).length,simpleGuides.length,'Homepage lists the simple guide set.');
 for(const guide of simpleGuides){
   assert.ok(home.includes('href="'+guide.route+'"'),'Missing homepage guide '+guide.route);
+  assert.ok(!home.includes('href="/lp'+guide.route+'"'),'Moved guide URL remains on homepage: '+guide.route);
   const old=colleges.find(college=>college.id===guide.collegeId).route;
   if(old!==guide.route)assert.ok(!home.includes('href="'+old+'"'),'Old campaign URL remains on homepage: '+old);
 }

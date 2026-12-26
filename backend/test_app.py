@@ -216,6 +216,33 @@ class EnquiryTests(unittest.TestCase):
         rows=list(csv.DictReader(io.StringIO(self.client.get('/admin/export.csv').text)))
         self.assertEqual(rows[0]['course'],"'=SUM(1,2)")
 
+    def test_admin_ad_page_inventory_and_lead_deletion(self):
+        lead = self.create().json['id']
+        delete_url = '/admin/enquiries/' + lead + '/delete'
+        self.assertEqual(self.client.get('/admin/landing-pages').status_code, 302)
+        self.assertEqual(self.client.post(delete_url, data={'confirm': 'DELETE', 'csrf': self.csrf}, headers={'Origin': 'http://localhost'}).status_code, 302)
+        self.assertEqual(self.client.post('/admin/login', data={'username': 'owner', 'password': 'test-password-only', 'csrf': self.csrf}, headers={'Origin': 'http://localhost'}).status_code, 302)
+        inventory = self.client.get('/admin/landing-pages')
+        self.assertEqual(inventory.status_code, 200)
+        self.assertIn(b'30 live ad pages', inventory.data)
+        self.assertIn(b'https://getupuni.in/lp/graphic-era-university-dehradun', inventory.data)
+        self.assertIn(b'https://getupuni.in/lp/upes-dehradun', inventory.data)
+        self.assertNotIn(b'/lp/graphic-era-university-geu', inventory.data)
+        dashboard = self.client.get('/admin')
+        self.assertIn(delete_url.encode(), dashboard.data)
+        self.assertIn(b'/admin/landing-pages', dashboard.data)
+        fresh_csrf = self.client.get('/api/session').json['csrfToken']
+        self.assertEqual(self.client.post(delete_url, data={'confirm': 'DELETE', 'csrf': fresh_csrf}).status_code, 403)
+        self.assertEqual(self.client.post(delete_url, data={'confirm': 'no', 'csrf': fresh_csrf}, headers={'Origin': 'http://localhost'}).status_code, 400)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM enquiries').fetchone()[0], 1)
+            self.assertEqual(db.execute('SELECT count(*) FROM lms_delivery').fetchone()[0], 1)
+        self.assertEqual(self.client.post(delete_url, data={'confirm': 'DELETE', 'csrf': fresh_csrf}, headers={'Origin': 'http://localhost'}).status_code, 302)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM enquiries').fetchone()[0], 0)
+            self.assertEqual(db.execute('SELECT count(*) FROM lms_delivery').fetchone()[0], 0)
+        self.assertEqual(self.client.post(delete_url, data={'confirm': 'DELETE', 'csrf': fresh_csrf}, headers={'Origin': 'http://localhost'}).status_code, 404)
+
     def test_abuse_limit_and_honeypot(self):
         self.assertEqual(self.create(website='spam.example').status_code,422)
         for _ in range(8):self.assertEqual(self.create(requestKey=str(uuid.uuid4())).status_code,201)

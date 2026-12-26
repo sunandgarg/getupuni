@@ -1,13 +1,13 @@
 [
-  {"collegeId":"geu","route":"/lp/graphic-era-university-geu","city":"Dehradun","image":"/assets/e59791e1ec-bg-geu.jpg"},
-  {"collegeId":"upes","route":"/lp/upes","city":"Dehradun","image":"/assets/a108f43757-campus1.webp","existing":true},
-  {"collegeId":"uttaranchal","route":"/lp/uttaranchal-university-uu","city":"Dehradun","image":"/assets/36800148bc-bg-uttaranchal.jpg"},
-  {"collegeId":"dbs","route":"/lp/dbs-global-university-dbs","city":"Dehradun","image":"/assets/21ca5797d1-bg-dbs.jpg"},
-  {"collegeId":"quantum","route":"/lp/quantum-university-qu","city":"Roorkee","image":"/assets/e59c59f4e1-bg-quantum.webp"},
-  {"collegeId":"imsUnison","route":"/lp/ims-unison-university-ims","city":"Dehradun","image":"/assets/5ec67eddf2-bg-ims-unison.webp"},
-  {"collegeId":"dbuu","route":"/lp/dev-bhoomi-uttarakhand-university-dbuu","city":"Dehradun","image":"/assets/67144945e5-bg-dbuu.webp"},
-  {"collegeId":"rit","route":"/lp/roorkee-institute-of-technology-rit","city":"Roorkee","image":"/assets/28b759cb9b-bg-rit.webp"},
-  {"collegeId":"niu","route":"/lp/noida-international-university-niu","city":"Greater Noida","image":"/assets/cc8f51eaa4-bg-niu.jpg"},
-  {"collegeId":"gniot","route":"/lp/greater-noida-institute-of-technology-gniot","city":"Greater Noida","image":"/assets/0d18ebe29f-bg-gniot.jpg"},
-  {"collegeId":"iilm","route":"/lp/iilm-university-iilm","city":"Gurugram","image":"/assets/4955a33477-bg-iilm.webp"}
+  {"collegeId":"geu","route":"/graphic-era-university-geu","city":"Dehradun","image":"/assets/e59791e1ec-bg-geu.jpg"},
+  {"collegeId":"upes","route":"/upes","city":"Dehradun","image":"/assets/a108f43757-campus1.webp","existing":true},
+  {"collegeId":"uttaranchal","route":"/uttaranchal-university-uu","city":"Dehradun","image":"/assets/36800148bc-bg-uttaranchal.jpg"},
+  {"collegeId":"dbs","route":"/dbs-global-university-dbs","city":"Dehradun","image":"/assets/21ca5797d1-bg-dbs.jpg"},
+  {"collegeId":"quantum","route":"/quantum-university-qu","city":"Roorkee","image":"/assets/e59c59f4e1-bg-quantum.webp"},
+  {"collegeId":"imsUnison","route":"/ims-unison-university-ims","city":"Dehradun","image":"/assets/5ec67eddf2-bg-ims-unison.webp"},
+  {"collegeId":"dbuu","route":"/dev-bhoomi-uttarakhand-university-dbuu","city":"Dehradun","image":"/assets/67144945e5-bg-dbuu.webp"},
+  {"collegeId":"rit","route":"/roorkee-institute-of-technology-rit","city":"Roorkee","image":"/assets/28b759cb9b-bg-rit.webp"},
+  {"collegeId":"niu","route":"/noida-international-university-niu","city":"Greater Noida","image":"/assets/cc8f51eaa4-bg-niu.jpg"},
+  {"collegeId":"gniot","route":"/greater-noida-institute-of-technology-gniot","city":"Greater Noida","image":"/assets/0d18ebe29f-bg-gniot.jpg"},
+  {"collegeId":"iilm","route":"/iilm-university-iilm","city":"Gurugram","image":"/assets/4955a33477-bg-iilm.webp"}
 ]

@@ -51,7 +51,8 @@
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', 'local-mobile-menu');
     button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-    header.firstElementChild.lastElementChild.prepend(button);
+    if (document.body.classList.contains('simple-page')) header.firstElementChild.insertBefore(button, header.firstElementChild.lastElementChild);
+    else header.firstElementChild.lastElementChild.prepend(button);
     const menu = document.createElement('nav');
     menu.id = 'local-mobile-menu'; menu.className = 'local-menu'; menu.hidden = true;
     menu.setAttribute('aria-label', 'Mobile navigation');

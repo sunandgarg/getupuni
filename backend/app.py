@@ -53,6 +53,11 @@ def create_app(overrides=None):
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     colleges = json.loads((ROOT / 'public/data/colleges.json').read_text())
     college_names = {c['id']: c['name'] for c in colleges}
+    landing_pages = sorted(
+        [{'name': college['name'], 'path': college['route']} for college in colleges if college['route'].startswith('/lp/')]
+        + [{'name': 'UPES Dehradun (original page)', 'path': '/lp/upes-dehradun'}],
+        key=lambda page: (page['name'].casefold(), page['path']),
+    )
     states = set(json.loads((ROOT / 'public/data/places.json').read_text()))
     states.update(['Pondicherry', 'Puducherry', 'Dadra and Nagar Haveli and Daman and Diu'])
     data_path = Path(app.config['DATABASE'])
@@ -377,6 +382,26 @@ def create_app(overrides=None):
         total=db().execute('SELECT count(*) FROM enquiries'+where,params).fetchone()[0]
         counts=dict(db().execute('SELECT status,count(*) FROM enquiries GROUP BY status').fetchall())
         return render_template('dashboard.html',leads=leads,counts=counts,total=total,page=page,status=status,college=college,colleges=college_names,csrf=session['csrf'],admin_user=app.config['ADMIN_USER'])
+
+    @app.get('/admin/landing-pages')
+    @admin_required
+    def admin_landing_pages():
+        counts = dict(db().execute("SELECT landing_path,count(*) FROM enquiries WHERE landing_path LIKE '/lp/%' GROUP BY landing_path").fetchall())
+        pages = [{**page, 'url': 'https://getupuni.in' + page['path'], 'leads': counts.get(page['path'], 0)} for page in landing_pages]
+        return render_template('landing_pages.html', pages=pages, csrf=session['csrf'])
+
+    @app.post('/admin/enquiries/<lead_id>/delete')
+    @admin_required
+    def admin_delete_lead(lead_id):
+        if request.form.get('confirm') != 'DELETE':
+            abort(400)
+        connection = db()
+        with connection:
+            connection.execute('BEGIN IMMEDIATE')
+            deleted = connection.execute('DELETE FROM enquiries WHERE id=?', (lead_id,)).rowcount
+        if not deleted:
+            abort(404)
+        return redirect(url_for('dashboard'))
 
     @app.post('/admin/enquiries/<lead_id>/withdraw')
     @admin_required

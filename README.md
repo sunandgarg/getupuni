@@ -2,13 +2,13 @@
 
 A reusable admissions frontend and enquiry backend for **https://getupuni.in**, served through one AWS Lightsail instance with website files stored in Amazon S3. Source is kept in the private GitHub repository `sunandgarg/getupuni`.
 
-The public site contains 28 college and campus landing pages, a searchable homepage and six supporting pages. The college directory opens each landing page directly. The combined Amity landing page accepts enquiries for all thirteen listed campuses.
+The public site contains 29 college and campus ad landing pages under `/lp/`, an original UPES page, 11 shorter public college guides at root URLs, a college homepage and supporting pages. The homepage links to the public guides. The combined Amity ad landing page accepts enquiries for all thirteen listed campuses.
 
 ## Enquiry flow
 
 The first submission saves name, mobile number, email and the selected college, campus or course. The reply option is preselected and the visitor explicitly chooses “Agree and request guidance”. The same checkbox confirms age 18 or older and acceptance of the linked Privacy Policy and Terms of Use. New enquiries record the direct-reply notice and no partner opt-in. Preferences for state, city and course update the same record after the initial save.
 
-The private dashboard at `/admin` shows contact-only and completed enquiries. Use the internal CSV for authorized operations. The separate partner CSV includes active partner opt-ins and can be filtered by college and status. A student can withdraw partner or all contact permission at `/privacy-policy#choices` in the original session. Staff can record verified requests from other sessions in the individual enquiry details. When a partner has already received a lead, the operator maintains a recipient record and passes withdrawals to that partner. This application does not automatically send calls, SMS, WhatsApp messages or partner exports.
+The private dashboard at `/admin` shows contact-only and completed enquiries, provides deliberate lead deletion, and links to `/admin/landing-pages` for the live ad page inventory. Deletion removes a GetUpUni record and its pending LMS delivery; a copy already delivered to the LMS must be managed there separately. Use the internal CSV for authorized operations. The separate partner CSV includes active partner opt-ins and can be filtered by college and status. A student can withdraw partner or all contact permission at `/privacy-policy#choices` in the original session. Staff can record verified requests from other sessions in the individual enquiry details. When a partner has already received a lead, the operator maintains a recipient record and passes withdrawals to that partner. This application does not automatically send calls, SMS, WhatsApp messages or partner exports.
 
 ## Local development
 

@@ -1,6 +1,6 @@
 # Campaign page URLs
 
-Both getupuni.in and www.getupuni.in serve these URLs over HTTPS. The homepage opens individual college pages. Campus choices on the combined Amity page open its enquiry form.
+Both getupuni.in and www.getupuni.in serve these URLs over HTTPS. These `/lp/` pages remain available for ads and are listed in the protected admin at `/admin/landing-pages`. The homepage links to shorter public guides at root URLs such as `/uttaranchal-university-uu` and `/upes`. Campus choices on the combined Amity campaign page open its enquiry form.
 
 | University | Direct page |
 | --- | --- |

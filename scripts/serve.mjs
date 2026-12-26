@@ -4,6 +4,8 @@ import path from 'node:path';
 import { build, root, output } from './build.mjs';
 
 const { count } = await build();
+const movedGuideRoutes = new Map(JSON.parse(await readFile(path.join(root, 'src/simple-colleges.json'), 'utf8'))
+  .filter(guide => !guide.existing).map(guide => ['/lp' + guide.route, guide.route]));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const port = Number(process.env.PORT || 4173);
 const server = http.createServer(async (req, res) => {
@@ -29,6 +31,11 @@ const server = http.createServer(async (req, res) => {
     if (url.replace(/\/$/, '') === '/lp/amity-university-all-campuses') {
       const query = new URL(req.url, 'http://localhost').search;
       res.writeHead(308, { Location: '/lp/amity-university' + query });
+      return res.end();
+    }
+    const movedGuide = movedGuideRoutes.get(url.replace(/\/$/, ''));
+    if (movedGuide) {
+      res.writeHead(308, { Location: movedGuide + new URL(req.url, 'http://localhost').search });
       return res.end();
     }
     if (url.endsWith('/step-2')) url = url.slice(0, -7) || '/';
