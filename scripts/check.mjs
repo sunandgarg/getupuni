@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 37, 'Expected homepage, 29 college pages, the original UPES page, and six supporting pages.');
+assert.equal(count, 47, 'Expected the existing 37 pages plus ten simple college guides.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -99,7 +99,8 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.equal((html.match(/<h1\b/g)||[]).length,1,`${file}: expected exactly one page heading`);
 }
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
-assert.equal(distinctIcons.size,count-amityCount,'Expected one crest per institution and separate support icons.');
+const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.filter(guide=>!guide.existing).length,'Simple guides reuse their institution crest.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
@@ -110,6 +111,13 @@ for(const file of files.filter(f=>f.endsWith('.css'))) {
 const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'));
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
 assert.equal(colleges.length,29);
+const home=await readFile(path.join(output,'index.html'),'utf8');
+assert.equal((home.match(/data-college-card/g)||[]).length,simpleGuides.length,'Homepage lists the simple guide set.');
+for(const guide of simpleGuides){
+  assert.ok(home.includes('href="'+guide.route+'"'),'Missing homepage guide '+guide.route);
+  const old=colleges.find(college=>college.id===guide.collegeId).route;
+  if(old!==guide.route)assert.ok(!home.includes('href="'+old+'"'),'Old campaign URL remains on homepage: '+old);
+}
 let departments=0,courses=0;
 for(const college of colleges) {
   assert.equal(pages[college.route].id,college.id);

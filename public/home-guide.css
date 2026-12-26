@@ -1,0 +1,17 @@
+.simple-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.simple-home-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e2e7eb;border-radius:16px;background:#fff;box-shadow:0 9px 24px #152b420c;transition:transform .2s,box-shadow .2s}
+.simple-home-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #152b4220}
+.simple-home-card-photo{position:relative;display:block;height:170px;overflow:hidden;background:#d4e0e9}
+.simple-home-card-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.simple-home-card-photo span{position:absolute;top:13px;right:13px;padding:5px 10px;border-radius:99px;background:#112b48dd;color:#fff;font-size:11px;font-weight:750}
+.simple-home-card-body{display:flex;flex:1;flex-direction:column;padding:20px}
+.simple-home-card-body>p:first-child{margin:0;color:#ef6338;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.simple-home-card h3{min-height:2.7em;margin:9px 0 12px;color:#142d49;font-size:20px;font-weight:750;line-height:1.28;letter-spacing:-.035em}
+.simple-home-card-body>p:nth-of-type(2){margin:0;color:#647284;font-size:13px;line-height:1.5}
+.simple-home-card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px}
+.simple-home-card-actions a{color:#173b5d;font-size:13px;font-weight:750}
+.simple-home-card-actions button{min-height:41px;padding:9px 13px;border:0;border-radius:8px;background:#f36a3a;color:#142b44;font:750 13px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.simple-home-card-actions button:hover{background:#ff915e}
+
+@media(max-width:900px){.simple-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.simple-home-grid{grid-template-columns:1fr;gap:14px;margin-top:22px}.simple-home-card-photo{height:155px}.simple-home-card h3{min-height:0}}

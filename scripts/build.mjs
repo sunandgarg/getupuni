@@ -40,6 +40,14 @@ export async function build() {
   const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork] = await Promise.all(
     ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json'].map(async file => JSON.parse(await read(file)))
   );
+  const simpleColleges=JSON.parse(await read('src/simple-colleges.json'));
+  const simpleTemplate=await read('src/templates/simple-college.html');
+  const originalById=new Map(colleges.map(college=>[college.id,college]));
+  const simpleByRoute=new Map(simpleColleges.map(entry=>[entry.route,entry]));
+  for(const entry of simpleColleges) {
+    if(!originalById.has(entry.collegeId))throw new Error('Unknown simple college '+entry.collegeId);
+    if(!entry.route.startsWith('/lp/') || (!entry.existing && colleges.some(college=>college.route===entry.route)))throw new Error('Invalid simple college route '+entry.route);
+  }
   if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain)) throw new Error('Check the site brand and domain.');
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
@@ -47,6 +55,8 @@ export async function build() {
   // The original UPES campaign page has its own identity metadata, but shares
   // the institution artwork and lead routing with the newer UPES page.
   await cp(path.join(output, 'icons/upes'), path.join(output, 'icons/upes-dehradun'), { recursive: true });
+  for(const entry of simpleColleges.filter(entry=>!entry.existing))
+    await cp(path.join(output,'icons',entry.collegeId),path.join(output,'icons','simple-'+entry.collegeId),{recursive:true});
   await mkdir(path.join(output,'data/programmes'),{recursive:true});
   for (const college of colleges) {
     await writeFile(path.join(output,'data/programmes',college.id+'.json'), asJSON(catalogues[college.route].departments));
@@ -76,12 +86,26 @@ export async function build() {
   const cssCache=new Map();
   const sourceDir=path.join(root,'src/pages');
   const routes=[];
-  async function render(file) {
+  async function render(file, htmlOverride) {
     const target=path.relative(sourceDir,file);
     const route='/'+target.replace(/index\.html$/,'').replace(/\/$/,'');
     const legacyUpes = route === '/lp/upes-dehradun';
-    const college=pageByRoute.get(route) || (legacyUpes ? pageByRoute.get('/lp/upes') : undefined);
-    let html=await readFile(file,'utf8');
+    const simple=simpleByRoute.get(route);
+    const college=pageByRoute.get(route) || (simple ? originalById.get(simple.collegeId) : undefined) || (legacyUpes ? pageByRoute.get('/lp/upes') : undefined);
+    let html=htmlOverride ?? await readFile(file,'utf8');
+    if(route==='/') {
+      const tile=entry=>images[entry.image]?.[0]?.src || entry.image;
+      const cards=simpleColleges.map(entry=>{
+        const item=originalById.get(entry.collegeId);
+        return '<article class="simple-home-card" data-college-card><a class="simple-home-card-photo" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img src="'+escape(tile(entry))+'" alt="" width="384" height="240" loading="lazy" decoding="async"><span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><p>Independent college guide</p><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><p>Explore study areas and plan your next step.</p><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
+      }).join('');
+      const hero=simpleColleges.slice(0,4).map(entry=>{
+        const item=originalById.get(entry.collegeId);
+        const label={geu:'Graphic Era',upes:'UPES',uttaranchal:'Uttaranchal',dbs:'DBS Global'}[item.id] || item.name;
+        return '<a href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img alt="" decoding="async" loading="lazy" src="'+escape(tile(entry))+'" width="384" height="240"><span>'+escape(label)+'</span></a>';
+      }).join('');
+      html=html.replace('{{SIMPLE_COLLEGE_CARDS}}',cards).replace('{{SIMPLE_HERO_LINKS}}',hero);
+    }
     if (college) {
       const headerMark=/(<header\b[\s\S]*?<div class="flex min-w-0 items-center gap-3">\s*)<img\b[^>]*>/;
       if (!headerMark.test(html)) throw new Error('Missing college header mark for '+route);
@@ -92,7 +116,7 @@ export async function build() {
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
-    const id=legacyUpes ? 'upes-dehradun' : college?.id || route.slice(1) || 'site';
+    const id=legacyUpes ? 'upes-dehradun' : simple && !simple.existing ? 'simple-'+college.id : college?.id || route.slice(1) || 'site';
     const title=college?.name || iconArtwork.support[id] || config.brand+' | College and course guidance';
     const descriptionTag=html.match(/<meta\b(?=[^>]*\bname="description")[^>]*>/i)?.[0];
     const description=(descriptionTag?.match(/\bcontent="([^"]*)"/i)?.[1] || title)
@@ -100,7 +124,7 @@ export async function build() {
     const identity={id,title,route,description,config};
     html=html.replace('{{PAGE_IDENTITY}}',()=>pageIdentity(identity));
     await writeFile(path.join(output,iconRoot(id),'site.webmanifest'),JSON.stringify(pageManifest(identity)));
-    const page=catalogues[route] || (legacyUpes ? catalogues['/lp/upes'] : undefined);
+    const page=catalogues[route] || (simple ? catalogues[college.route] : undefined) || (legacyUpes ? catalogues['/lp/upes'] : undefined);
     const info={config,colleges,departments:page?.departments||[]};
     html=html.replace(/<script\b[^>]*src="\/config\.js"[^>]*>\s*<\/script>/,'<script id="site-info" type="application/json">'+asJSON(info)+'</script>')
       .replace('src="/app.js"','src="'+appURL+'"');
@@ -183,6 +207,16 @@ export async function build() {
     }
   }
   await walk(sourceDir);
+  for(const entry of simpleColleges.filter(entry=>!entry.existing)) {
+    const college=originalById.get(entry.collegeId);
+    const areas=catalogues[college.route].departments.slice(0,6)
+      .map(department=>'<article>'+escape(department.name)+'</article>').join('');
+    const photo=images[entry.image]?.find(variant=>variant.w>=700)?.src || entry.image;
+    const values={COLLEGE_NAME:college.name,COLLEGE_ID:college.id,CITY:entry.city,SIMPLE_ROUTE:entry.route,CAMPUS_IMAGE:photo,AREA_CARDS:areas};
+    let html=simpleTemplate;
+    for(const [key,value] of Object.entries(values))html=html.replaceAll('{{'+key+'}}',escape(value));
+    await render(path.join(sourceDir,entry.route.slice(1),'index.html'),html);
+  }
   await writeFile(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://'+config.domain+'/sitemap.xml\n');
   await writeFile(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(route=>'<url><loc>https://'+escape(config.domain)+escape(route)+'</loc></url>').join('')+'</urlset>');
   await writeFile(path.join(output,'config.js'),'window.SITE_CONFIG = Object.freeze('+asJSON(config)+');\n');
