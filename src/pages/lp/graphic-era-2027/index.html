@@ -82,21 +82,58 @@
     .u27-about-copy p:not(.u27-section-kicker){color:#536177;line-height:1.75}
     .u27-about-copy ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:25px 0 27px;padding:0}
     .u27-about-copy li{padding:13px 15px;border:1px solid #dce4ee;border-radius:11px;background:#fff;color:#1d355c;font-size:13px;font-weight:750}
-    .geu-scholarship{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:420px;padding:28px;border-radius:22px;background:#252482;color:#fff;box-shadow:0 20px 46px #1c1a6533}
+    .geu-scholarship {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-width: 0;
+      padding: 28px;
+      border-radius: 22px;
+      background: #252482;
+      color: #fff;
+      box-shadow: 0 20px 46px #1c1a6533;
+    }
     .geu-scholarship::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 100% 0,#f9c90052,transparent 46%),radial-gradient(circle,#ffffff20 1.5px,transparent 2px);background-size:auto,24px 24px;mask-image:linear-gradient(115deg,transparent 24%,#000 100%);pointer-events:none}
-    .geu-scholarship-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .geu-scholarship-kicker{display:inline-flex;align-items:center;gap:9px;color:#ffde62;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+    .geu-scholarship-kicker{display:flex;align-items:center;gap:9px;color:#ffde62;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
     .geu-scholarship-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffcb05}
-    .geu-scholarship-symbol{display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffffff80;border-radius:50%;font-size:23px;color:#ffde62}
-    .geu-scholarship h3{max-width:390px;margin:32px 0 9px;font-size:clamp(29px,3vw,38px);font-weight:850;letter-spacing:-.045em;line-height:1.12}
-    .geu-scholarship-intro{max-width:390px;margin:0;color:#e9e8ff;font-size:14px;line-height:1.55}
-    .geu-scholarship-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 22px}
-    .geu-scholarship-options div{padding:13px 14px;border:1px solid #ffffff48;border-radius:11px;background:#ffffff14}
-    .geu-scholarship-options strong{display:block;font-size:13px;line-height:1.3}
-    .geu-scholarship-options span{display:block;margin-top:4px;color:#e2e1fb;font-size:11px;line-height:1.45}
+    .geu-scholarship h3 {
+      margin: 10px 0 5px;
+      font: 700 clamp(54px, 7.4vw, 92px)/.98 Georgia, serif;
+      letter-spacing: -.055em;
+    }
+    .geu-scholarship-fullname {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(16px, 1.8vw, 20px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .geu-scholarship-intro {
+      margin: 16px 0 0;
+      color: #e9e8ff;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .geu-scholarship-intro strong { color: #fff; }
+    .geu-scholarship-award {
+      margin: 16px 0 18px;
+      padding: 10px 14px;
+      border-inline-start: 3px solid #ffcb05;
+      border-radius: 0 8px 8px 0;
+      background: #ffffff14;
+      color: #e9e8ff;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .geu-scholarship-award strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #ffde62;
+      font-size: 16px;
+    }
     .geu-scholarship-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border-radius:9px;background:#ffcb05;color:#171347;text-decoration:none;font-size:14px;font-weight:850}
     .geu-scholarship-cta:hover{background:#ffdd52}
-    .geu-scholarship-note{margin:12px 0 0;color:#deddf8;font-size:11px;line-height:1.45}
+    .geu-scholarship-note{margin:12px 0 0;color:#deddf8;font-size:12px;line-height:1.45}
     .u27-programs{background:#f0f0fa}
     .u27-program-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:28px;margin-top:28px}
     .u27-tabs{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow-y:auto}
@@ -177,9 +214,7 @@
       .u27-section{padding:48px 0}
       .u27-about-grid,.u27-campus-grid{grid-template-columns:1fr;gap:21px}
       .u27-about-copy ul{margin:20px 0}
-      .geu-scholarship{min-height:0;padding:23px;border-radius:16px}
-      .geu-scholarship h3{margin-top:24px}
-      .geu-scholarship-options{margin:22px 0 18px}
+      .geu-scholarship{padding:23px;border-radius:16px}
       .u27-program-layout{display:block;margin-top:21px}
       .u27-tabs{flex-direction:row;max-height:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:14px}
       .u27-tab{flex:none;max-width:205px;scroll-snap-align:start}
@@ -197,7 +232,6 @@
       .u27-header-cta{font-size:11px;padding:0 8px}
       .u27-hero h1{font-size:39px}
     }
-    @media(max-width:360px){.geu-scholarship-options{grid-template-columns:1fr}}
   </style>
   <script src="/config.js" defer></script>
   <script src="/app.js" defer></script>
@@ -264,16 +298,17 @@
         <ul><li>Explore different schools</li><li>Compare course choices</li><li>Ask about fees</li><li>Plan your application</li></ul>
         <a class="u27-button u27-button-pink" href="#apply">Ask about Graphic Era <span aria-hidden="true">→</span></a>
       </div>
-      <aside class="geu-scholarship" aria-labelledby="geu-scholarship-title">
-        <div class="geu-scholarship-top"><span class="geu-scholarship-kicker">Scholarship guidance</span><span class="geu-scholarship-symbol" aria-hidden="true">✦</span></div>
-        <h3 id="geu-scholarship-title">Explore ways to fund your next step.</h3>
-        <p class="geu-scholarship-intro">Ask which Graphic Era scholarship routes may apply to the programme you have in mind.</p>
-        <div class="geu-scholarship-options">
-          <div><strong>Academic merit</strong><span>Check how your qualifying results are considered.</span></div>
-          <div><strong>GECET score</strong><span>Ask whether this route applies to your course.</span></div>
-        </div>
-        <a class="geu-scholarship-cta" href="#apply">Ask about scholarships <span aria-hidden="true">→</span></a>
-        <p class="geu-scholarship-note">Eligibility and awards depend on current university policy. An enquiry does not guarantee a scholarship.</p>
+      <aside class="geu-scholarship" id="gecet-scholarship" aria-labelledby="geu-scholarship-title">
+        <p class="geu-scholarship-kicker">Scholarship test</p>
+        <h3 id="geu-scholarship-title">GECET</h3>
+        <p class="geu-scholarship-fullname">Graphic Era Common Entrance Test</p>
+        <p class="geu-scholarship-intro">Explore the scholarship test for eligible programmes at <strong>Graphic Era (Deemed to be University)</strong> and <strong>Graphic Era Hill University</strong>.</p>
+        <p class="geu-scholarship-award">
+          <strong>Up to 100% tuition fee waiver</strong>
+          For eligible top scorers under the university’s current policy.
+        </p>
+        <a class="geu-scholarship-cta" href="#apply">Enquire about GECET <span aria-hidden="true">→</span></a>
+        <p class="geu-scholarship-note">You can also ask about academic merit scholarships based on your qualifying exam marks.</p>
       </aside>
     </div></section>
     <section class="u27-section u27-programs" id="programs"><div class="u27-shell">
