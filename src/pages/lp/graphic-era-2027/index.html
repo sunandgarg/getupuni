@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#282896">
+  <meta name="theme-color" content="#1c304b">
   <meta name="format-detection" content="telephone=no">
   <meta name="application-name" content="{{BRAND}}">
   <meta name="description" content="Explore Graphic Era (Deemed to be University) courses and campus life with independent 2027 admission guidance from GetUpUni.">
@@ -35,37 +35,33 @@
     .u27-header .local-menu a{color:#142647}
     .u27-identity{background:#edf2fb;border-bottom:1px solid #d9e0e9;color:#44536a;font-size:12px;text-align:center;padding:7px 16px}
     .u27-identity a{color:#182f55;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-    .u27-hero{position:relative;isolation:isolate;overflow:hidden;background:#282896;color:#fff}
+    .u27-hero{position:relative;isolation:isolate;overflow:hidden;background:#1c304b;color:#fff}
     .u27-hero-background{position:absolute;inset:0;z-index:-2;display:block}
-    .u27-hero-background img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1)}
-    .u27-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#282896f5 0%,#282896e8 48%,#282896d9 100%)}
+    .u27-hero-background img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.65)}
+    .u27-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#1b2d48f2 0%,#1b2d48e8 48%,#1b2d48cf 100%)}
     .u27-hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:72px 72px;pointer-events:none}
-    .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:64px;align-items:start;padding-block:55px 65px}
+    .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:64px;align-items:start;padding-block:65px 80px}
     .u27-hero-copy{min-width:0}
     .u27-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:5px;background:#ffcb05;color:#18154b;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
     .u27-eyebrow::before{content:"";width:7px;height:7px;background:#a47600;border-radius:50%}
-    .u27-fullname{margin:18px 0 0;color:#e9e9ff;font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase}
-    .u27-hero h1{max-width:680px;margin:10px 0 0;font:700 clamp(54px,6.4vw,88px)/.99 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
-    .u27-hero h1 em{color:#ffe27b;font-style:normal}
-    .u27-hero-lede{max-width:650px;margin:21px 0 0;color:#fff;font-size:clamp(17px,1.8vw,22px);font-style:italic;font-weight:600;line-height:1.4}
-    .u27-hero-detail{max-width:660px;margin:20px 0 0;color:#e9e9ff;font-size:15px;line-height:1.65}
-    .u27-hero-shortcuts{display:flex;flex-wrap:wrap;gap:17px;margin:19px 0 0}
-    .u27-hero-shortcuts a{color:#fff;font-size:13px;font-weight:750;text-underline-offset:4px}
-    .u27-hero-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:37px 0 0}
-    .u27-hero-facts div{display:flex;min-width:0;flex-direction:column;border-top:3px solid #ffcb05;padding-top:13px}
-    .u27-hero-facts dt{order:2;margin-top:5px;color:#e0e0ff;font-size:11px;line-height:1.35}
-    .u27-hero-facts dd{order:1;margin:0;color:#fff;font:700 clamp(23px,2.6vw,34px)/1.1 Georgia,serif;white-space:nowrap}
-    .u27-hero-source{max-width:665px;margin:19px 0 0;color:#dedeff;font-size:11px;line-height:1.55}
-    .u27-hero-sources{margin-top:5px;color:#e9e9ff;font-size:11px;line-height:1.55}
+    .u27-fullname{margin:20px 0 0;color:#f1f5fc;font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase}
+    .u27-hero h1{max-width:680px;margin:10px 0 0;font:700 clamp(65px,7vw,102px)/.98 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+    .u27-hero-lede{max-width:650px;margin:19px 0 0;color:#fff;font-size:clamp(17px,1.8vw,22px);font-style:italic;font-weight:600;line-height:1.4}
+    .u27-hero-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:44px 0 0}
+    .u27-hero-facts div{display:flex;min-width:0;flex-direction:column;border-top:1px solid #ffffff55;padding-top:10px}
+    .u27-hero-facts div::before{content:"";width:44px;height:4px;margin:0 0 13px;border-radius:99px;background:linear-gradient(90deg,#ffca49,#ed4d84,#52aed5)}
+    .u27-hero-facts dt{order:2;margin-top:7px;color:#e4ebf4;font-size:11px;line-height:1.35}
+    .u27-hero-facts dd{order:1;margin:0;color:#fff;font:800 clamp(23px,2.5vw,35px)/1.06 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.055em;white-space:nowrap}
+    .u27-hero-source{max-width:665px;margin:22px 0 0;color:#dce5f0;font-size:11px;line-height:1.55}
+    .u27-hero-sources{margin-top:5px;color:#e8eef6;font-size:11px;line-height:1.55}
     .u27-hero-sources summary{width:max-content;max-width:100%;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
     .u27-hero-sources p{max-width:650px;margin:8px 0 0}
-    .u27-hero-ranking{margin:21px 0 0;padding-top:17px;border-top:1px solid #ffffff36;color:#f2f2ff;font-size:13px;font-weight:700}
     .u27-button{min-height:48px;padding:0 21px;border-radius:11px;font-size:14px}
     .u27-button-pink{background:#2845a5;color:#fff}
     .u27-button-outline{border:1px solid #cbd7ec;background:#fff;color:#213b8a}
     .u27-form-card{position:relative;overflow:hidden;border-radius:13px;background:#fffdfa;color:#17243b;box-shadow:0 24px 50px #10104469}
-    .u27-form-top{position:relative;padding:20px 24px 18px;background:#111145;color:#fff}
-    .u27-form-top::before,.u27-form-top::after{content:"";position:absolute;bottom:-10px;width:20px;height:20px;border-radius:50%;background:#282896}
+    .u27-form-top{position:relative;padding:20px 24px 18px;background:#0f1c2d;color:#fff}
+    .u27-form-top::before,.u27-form-top::after{content:"";position:absolute;bottom:-10px;width:20px;height:20px;border-radius:50%;background:#1c304b}
     .u27-form-top::before{left:-10px}.u27-form-top::after{right:-10px}
     .u27-form-top small{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#d9d8f7}
     .u27-form-top h2{margin:8px 0 5px;font:700 28px/1.13 Georgia,serif;letter-spacing:-.035em}
@@ -214,17 +210,13 @@
       .u27-form-card{order:1;margin-top:22px}
       .u27-hero-stats{order:2}
       .u27-hero-background img{object-position:62% center}
-      .u27-hero::before{background:linear-gradient(100deg,#282896f7,#282896e4)}
+      .u27-hero::before{background:linear-gradient(100deg,#1b2d48f4,#1b2d48dd)}
       .u27-fullname{margin-top:17px;font-size:10px}
-      .u27-hero h1{margin-top:8px;font-size:clamp(43px,11vw,58px)}
+      .u27-hero h1{margin-top:8px;font-size:clamp(44px,13vw,54px)}
       .u27-hero-lede{margin-top:12px;font-size:16px}
-      .u27-hero-detail{margin-top:12px;font-size:13px;line-height:1.5}
-      .u27-hero-shortcuts{gap:15px;margin-top:13px}
-      .u27-hero-shortcuts a{font-size:12px}
       .u27-hero-facts{grid-auto-flow:column;grid-auto-columns:160px;grid-template-columns:none;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:29px;padding-bottom:9px}
       .u27-hero-facts div{scroll-snap-align:start}
       .u27-hero-facts dd{font-size:27px}
-      .u27-hero-ranking{font-size:12px;line-height:1.5}
       .u27-form-card{border-radius:14px}
       .u27-form-top{padding:16px 18px 17px}
       .u27-form-top h2{font-size:24px}
@@ -252,7 +244,6 @@
       .u27-header .flex{gap:5px}
       .u27-header .brand-via>span:first-child{display:none!important}
       .u27-header-cta{font-size:10px;padding:0 7px}
-      .u27-hero h1{font-size:39px}
     }
   </style>
   <script src="/config.js" defer></script>
@@ -280,12 +271,10 @@
       <div class="u27-shell u27-hero-inner">
         <div class="u27-hero-copy">
           <div class="u27-hero-intro">
-            <p class="u27-eyebrow">Your 2027–28 admissions guide</p>
+            <p class="u27-eyebrow">Admission guidance · 2027</p>
             <p class="u27-fullname">Graphic Era (Deemed to be University) · Dehradun</p>
-            <h1 id="u27-title">Find your path<br><em>at Graphic Era.</em></h1>
-            <p class="u27-hero-lede">Courses, fees and scholarships, in one clear place.</p>
-            <p class="u27-hero-detail">Explore programmes and eligibility. Ask GetUpUni for independent guidance before you apply.</p>
-            <div class="u27-hero-shortcuts"><a href="#programs">View study areas ↗</a><a href="#gecet-scholarship">See GECET scholarships ↗</a></div>
+            <h1 id="u27-title">Graphic Era</h1>
+            <p class="u27-hero-lede">Find the right course. Plan your next move.</p>
           </div>
           <div class="u27-hero-stats">
             <dl class="u27-hero-facts">
@@ -295,12 +284,11 @@
               <div><dt>NAAC accreditation</dt><dd>A+</dd></div>
             </dl>
             <p class="u27-hero-source">Published historical figures. The highest package is one student's result, not a typical or guaranteed outcome.</p>
-            <details class="u27-hero-sources"><summary>View sources &amp; context</summary><p>Placement figures: Graphic Era's placements record and engineering admissions pages. Rankings: Ministry of Education NIRF 2025. Accreditation: Graphic Era's awards and rankings page. Ask for current programme-specific outcomes.</p></details>
-            <p class="u27-hero-ranking">NIRF 2025 ranks: University #48 · Engineering #52 · Management #52</p>
+            <details class="u27-hero-sources"><summary>View sources &amp; context</summary><p>Placement figures: Graphic Era's placements record and engineering admissions pages. NIRF 2025: University #48, Engineering #52 and Management #52. Accreditation: Graphic Era's awards and rankings page. Ask for current programme-specific outcomes.</p></details>
           </div>
         </div>
         <div class="u27-form-card" id="apply">
-          <div class="u27-form-top"><small>GetUpUni enquiry</small><h2>Talk through your options</h2><p>Ask about courses, eligibility, fees and scholarships. This is not the university’s application portal.</p></div>
+          <div class="u27-form-top"><small>Enquiry form</small><h2>Explore Graphic Era admissions</h2><p>Get course and admission guidance from GetUpUni. This is an independent enquiry service.</p></div>
           <form action="#apply" method="post" data-enquiry data-college="geu" novalidate>
             <div hidden><label>Website <input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
             <div class="step-panel">
