@@ -240,7 +240,7 @@
       .u27-tabs{flex-direction:row;max-height:none;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:14px}
       .u27-tab{flex:none;max-width:205px;scroll-snap-align:start}
       .u27-program-surface{padding:14px}
-      .u27-program-surface .programme-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .u27-program-surface .programme-cards{grid-template-columns:minmax(0,1fr)}
       .u27-campus-photo img{min-height:200px;height:220px}
       .u27-campus-panel{padding:24px}
       .u27-footer-inner{display:block}
@@ -339,10 +339,12 @@
       <p class="u27-hero-source">Published historical figures. The highest package is one student's result, not a typical or guaranteed outcome.</p>
       <details class="u27-hero-sources"><summary>View sources &amp; context</summary><p>Placement figures: Graphic Era's placements record and engineering admissions pages. NIRF 2025: University #48, Engineering #52 and Management #52. Accreditation: Graphic Era's awards and rankings page. Ask for current programme-specific outcomes.</p></details>
     </div></section>
-    <section class="u27-section u27-programs" id="programs"><div class="u27-shell">
-      <p class="u27-section-kicker">Find your direction</p>
-      <h2>Explore courses by study area.</h2>
-      <p class="u27-section-intro">Explore the study areas below and ask about the current course list, eligibility and fees. Programme availability can vary by intake.</p>
+    <section class="u27-section u27-programs course-explorer-section" id="programs"><div class="u27-shell">
+      <div class="course-explorer-header">
+        <p class="u27-section-kicker">Find your direction</p>
+        <h2>Explore courses by study area.</h2>
+        <p class="u27-section-intro">Browse Graphic Era courses, then ask about current fees, eligibility and availability.</p>
+      </div>
       <div class="u27-program-layout">
         <div class="u27-tabs" role="tablist" aria-label="Graphic Era study areas">
           <button class="u27-tab" type="button" role="tab" aria-selected="true" aria-controls="program-panel">Computer Science Engineering</button>

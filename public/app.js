@@ -4,6 +4,10 @@
   const site = JSON.parse(document.getElementById('site-info').textContent);
   const config = site.config;
   const route = document.body.dataset.route || '/';
+  if (new URLSearchParams(location.search).get('course-theme') === 'purple' &&
+      ['/lp/upes-dehradun', '/lp/graphic-era-university-dehradun'].includes(route)) {
+    document.body.classList.add('course-theme-purple');
+  }
   const $ = (selector, node = document) => node.querySelector(selector);
   const $$ = (selector, node = document) => Array.from(node.querySelectorAll(selector));
   const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -74,32 +78,62 @@
   if (panel && tabs.length && site.departments.length) {
     const departments = site.departments;
     const combinedAmity = route === '/lp/amity-university';
+    const feeInfoPage = combinedAmity || new Set([
+      '/lp/graphic-era-university-dehradun', '/lp/graphic-era-2027',
+      '/lp/upes', '/lp/upes-dehradun', '/lp/upes-2027'
+    ]).has(route);
+    const courseLevel = name => {
+      const value=name.toLowerCase();
+      if (/\bph\.?d\b|doctor of philosophy/.test(value)) return 'phd';
+      if (/certificate|diploma|^d\.?pharm/.test(value)) return 'certificate';
+      if (/^(?:m\.?[a-z]|mba\b|mca\b|ll\.?m\b|master\b|pg\b)/.test(value)) return 'pg';
+      if (/^(?:b\.?[a-z]|ba\b|bba\b|bca\b|bpt\b|ll\.?b\b|bachelor\b|integrated\b)/.test(value)) return 'ug';
+      return 'other';
+    };
     const entries = departments.map((department, index) => department.courses.map((name, position) => ({
-      name, key: index + ':' + position, department: department.name, campusId: department.campusId || ''
+      name, key: index + ':' + position, department: department.name, campusId: department.campusId || '', level:courseLevel(name)
     })));
     const all = entries.flat();
+    const explorerLayout = panel.closest('.u27-program-layout');
+    if (explorerLayout) explorerLayout.classList.add('course-explorer');
     const tools = document.createElement('div');
     tools.className = 'course-tools';
-    tools.innerHTML = '<div class="course-search"><label for="programme-search">Find your programme</label><input type="search" id="programme-search" placeholder="Search by course or subject" maxlength="120" aria-controls="programme-cards"></div><div class="shortlist-box" hidden><strong>Your course shortlist</strong><ul></ul></div>';
-    // The 2027 campaign layouts wrap the panel in a surface card. Keep the
-    // search inside that card so it does not become a third grid column.
-    if (panel.parentElement.classList.contains('u27-program-surface')) panel.before(tools);
+    tools.innerHTML = explorerLayout
+      ? '<div class="course-levels" role="group" aria-label="Filter courses by level"></div><div class="course-filter-row"><div class="course-search"><label for="programme-search">Search courses</label><input type="search" id="programme-search" placeholder="Search by course or subject" maxlength="120" aria-controls="programme-cards"></div><label class="course-area-picker"><span>Study area</span><select aria-label="Filter by study area"></select></label></div>'
+      : '<div class="course-search"><label for="programme-search">Find your programme</label><input type="search" id="programme-search" placeholder="Search by course or subject" maxlength="120" aria-controls="programme-cards"></div><div class="shortlist-box" hidden><strong>Your course shortlist</strong><ul></ul></div>';
+    if (explorerLayout) explorerLayout.prepend(tools);
     else panel.parentElement.before(tools);
     const search = $('#programme-search', tools);
     const shortlistBox = $('.shortlist-box', tools);
     const saved = new Map();
     panel.className = 'programme-panel';
-    panel.innerHTML = '<div class="programme-heading"><h3></h3><span role="status" aria-live="polite" aria-atomic="true"></span></div><ul class="programme-cards" id="programme-cards"></ul><div class="programme-pager"><button type="button" data-prev aria-label="Previous courses">←</button><button type="button" data-next aria-label="Next courses">→</button><button type="button" data-expand aria-controls="programme-cards" aria-expanded="false">Show all</button></div><a class="programme-enquiry" href="#apply">Ask about fees and eligibility →</a>';
+    panel.innerHTML = '<div class="programme-heading"><h3></h3><span role="status" aria-live="polite" aria-atomic="true"></span></div><ul class="programme-cards" id="programme-cards"></ul><div class="programme-pager"><button type="button" data-prev aria-label="Previous courses">←</button><button type="button" data-next aria-label="Next courses">→</button><button type="button" data-expand aria-controls="programme-cards" aria-expanded="false">Show all</button></div><a class="programme-enquiry" href="#apply">'+(explorerLayout?'Cannot find your course? Ask us →':'Ask about fees and eligibility →')+'</a>';
     const cards = $('ul', panel);
     const status = $('[role=status]', panel);
     const prev = $('[data-prev]',panel), next = $('[data-next]',panel), expand = $('[data-expand]',panel);
     const tabList = tabs[0].parentElement;
-    const mobile = matchMedia('(max-width: 700px)');
-    let departmentIndex = 0, page = 0, expanded = false;
+    let areaPicker, level=explorerLayout&&all.some(entry=>entry.level==='ug')?'ug':'all', levelButtons=[];
+    if (explorerLayout) {
+      areaPicker=$('.course-area-picker select',tools);
+      areaPicker.add(new Option('All study areas','-1'));
+      departments.forEach((department,index)=>areaPicker.add(new Option(department.name,String(index))));
+      const levelGroup=$('.course-levels',tools);
+      const available=new Set(all.map(entry=>entry.level));
+      for (const [key,label] of [['all','All courses'],['ug','UG'],['pg','PG'],['certificate','Certificate'],['phd','PhD'],['other','Other']]) {
+        if(key!=='all'&&!available.has(key))continue;
+        const button=document.createElement('button');button.type='button';button.textContent=label;
+        button.dataset.level=key;button.setAttribute('aria-pressed',String(key===level));
+        button.addEventListener('click',()=>{level=key;page=0;draw();levelButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));});
+        levelGroup.append(button);levelButtons.push(button);
+      }
+    }
+    const mobile = matchMedia(explorerLayout?'(max-width: 820px)':'(max-width: 700px)');
+    let departmentIndex = explorerLayout?-1:0, page = 0, expanded = false;
     const selectedClass = tabs[0].className, otherClass = tabs[1]?.className || selectedClass;
     const tokens = value => value.toLocaleLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) || [];
 
     function showShortlist() {
+      if (!shortlistBox) return;
       const list=$('ul',shortlistBox);
       list.replaceChildren();
       for (const entry of saved.values()) {
@@ -120,10 +154,10 @@
       const localName = campusName || (route.includes('/amity-university-') ? (site.colleges.find(c=>c.route===route)?.name || '').replace(/^Amity University\s*/,'') : '');
       const suffix = localName ? ' - '+localName : '';
       title.textContent = suffix && entry.name.endsWith(suffix) ? entry.name.slice(0,-suffix.length) : entry.name;
-      title.addEventListener('click',()=>requestEnquiry({course:entry.name,campusId:entry.campusId}));
+      title.addEventListener('click',()=>requestEnquiry({course:entry.name,campusId:entry.campusId,action:feeInfoPage?'fees':undefined}));
       const save = document.createElement('button');
       save.type='button';save.className='programme-shortlist';save.dataset.courseKey=entry.key;
-      if (combinedAmity) {
+      if (feeInfoPage) {
         save.textContent='View fees and info';
         save.setAttribute('aria-label','Request fees and information for '+entry.name);
         save.addEventListener('click',()=>requestEnquiry({course:entry.name,campusId:entry.campusId,action:'fees'}));
@@ -138,16 +172,38 @@
           }
         }));
       }
+      if (explorerLayout) {
+        const meta=document.createElement('div');meta.className='course-card-meta';
+        const levelLabel=document.createElement('span');levelLabel.textContent={ug:'UG',pg:'PG',certificate:'Certificate',phd:'PhD',other:'Course'}[entry.level];
+        const areaLabel=document.createElement('span');areaLabel.textContent=entry.department.replace(/^(?:School|Department) of /,'');
+        meta.append(levelLabel,areaLabel);item.append(meta);
+      }
       item.append(title,save);return item;
     }
 
     function draw() {
       const words=tokens(search.value);
       const group=departments[departmentIndex];
-      const matches=words.length?all.filter(entry=>{
+      const base=explorerLayout?(group?entries[departmentIndex]:all):(words.length?all:entries[departmentIndex]);
+      const matches=base.filter(entry=>{
+        if(explorerLayout&&level!=='all'&&entry.level!==level)return false;
+        if(!words.length)return true;
         const available=tokens(entry.name+' '+entry.department);
         return words.every(word=>available.some(token=>token.startsWith(word)));
-      }):entries[departmentIndex];
+      });
+      if (explorerLayout) {
+        const size=mobile.matches?4:9;
+        const end=Math.min(matches.length,(page+1)*size);
+        $('h3',panel).textContent=group?.name || (words.length?'Search results':'Courses to explore');
+        status.textContent=matches.length?'Showing '+end+' of '+matches.length+' courses':'No matching courses. Try another search or filter.';
+        cards.replaceChildren(...matches.slice(0,end).map(card));
+        prev.hidden=next.hidden=true;
+        expand.hidden=matches.length<=size;
+        expand.dataset.mode=end<matches.length?'more':'less';
+        expand.setAttribute('aria-expanded',String(end>size));
+        expand.textContent=end<matches.length?'Show more courses':'Show fewer courses';
+        return;
+      }
       const mobileSize = document.body.dataset.route === '/lp/amity-university' ? 2 : 4;
       const size = mobile.matches ? mobileSize : 6;
       const last=Math.max(0,Math.ceil(matches.length/size)-1);
@@ -164,15 +220,19 @@
 
     function changePage(move) { page=Math.max(0,page+move);draw(); }
     function selectDepartment(index, focus=false) {
-      departmentIndex=index;page=0;expanded=false;search.value='';
+      departmentIndex=index;page=0;expanded=false;
+      if(!explorerLayout)search.value='';
+      if(areaPicker)areaPicker.value=String(index);
       tabs.forEach((tab,i)=>{
         tab.className=i===index?selectedClass:otherClass;
         tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;
       });
-      panel.setAttribute('aria-labelledby',tabs[index].id);
-      if(focus)tabs[index].focus();
+      if(explorerLayout){panel.removeAttribute('aria-labelledby');panel.setAttribute('aria-label',index<0?'Courses across all study areas':'Courses in '+departments[index].name);}
+      else panel.setAttribute('aria-labelledby',tabs[index].id);
+      if(focus&&index>=0)tabs[index].focus();
       draw();
     }
+    areaPicker?.addEventListener('change',()=>selectDepartment(Number(areaPicker.value)));
     function rememberCampusChoice(index) {
       if(!combinedAmity)return;
       const field=$('#amity-contact-campus');
@@ -201,21 +261,24 @@
     tabList.classList.add('programme-tabs');
     search.addEventListener('input',()=>{page=0;expanded=false;draw();});
     prev.addEventListener('click',()=>changePage(-1));next.addEventListener('click',()=>changePage(1));
-    expand.addEventListener('click',()=>{expanded=!expanded;page=0;draw();if(!expanded)panel.scrollIntoView({block:'start'});});
+    expand.addEventListener('click',()=>{
+      if(explorerLayout){page=expand.dataset.mode==='more'?page+1:0;draw();if(page===0)panel.scrollIntoView({block:'start'});return;}
+      expanded=!expanded;page=0;draw();if(!expanded)panel.scrollIntoView({block:'start'});
+    });
     $('.programme-enquiry',panel).addEventListener('click',event=>{
       event.preventDefault();event.stopPropagation();
-      requestEnquiry({course:search.value.trim()||departments[departmentIndex].name,campusId:departments[departmentIndex].campusId||''});
+      requestEnquiry({course:search.value.trim()||departments[departmentIndex]?.name||'',campusId:departments[departmentIndex]?.campusId||''});
     });
     let startTouch;
     cards.addEventListener('touchstart',event=>{const t=event.touches[0];startTouch=[t.clientX,t.clientY];},{passive:true});
     cards.addEventListener('touchcancel',()=>{startTouch=null;},{passive:true});
     cards.addEventListener('touchend',event=>{
-      if(!startTouch||expanded)return;
+      if(!startTouch||expanded||explorerLayout)return;
       const t=event.changedTouches[0],dx=t.clientX-startTouch[0],dy=t.clientY-startTouch[1];startTouch=null;
       if(Math.abs(dx)>55 && Math.abs(dx)>1.5*Math.abs(dy))changePage(dx<0?1:-1);
     },{passive:true});
     mobile.addEventListener('change',()=>{page=0;draw();});
-    selectDepartment(0);
+    selectDepartment(explorerLayout?-1:0);
   }
 
   const courses = ['Engineering', 'Management', 'Commerce', 'Computer Application', 'Law', 'Pharmacy', 'Humanities and Social Sciences', 'Design', 'Biosciences', 'Hospitality Management', 'Allied Sciences', 'Nursing', 'Paramedical Sciences', 'Other'];

@@ -56,8 +56,8 @@ def create_app(overrides=None):
     landing_pages = sorted(
         [{'name': 'Graphic Era 2027 (revamped page)' if college['id'] == 'geu' else college['name'], 'path': college['route']} for college in colleges if college['route'].startswith('/lp/')]
         + [
-            {'name': 'UPES Dehradun (original page)', 'path': '/lp/upes-dehradun'},
-            {'name': 'UPES 2027 (revamped page)', 'path': '/lp/upes-2027'},
+            {'name': 'UPES Dehradun (revamped page)', 'path': '/lp/upes-dehradun'},
+            {'name': 'UPES 2027 (original page)', 'path': '/lp/upes-2027'},
             {'name': 'Graphic Era University (original page)', 'path': '/lp/graphic-era-2027'},
         ],
         key=lambda page: (page['name'].casefold(), page['path']),
