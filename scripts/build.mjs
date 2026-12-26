@@ -188,7 +188,7 @@ export async function build() {
       .replace('src="/app.js"','src="'+appURL+'"');
     const cssLink=html.match(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
     if (college && cssLink) {
-      const compactNoida = college.id === 'amity-noida' || college.id === 'upes' || route === '/lp/graphic-era-2027';
+      const compactNoida = college.id === 'amity-noida' || college.id === 'upes' || route === '/lp/graphic-era-university-dehradun';
       let css=cssCache.get(cssLink[1]);
       if (!css) {
         css=(await read('public'+cssLink[1])).replace(/@font-face\s*\{[^}]*\}/g,'')+'\n'+styles;
