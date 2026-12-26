@@ -255,16 +255,18 @@
     let returnFocus;
     $('button',modal).addEventListener('click',()=>modal.close());
     modal.addEventListener('click',event=>{if(event.target===modal)modal.close();});
-    modal.addEventListener('close',()=>{placeholder.after(container);document.body.classList.remove('enquiry-modal-open');returnFocus?.focus({preventScroll:true});});
+    modal.addEventListener('close',()=>{if(modal.open)return;placeholder.after(container);document.body.classList.remove('enquiry-modal-open');returnFocus?.focus({preventScroll:true});});
     function openForm(detail={}){
       if(stage==='preferences')remember();
-      const next=detail.collegeId||selection;
+      const next=detail.clearCollege?'':detail.collegeId||selection;
       if(next!==selection){selection=next;leadId=null;requestKey=crypto.randomUUID();details={state:details.state,city:details.city,course:'',campus:''};success?.remove();success=null;showContact();}
+      if(detail.clearCollege&&!detail.course){details.course='';details.campus='';}
       if(detail.campusId&&detail.campusId!==details.campus){details.campus=detail.campusId;if(!detail.course)details.course='';}
       if(detail.course)details.course=detail.course.slice(0,240);
       if(detail.onSaved||detail.course||detail.campusId||detail.collegeId)pendingSaved=detail.onSaved;
-      const label=collegeList.find(c=>c.id===(details.campus||selection))?.name||originalHeading;
-      context.textContent=[label,details.course,detail.action==='shortlist'?'Submit your enquiry to shortlist this course.':''].filter(Boolean).join(' - ');context.hidden=false;
+      const label=collegeList.find(c=>c.id===(details.campus||selection))?.name||form.dataset.contextDefault||originalHeading;
+      context.textContent=[label,details.course,detail.action==='shortlist'?'Submit your enquiry to shortlist this course.':''].filter(Boolean).join(' - ');
+      context.hidden=Boolean(form.dataset.contextDefault && !details.course && !selection && !details.campus);
       if(stage==='complete'&&(detail.course||detail.campusId)){success?.remove();success=null;showPreferences();}
       else if(stage==='preferences')renderPreferences();
       if(!modal.open){returnFocus=document.activeElement;$('.lead-dialog-content',modal).append(container);modal.showModal();document.body.classList.add('enquiry-modal-open');}
@@ -369,10 +371,10 @@
 
   // Promotional actions stay on this page and open the same accessible enquiry form.
   document.addEventListener('click',event=>{
-    const trigger=event.target.closest('a[href="#apply"],[data-college-select],[data-campus-select],[data-campus-preview]');
+    const trigger=event.target.closest('a[href="#apply"],[data-college-select],[data-campus-select],[data-campus-preview],[data-course-select]');
     if(!trigger||!$('form[data-enquiry]'))return;
     event.preventDefault();
-    requestEnquiry({collegeId:trigger.dataset.collegeSelect,campusId:trigger.dataset.campusSelect});
+    requestEnquiry({collegeId:trigger.dataset.collegeSelect,campusId:trigger.dataset.campusSelect,course:trigger.dataset.courseSelect,clearCollege:route==='/'&&!trigger.dataset.collegeSelect});
   });
   $$('#campus img, #placements img').forEach(img=>{
     if(img.closest('button,a'))return;
@@ -478,7 +480,7 @@
     searchBox.innerHTML='<label for="college-search">Find a college</label><input type="search" id="college-search" placeholder="Search by college name or city…" maxlength="100"><p role="status" aria-live="polite"></p>';
     collegeCards[0].parentElement.before(searchBox);
     const input=$('input',searchBox);const status=$('p',searchBox);
-    const update=()=>{const value=input.value.trim().toLocaleLowerCase();let count=0;collegeCards.forEach(card=>{const match=card.textContent.toLocaleLowerCase().includes(value);card.hidden=!match;if(match)count++;});status.textContent=count?`${count} ${count === 1 ? 'college' : 'colleges'} to explore`:'No colleges found. Try a different name or city.';};
+    const update=()=>{const value=input.value.trim().toLocaleLowerCase();let count=0;collegeCards.forEach(card=>{const match=(card.textContent+' '+(card.dataset.search||'')).toLocaleLowerCase().includes(value);card.hidden=!match;if(match)count++;});status.textContent=count?`${count} ${count === 1 ? 'college' : 'colleges'} to explore`:'No colleges found. Try a different name or city.';};
     input.addEventListener('input',update);update();
   }
 })();

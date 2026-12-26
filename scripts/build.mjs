@@ -95,16 +95,21 @@ export async function build() {
     let html=htmlOverride ?? await readFile(file,'utf8');
     if(route==='/') {
       const tile=entry=>images[entry.image]?.[0]?.src || entry.image;
+      const heroTile=entry=>images[entry.image]?.find(variant=>variant.w>=700)?.src || tile(entry);
       const cards=simpleColleges.map(entry=>{
         const item=originalById.get(entry.collegeId);
-        return '<article class="simple-home-card" data-college-card><a class="simple-home-card-photo" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img src="'+escape(tile(entry))+'" alt="" width="384" height="240" loading="lazy" decoding="async"><span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><p>Independent college guide</p><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><p>Explore study areas and plan your next step.</p><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
+        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.id,entry.route,entry.city].join(' '))+'"><a class="simple-home-card-photo" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img src="'+escape(tile(entry))+'" alt="" width="384" height="240" loading="lazy" decoding="async"><span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><p>Independent college guide</p><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><p>Explore study areas and plan your next step.</p><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
       }).join('');
-      const hero=simpleColleges.slice(0,4).map(entry=>{
+      const hero=simpleColleges.slice(0,3).map((entry,index)=>{
         const item=originalById.get(entry.collegeId);
         const label={geu:'Graphic Era',upes:'UPES',uttaranchal:'Uttaranchal',dbs:'DBS Global'}[item.id] || item.name;
-        return '<a href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img alt="" decoding="async" loading="lazy" src="'+escape(tile(entry))+'" width="384" height="240"><span>'+escape(label)+'</span></a>';
+        return '<a class="spotlight-tile" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img alt="" decoding="async" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' src="'+escape(heroTile(entry))+'" width="700" height="450"><span><small>'+escape(entry.city)+'</small>'+escape(label)+'</span></a>';
       }).join('');
-      html=html.replace('{{SIMPLE_COLLEGE_CARDS}}',cards).replace('{{SIMPLE_HERO_LINKS}}',hero);
+      const footer=simpleColleges.map(entry=>{
+        const item=originalById.get(entry.collegeId);
+        return '<a href="'+escape(entry.route)+'">'+escape(item.name)+'</a>';
+      }).join('');
+      html=html.replace('{{SIMPLE_COLLEGE_CARDS}}',cards).replace('{{SIMPLE_HERO_LINKS}}',hero).replace('{{SIMPLE_FOOTER_LINKS}}',footer);
     }
     if (college) {
       const headerMark=/(<header\b[\s\S]*?<div class="flex min-w-0 items-center gap-3">\s*)<img\b[^>]*>/;

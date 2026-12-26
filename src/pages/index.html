@@ -1,727 +1,93 @@
-<!DOCTYPE html>
-
-<html class="l8q8ma_variable _7CtqdW_variable q4zaHW_variable X_ifSq_variable X843Yq_variable xH9b7q_variable ReB68q_variable" lang="en-IN">
+<!doctype html>
+<html lang="en-IN">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<link as="font" crossorigin="" href="/assets/a10135a182-9d9d8fde33b299ed-s.p.1bk8_xp319hr4.woff2" rel="preload" type="font/woff2"/>
-<link as="font" crossorigin="" href="/assets/fdff7c6dc0-a79089bce1b24273-s.p.44dak0sams9f0.woff2" rel="preload" type="font/woff2"/>
-<link as="font" crossorigin="" href="/assets/f2ec4f3cbc-b8dfa3d21eb22018-s.p.3lxpqujs87tck.woff2" rel="preload" type="font/woff2"/>
-<link href="/assets/b61d309226-3bha32wu5g_l4.css" rel="stylesheet"/>
-<meta content="#F4EFE6" name="theme-color"/>
-<title>
-   {{BRAND}} · Explore colleges and get admission guidance
-  </title>
-<meta content="Explore universities, compare courses and request independent admission guidance from GetUpUni." name="description"/>
-<meta content="{{BRAND}}" name="application-name"/>
-<link href="https://{{DOMAIN}}/" rel="canonical"/>
-<meta content="telephone=no" name="format-detection"/>
-<link href="/styles.css" rel="stylesheet"/>
-<link href="/home-guide.css" rel="stylesheet"/>
-{{PAGE_IDENTITY}}
-<meta content="index, follow" name="robots"/>
-<script defer="True" src="/config.js">
-</script>
-<script defer="True" src="/app.js">
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c32">
+  <meta name="format-detection" content="telephone=no">
+  <title>{{BRAND}} | Find a college that fits your next move</title>
+  <meta name="description" content="Explore college guides, compare study options and request independent admission guidance from GetUpUni.">
+  <link rel="canonical" href="https://{{DOMAIN}}/">
+  {{PAGE_IDENTITY}}
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home-guide.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/app.js"></script>
 </head>
-<body class="min-h-dvh" data-route="/">
-<a class="skip-link" href="#main-content">
-   Skip to content
-  </a>
-<header class="sticky top-0 z-30 transition-[background-color,box-shadow,backdrop-filter] duration-300 bg-transparent">
-<div class="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-<a aria-label="{{BRAND}} home" class="press rounded-md" href="/">
-<span class="brand-logo">
-<img alt="{{BRAND}}" height="1024" src="{{LOGO}}" width="1536"/>
-</span>
-</a>
-<nav aria-label="Main" class="hidden items-center gap-1 md:flex">
-<a class="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink-2 transition-colors hover:bg-ink/5 hover:text-ink" href="/#colleges">
-      Colleges
-     </a>
-<a class="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink-2 transition-colors hover:bg-ink/5 hover:text-ink" href="/#how">
-      How it works
-     </a>
-<a class="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink-2 transition-colors hover:bg-ink/5 hover:text-ink" href="/#faq">
-      FAQ
-     </a>
-<a class="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink-2 transition-colors hover:bg-ink/5 hover:text-ink" href="/about">
-      About
-     </a>
-</nav>
-<div class="flex items-center gap-2">
-<a class="press inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-semibold text-paper hover:bg-ink/85" href="#apply">
-      Enquire
-      <svg aria-hidden="true" class="h-4 w-4 text-signal" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M7 17 17 7M8 7h9v9">
-</path>
-</svg>
-</a>
-</div>
-</div>
-</header>
-<main id="main-content" tabindex="-1">
-<section class="home-hero" aria-labelledby="home-title">
-  <div class="home-hero-inner">
-    <div class="home-hero-copy">
-      <p class="home-eyebrow"><span aria-hidden="true">✦</span> College search, made clear</p>
-      <h1 id="home-title">Find your <span>college fit.</span></h1>
-      <p class="home-hero-subtitle">Explore campuses. Compare courses. Get a personal reply when you need a hand.</p>
-      <div class="home-hero-actions">
-        <a class="home-explore-link" href="#colleges">Explore colleges <span aria-hidden="true">↗</span></a>
-        <a class="home-guidance-link" href="#apply">Get guidance <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="home-independent-note">Independent guidance by GetUpUni. Enquiries are not university applications.</p>
+<body class="home-next min-h-dvh" data-route="/">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="home-announcement"><span class="announcement-dot" aria-hidden="true"></span> Independent college guidance, built around your questions <a href="#explore">Explore colleges <span aria-hidden="true">↗</span></a></div>
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a href="/" class="home-brand" aria-label="{{BRAND}} home"><span class="brand-logo"><img src="{{LOGO}}" alt="{{BRAND}}" width="1536" height="1024"></span></a>
+      <nav aria-label="Main navigation"><a href="#explore">Colleges</a><a href="#steps">How it works</a><a href="#faq">FAQs</a><a href="/about">About us</a></nav>
+      <div class="home-header-actions"><a href="#apply" class="home-header-cta">Get guidance <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="home-form rise-card relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start" style="--i:3">
-<div aria-hidden="true" class="pointer-events-none select-none absolute -right-6 -top-12 hidden h-32 w-32 sm:block lg:-right-12 lg:-top-14 lg:h-36 lg:w-36">
-<svg class="h-full w-full motion-safe:animate-[spin_28s_linear_infinite]" viewbox="0 0 200 200">
-<defs>
-<path d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" id="stamp-circle">
-</path>
-</defs>
-<circle cx="100" cy="100" fill="var(--signal)" r="96">
-</circle>
-<circle cx="100" cy="100" fill="none" r="58" stroke="var(--ink)" stroke-dasharray="2 5" stroke-width="1.5">
-</circle>
-<text fill="var(--ink)" font-family="var(--font-display)" font-size="15.5" font-weight="600" letter-spacing="3">
-<textpath href="#stamp-circle">
-          FREE ADMISSION GUIDANCE · ENQUIRE ·
-         </textpath>
-</text>
-</svg>
-<svg class="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" viewbox="0 0 32 32">
-<path d="M16 26V6m-9 9 9-9 9 9" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4">
-</path>
-</svg>
-</div>
-<div class="relative w-full" id="apply" style="--notch-bg:var(--paper)">
-<div class="relative overflow-hidden bg-card text-ink shadow-[0_30px_60px_-30px_rgb(23_19_14/0.45),0_2px_0_rgb(23_19_14/0.04)] ring-1 ring-black/5" style="border-radius:calc(var(--c-radius) + 6px)">
-<div class="relative px-5 pb-5 pt-4 text-cp-ink sm:px-6 bg-cp">
-<div class="flex items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] opacity-80">
-<span>
-           Enquiry form
-          </span>
-</div>
-<h2 class="c-display mt-2 text-balance break-words text-[1.45rem] leading-[1.05] sm:text-[1.6rem]">
-          Get free admission guidance
-         </h2>
-<p class="mt-1.5 hidden text-sm opacity-85 sm:block">
-          a short enquiry. A counsellor calls you back.
-         </p>
-<span aria-hidden="true" class="absolute -bottom-3 -left-3 h-6 w-6 rounded-full" style="background:var(--notch-bg)">
-</span>
-<span aria-hidden="true" class="absolute -bottom-3 -right-3 h-6 w-6 rounded-full" style="background:var(--notch-bg)">
-</span>
-</div>
-<div aria-hidden="true" class="mx-5 border-t-2 border-dashed border-line sm:mx-6">
-</div>
-<form action="#apply" class="px-5 pb-5 pt-4 sm:px-6 sm:pb-6" data-college="" data-enquiry="" method="post" novalidate="">
-<div aria-hidden="true" class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-<label for="_R_2m55ffb_-website">
-           Website
-          </label>
-<input autocomplete="off" id="_R_2m55ffb_-website" name="website" tabindex="-1" type="text"/>
-</div>
-<div class="step-panel space-y-3.5" data-dir="none">
-<div>
-<label class="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-2" for="_R_2m55ffb_-name">
-            Full name
-           </label>
-<input aria-invalid="false" aria-required="true" autocomplete="name" class="block h-[50px] w-full rounded-[var(--c-radius)] border bg-white px-3.5 text-[16px] text-ink placeholder:text-ink-3/70 outline-none transition-[border-color,box-shadow] duration-200 appearance-none border-line hover:border-ink-3/60 focus:border-ca focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--c-accent)_22%,transparent)]" id="_R_2m55ffb_-name" maxlength="80" name="name" placeholder="Your full name" required="" value=""/>
-<div class="field-msg" data-show="false">
-<div>
-<p class="pt-1.5 text-[13px] font-medium text-red-700" id="_R_2m55ffb_-name-err">
-</p>
-</div>
-</div>
-</div>
-<div>
-<label class="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-2" for="_R_2m55ffb_-phone">
-            Mobile number
-           </label>
-<div class="relative">
-<input aria-invalid="false" aria-required="true" autocomplete="tel-national" class="block h-[50px] w-full rounded-[var(--c-radius)] border bg-white px-3.5 text-[16px] text-ink placeholder:text-ink-3/70 outline-none transition-[border-color,box-shadow] duration-200 appearance-none border-line hover:border-ink-3/60 focus:border-ca focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--c-accent)_22%,transparent)] tnum" id="_R_2m55ffb_-phone" inputmode="numeric" maxlength="17" name="phone" placeholder="Your mobile number" required="" type="tel" value=""/>
-</div>
-<div class="field-msg" data-show="false">
-<div>
-<p class="pt-1.5 text-[13px] font-medium text-red-700" id="_R_2m55ffb_-phone-err">
-</p>
-</div>
-</div>
-</div>
-<div>
-<label class="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-2" for="_R_2m55ffb_-email">Email address</label>
-<input aria-invalid="false" aria-required="true" autocomplete="email" class="block h-[50px] w-full rounded-[var(--c-radius)] border bg-white px-3.5 text-[16px] text-ink placeholder:text-ink-3/70 outline-none transition-[border-color,box-shadow] duration-200 appearance-none border-line hover:border-ink-3/60 focus:border-ca focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--c-accent)_22%,transparent)]" id="_R_2m55ffb_-email" inputmode="email" maxlength="254" name="email" placeholder="you@example.com" required="" type="email" value=""/>
-<div class="field-msg" data-show="false">
-<div>
-<p class="pt-1.5 text-[13px] font-medium text-red-700" id="_R_2m55ffb_-email-err">
-</p>
-</div>
-</div>
-</div>
-{{CONSENT_FIELDS}}<button class="press group relative flex h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-[var(--c-radius)] bg-ca px-5 text-[16px] font-semibold text-ca-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.15)] hover:brightness-[1.06] disabled:cursor-wait disabled:opacity-90" type="submit">Agree and request guidance</button>
-</div>
-<div class="field-msg" data-show="false" role="alert">
-<div>
-<p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-[13px] text-red-800">
-</p>
-</div>
-</div>
-</form>
-</div>
-</div>
-</div>
-    <div class="home-photo-rail" aria-label="Explore popular college pages">
-      <p>Find your starting point <span aria-hidden="true">↘</span></p>
-      <div>{{SIMPLE_HERO_LINKS}}
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="home-v2-hero" aria-labelledby="home-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="home-v2-hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span aria-hidden="true">✳</span> THE NEXT CHAPTER STARTS HERE</p>
+          <h1 id="home-title">Big dreams.<br><em>Better direction.</em></h1>
+          <p class="hero-subtitle">College decisions feel big. Start with options you can explore, questions you can ask and a plan that feels like yours.</p>
+          <div class="hero-actions"><a class="hero-main-cta" href="#explore">Explore colleges <span aria-hidden="true">↗</span></a><a class="hero-text-cta" href="#apply">Ask for guidance <span aria-hidden="true">→</span></a></div>
+          <p class="hero-disclosure">Guidance by GetUpUni, an independent education platform. An enquiry is not a college application.</p>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-visual-label"><span>YOUR OPTIONS</span><span class="hero-label-arrow" aria-hidden="true">↘</span></div>
+          <div class="hero-tiles">{{SIMPLE_HERO_LINKS}}</div>
+          <div class="hero-visual-foot"><span>Explore your way</span><span aria-hidden="true">✦</span><span>One decision at a time</span></div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-<section class="bg-paper-2/60" id="colleges">
-<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-<div class="flex flex-wrap items-end justify-between gap-6">
-<div class="max-w-3xl">
-<p class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink-3" data-reveal="true">
-<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-signal">
-</span>
-        Explore colleges
-       </p>
-<h2 class="mt-4 text-balance font-display text-[1.9rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[2.6rem]" data-reveal="true" style="--i:1">
-        Explore your options.
-        <span class="text-ink-3">
-         Find your fit.
-        </span>
-</h2>
-<p class="mt-4 text-pretty text-[16.5px] leading-relaxed text-ink-2" data-reveal="true" style="--i:2">
-        Browse college pages, compare what matters to you, and enquire with your choice preselected.
-       </p>
-</div>
-</div>
-<div class="simple-home-grid" id="college-grid">{{SIMPLE_COLLEGE_CARDS}}</div>
-</div>
-</section>
-<section class="relative overflow-hidden bg-pine text-white" id="how">
-<div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1.2px)] [background-size:22px_22px]">
-</div>
-<div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-<div class="max-w-3xl">
-<p class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-white/70" data-reveal="true">
-<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-signal">
-</span>
-       How it works
-      </p>
-<h2 class="mt-4 text-balance font-display text-[1.9rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[2.6rem] text-white" data-reveal="true" style="--i:1">
-       Four steps from form
-       <span class="text-signal">
-        to campus.
-       </span>
-</h2>
-<p class="mt-4 text-pretty text-[16.5px] leading-relaxed text-white/75" data-reveal="true" style="--i:2">
-       See what happens after you send an enquiry.
-      </p>
-</div>
-<ol class="relative mt-14 grid gap-5 md:grid-cols-4 md:gap-6">
-<span aria-hidden="true" class="absolute left-0 right-0 top-[27px] hidden h-px bg-white/25 md:block" data-reveal-line="true">
-</span>
-<li class="relative" data-reveal="true" style="--i:0">
-<span class="font-display relative z-10 grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-pine text-[18px] font-semibold text-signal tnum">
-        01
-       </span>
-<h3 class="mt-5 text-[19px] font-semibold leading-snug">
-        Send your enquiry
-       </h3>
-<p class="mt-2 text-[15px] leading-relaxed text-white/70">
-        Send a short enquiry so we can understand your interests.
-       </p>
-</li>
-<li class="relative" data-reveal="true" style="--i:1">
-<span class="font-display relative z-10 grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-pine text-[18px] font-semibold text-signal tnum">
-        02
-       </span>
-<h3 class="mt-5 text-[19px] font-semibold leading-snug">
-        A counsellor reaches out
-       </h3>
-<p class="mt-2 text-[15px] leading-relaxed text-white/70">
-        A counsellor calls you to understand your marks, interests and budget.
-       </p>
-</li>
-<li class="relative" data-reveal="true" style="--i:2">
-<span class="font-display relative z-10 grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-pine text-[18px] font-semibold text-signal tnum">
-        03
-       </span>
-<h3 class="mt-5 text-[19px] font-semibold leading-snug">
-        Choose the best college
-       </h3>
-<p class="mt-2 text-[15px] leading-relaxed text-white/70">
-        Compare colleges, courses, fees and scholarships with your counsellor.
-       </p>
-</li>
-<li class="relative" data-reveal="true" style="--i:3">
-<span class="font-display relative z-10 grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-pine text-[18px] font-semibold text-signal tnum">
-        04
-       </span>
-<h3 class="mt-5 text-[19px] font-semibold leading-snug">
-        Start your college journey
-       </h3>
-<p class="mt-2 text-[15px] leading-relaxed text-white/70">
-        Check required documents and submit your application through the college’s official process.
-       </p>
-</li>
-</ol>
-</div>
-</section>
-<section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-<div class="max-w-3xl">
-<p class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink-3" data-reveal="true">
-<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-signal">
-</span>
-      Why {{BRAND}}
-     </p>
-<h2 class="mt-4 text-balance font-display text-[1.9rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[2.6rem]" data-reveal="true" style="--i:1">
-      Guidance for your next move.
-</h2>
-<p class="mt-4 text-pretty text-[16.5px] leading-relaxed text-ink-2" data-reveal="true" style="--i:2">
-      Explore college options, understand the application process and ask questions before you decide.
-     </p>
-</div>
-<div class="mt-12 grid gap-4 md:grid-cols-[1.15fr_1fr]">
-<article class="lift relative overflow-hidden rounded-[22px] p-7 bg-ink text-paper md:row-span-3 md:flex md:flex-col md:justify-end md:p-10" data-reveal="true" style="--i:0">
-<span class="grid h-12 w-12 place-items-center rounded-2xl bg-signal text-ink md:mb-auto">
-<svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8">
-</path>
-</svg>
-</span>
-<h3 class="font-display mt-6 font-semibold tracking-[-0.03em] text-[1.8rem] leading-tight sm:text-[2.2rem]">
-       Expert counsellors
-      </h3>
-<p class="mt-3 max-w-md text-[15.5px] leading-relaxed text-paper/75">
-       Talk to a counsellor who knows these colleges and their courses, not a call centre.
-      </p>
-<svg aria-hidden="true" class="absolute -bottom-16 -right-16 h-64 w-64 text-paper/[0.06]" viewbox="0 0 200 200">
-<path d="M60 170 100 40l40 130M75 125h50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
-</path>
-</svg>
-</article>
-<article class="lift relative overflow-hidden rounded-[22px] p-7 border border-line bg-card" data-reveal="true" style="--i:1">
-<span class="grid h-12 w-12 place-items-center rounded-2xl bg-paper-2 text-ink">
-<svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z M8.5 12l2.5 2.5 4.5-5">
-</path>
-</svg>
-</span>
-<h3 class="font-display mt-6 font-semibold tracking-[-0.03em] text-[1.3rem]">
-       Zero donation policy
-      </h3>
-<p class="mt-3 max-w-md text-[15.5px] leading-relaxed text-ink-2">
-       We only recommend admissions through merit and official channels. No donations, ever.
-      </p>
-</article>
-<article class="lift relative overflow-hidden rounded-[22px] p-7 border border-line bg-card" data-reveal="true" style="--i:2">
-<span class="grid h-12 w-12 place-items-center rounded-2xl bg-paper-2 text-ink">
-<svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M15 8.5H9.5a2 2 0 0 0 0 4h5a2 2 0 0 1 0 4H9 M12 6.5v2 M12 16.5v1.5">
-</path>
-</svg>
-</span>
-<h3 class="font-display mt-6 font-semibold tracking-[-0.03em] text-[1.3rem]">
-       Scholarship guidance
-      </h3>
-<p class="mt-3 max-w-md text-[15.5px] leading-relaxed text-ink-2">
-       We help you find and apply for every scholarship you are eligible for at your chosen college.
-      </p>
-</article>
-<article class="lift relative overflow-hidden rounded-[22px] p-7 border border-line bg-card" data-reveal="true" style="--i:3">
-<span class="grid h-12 w-12 place-items-center rounded-2xl bg-paper-2 text-ink">
-<svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-<path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M9 16h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h3">
-</path>
-</svg>
-</span>
-<h3 class="font-display mt-6 font-semibold tracking-[-0.03em] text-[1.3rem]">
-       End-to-end support
-      </h3>
-<p class="mt-3 max-w-md text-[15.5px] leading-relaxed text-ink-2">
-       From shortlisting and applications to documents and admission, we stay with you through every step.
-      </p>
-</article>
-</div>
-</section>
-<section aria-labelledby="planning-title" class="planning-section">
-<div class="planning-inner">
-<p class="section-eyebrow">
-      YOUR APPLICATION PLAN
-     </p>
-<h2 class="c-display" id="planning-title">
-      Make your next step a confident one.
-     </h2>
-<p class="planning-intro">
-      A practical checklist from {{BRAND}} for exploring your college options. Tick off what you have checked; your selections stay on this page only.
-     </p>
-<div class="planning-grid">
-<label class="planning-card">
-<input type="checkbox"/>
-<span>
-<strong>
-         Choose your programme
-        </strong>
-<span>
-         Compare the subjects, teaching approach and specialisations. Save the courses you want to discuss using the programme finder.
-        </span>
-</span>
-</label>
-<label class="planning-card">
-<input type="checkbox"/>
-<span>
-<strong>
-         Confirm your eligibility
-        </strong>
-<span>
-         Check subject requirements, minimum marks, entrance tests and the exact campus with the university before applying.
-        </span>
-</span>
-</label>
-<label class="planning-card">
-<input type="checkbox"/>
-<span>
-<strong>
-         Understand the full cost
-        </strong>
-<span>
-         Request a written breakdown of tuition, hostel, transport, deposits and other charges. Check the withdrawal and refund terms.
-        </span>
-</span>
-</label>
-<label class="planning-card">
-<input type="checkbox"/>
-<span>
-<strong>
-         Check scholarship conditions
-        </strong>
-<span>
-         Ask what the scholarship covers, how long it lasts, whether awards can be combined and what is required for renewal.
-        </span>
-</span>
-</label>
-<label class="planning-card">
-<input type="checkbox"/>
-<span>
-<strong>
-         Prepare your documents
-        </strong>
-<span>
-         Use the university’s current document checklist. Keep academic records ready and submit sensitive documents only through its approved channels.
-        </span>
-</span>
-</label>
-<label class="planning-card">
-<input type="checkbox"/>
-<span>
-<strong>
-         Verify before you pay
-        </strong>
-<span>
-         Use the university’s official application and payment channels. Keep your application reference and receipts. An enquiry does not reserve a seat.
-        </span>
-</span>
-</label>
-</div>
-<p class="planning-status" role="status">
-      Start with the questions that matter to you.
-     </p>
-</div>
-</section>
-<section class="mx-auto grid max-w-7xl gap-10 px-4 pb-20 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8 lg:pb-28" id="faq">
-<div class="max-w-3xl">
-<p class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink-3" data-reveal="true">
-<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-signal">
-</span>
-      FAQ
-     </p>
-<h2 class="mt-4 text-balance font-display text-[1.9rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[2.6rem]" data-reveal="true" style="--i:1">
-      Questions students ask us.
-     </h2>
-<p class="mt-4 text-pretty text-[16.5px] leading-relaxed text-ink-2" data-reveal="true" style="--i:2">
-      Still unsure? Submit the form and a counsellor will reach out.
-     </p>
-</div>
-<div class="divide-y divide-line border-y border-line">
-<details class="acc group" data-reveal="true" style="--i:0">
-<summary class="press flex items-start justify-between gap-6 py-5 text-left sm:py-6">
-<span class="text-[17px] font-semibold leading-snug sm:text-[19px]">
-        Is there any fee for {{BRAND}}'s counselling?
-       </span>
-<span class="acc-icon mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-2 group-hover:border-ink-3">
-<svg aria-hidden="true" class="h-4 w-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 5v14M5 12h14">
-</path>
-</svg>
-</span>
-</summary>
-<p class="max-w-3xl pb-6 pr-12 text-[15.5px] leading-relaxed text-ink-2">
-       This website does not collect payments. University tuition, application fees and other institutional charges are separate. Confirm the full cost directly with the university before applying.
-      </p>
-</details>
-<details class="acc group" data-reveal="true" style="--i:1">
-<summary class="press flex items-start justify-between gap-6 py-5 text-left sm:py-6">
-<span class="text-[17px] font-semibold leading-snug sm:text-[19px]">
-        Will I get admission guidance, or do I still need entrance exams?
-       </span>
-<span class="acc-icon mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-2 group-hover:border-ink-3">
-<svg aria-hidden="true" class="h-4 w-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 5v14M5 12h14">
-</path>
-</svg>
-</span>
-</summary>
-<p class="max-w-3xl pb-6 pr-12 text-[15.5px] leading-relaxed text-ink-2">
-       It depends on the university and the programme. For many private universities we can help you get admission guidance on merit. For some programmes (for example UPES Engineering) we walk you through the required entrance test.
-      </p>
-</details>
-<details class="acc group" data-reveal="true" style="--i:2">
-<summary class="press flex items-start justify-between gap-6 py-5 text-left sm:py-6">
-<span class="text-[17px] font-semibold leading-snug sm:text-[19px]">
-        Are admissions open now?
-       </span>
-<span class="acc-icon mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-2 group-hover:border-ink-3">
-<svg aria-hidden="true" class="h-4 w-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 5v14M5 12h14">
-</path>
-</svg>
-</span>
-</summary>
-<p class="max-w-3xl pb-6 pr-12 text-[15.5px] leading-relaxed text-ink-2">
-       Application windows vary by university, campus and programme. Check the university’s official website for the current dates before making an application.
-      </p>
-</details>
-<details class="acc group" data-reveal="true" style="--i:3">
-<summary class="press flex items-start justify-between gap-6 py-5 text-left sm:py-6">
-<span class="text-[17px] font-semibold leading-snug sm:text-[19px]">
-        Are scholarships available, and how do I apply?
-       </span>
-<span class="acc-icon mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-2 group-hover:border-ink-3">
-<svg aria-hidden="true" class="h-4 w-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 5v14M5 12h14">
-</path>
-</svg>
-</span>
-</summary>
-<p class="max-w-3xl pb-6 pr-12 text-[15.5px] leading-relaxed text-ink-2">
-       Many listed colleges publish scholarships on their official sites. After you apply, your counsellor tells you which ones you qualify for and helps with the paperwork.
-      </p>
-</details>
-<details class="acc group" data-reveal="true" style="--i:4">
-<summary class="press flex items-start justify-between gap-6 py-5 text-left sm:py-6">
-<span class="text-[17px] font-semibold leading-snug sm:text-[19px]">
-        What documents do I need to start the application?
-       </span>
-<span class="acc-icon mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-2 group-hover:border-ink-3">
-<svg aria-hidden="true" class="h-4 w-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 5v14M5 12h14">
-</path>
-</svg>
-</span>
-</summary>
-<p class="max-w-3xl pb-6 pr-12 text-[15.5px] leading-relaxed text-ink-2">
-       To start, you need your Class 10 and 12 marksheets, an ID proof (Aadhaar or passport) and a recent photo. Your counsellor tells you about any extra documents for your programme.
-      </p>
-</details>
-<details class="acc group" data-reveal="true" style="--i:5">
-<summary class="press flex items-start justify-between gap-6 py-5 text-left sm:py-6">
-<span class="text-[17px] font-semibold leading-snug sm:text-[19px]">
-        Can my parents speak directly with a counsellor?
-       </span>
-<span class="acc-icon mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-2 group-hover:border-ink-3">
-<svg aria-hidden="true" class="h-4 w-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 5v14M5 12h14">
-</path>
-</svg>
-</span>
-</summary>
-<p class="max-w-3xl pb-6 pr-12 text-[15.5px] leading-relaxed text-ink-2">
-       Yes. An adult student or parent can submit their own contact details to request a reply by phone or email.
-      </p>
-</details>
-</div>
-</section>
-<section class="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
-<div class="grain relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-signal px-6 py-14 text-ink sm:px-12 sm:py-20" data-reveal="scale">
-<svg aria-hidden="true" class="absolute -right-10 -top-10 h-72 w-72 text-ink/[0.08] sm:h-96 sm:w-96" viewbox="0 0 200 200">
-<path d="M60 170 100 40l40 130M75 125h50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
-</path>
-</svg>
-<p class="text-[12px] font-bold uppercase tracking-[0.2em]">
-      Independent admission guidance
-     </p>
-<h2 class="font-display mt-4 max-w-3xl text-[2.2rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[3.6rem]">
-      Your dream college is one form away.
-     </h2>
-<p class="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/80">
-      Submit your details and talk to a counsellor about the college and course that fit you. No fees, no donation, no pressure.
-     </p>
-<div class="mt-8 flex flex-wrap gap-3">
-<a class="press inline-flex h-14 items-center gap-2 rounded-full bg-ink px-7 text-[16px] font-semibold text-paper hover:bg-ink/85" href="#apply">
-       Enquire now, it's free
-       <svg aria-hidden="true" class="h-5 w-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M5 12h14M13 6l6 6-6 6">
-</path>
-</svg>
-</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="bg-ink text-paper/80">
-<div class="mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 lg:px-8 lg:pb-12">
-<div class="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
-<div>
-<span class="brand-logo">
-<img alt="{{BRAND}}" height="1024" src="{{LOGO}}" width="1536"/>
-</span>
-<p class="mt-5 max-w-sm text-[15px] leading-relaxed text-paper/70">
-       Independent admission guidance for colleges across India. Compare courses, ask about scholarships and plan your application.
-      </p>
-</div>
-<div class="grid gap-10 sm:grid-cols-3">
-<div class="sm:col-span-2">
-<h3 class="text-[12px] font-semibold uppercase tracking-[0.16em] text-paper/50">
-        Explore colleges
-       </h3>
-<ul class="mt-4 grid gap-x-6 gap-y-2.5 text-[14px] sm:grid-cols-2">
-<li>
-<a class="transition-colors hover:text-paper" href="/graphic-era-university-geu">
-          Graphic Era University
-          <span class="text-paper/40">
-           · Dehradun
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/upes">
-          University of Petroleum and Energy Studies
-          <span class="text-paper/40">
-           · Dehradun
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/uttaranchal-university-uu">
-          Uttaranchal University
-          <span class="text-paper/40">
-           · Dehradun
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/dbs-global-university-dbs">
-          DBS Global University
-          <span class="text-paper/40">
-           · Dehradun
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/quantum-university-qu">
-          Quantum University
-          <span class="text-paper/40">
-           · Roorkee
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/ims-unison-university-ims">
-          IMS Unison University
-          <span class="text-paper/40">
-           · Dehradun
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/dev-bhoomi-uttarakhand-university-dbuu">
-          Dev Bhoomi Uttarakhand University
-          <span class="text-paper/40">
-           · Dehradun
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/roorkee-institute-of-technology-rit">
-          Roorkee Institute of Technology
-          <span class="text-paper/40">
-           · Roorkee
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/noida-international-university-niu">
-          Noida International University
-          <span class="text-paper/40">
-           · Greater Noida
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/greater-noida-institute-of-technology-gniot">
-          Greater Noida Institute of Technology
-          <span class="text-paper/40">
-           · Greater Noida
-          </span>
-</a>
-</li>
-<li>
-<a class="transition-colors hover:text-paper" href="/iilm-university-iilm">
-          IILM University
-          <span class="text-paper/40">
-           · Gurugram
-          </span>
-</a>
-</li>
-</ul>
-</div>
-<div>
-<h3 class="text-[12px] font-semibold uppercase tracking-[0.16em] text-paper/50">
-        Company
-       </h3>
-<ul class="mt-4 space-y-2.5 text-[14px]">
-<li>
-<a class="hover:text-paper" href="/about">
-          About us
-         </a>
-</li>
-<li>
-<a class="hover:text-paper" href="/contact">
-          Contact
-         </a>
-</li>
-<li>
-<a class="hover:text-paper" href="/privacy-policy">
-          Privacy policy
-         </a>
-</li>
-<li>
-<a class="hover:text-paper" href="/terms">
-          Terms and conditions
-         </a>
-</li><li>
-<a class="hover:text-paper" href="/refund-policy">Fees and refunds</a>
-</li><li>
-<a class="hover:text-paper" href="/disclaimer">Disclaimer</a>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="mt-14 border-t border-paper/10 pt-6 text-[12.5px] leading-relaxed text-paper/50">
-<p class="site-disclaimer">{{FOOTER_DISCLAIMER}}</p>
-<p class="mt-2">
-      © 2026 {{BRAND}}. All rights reserved.
-     </p>
-</div>
-<p class="public-support">Support &amp; privacy: <span>{{CONTACT_EMAIL}}</span></p></div>
-</footer>{{MOBILE_CONTACT}}
+      <div class="hero-bottomline"><span>FIND YOUR FIT</span><span aria-hidden="true">✳</span><span>ASK BETTER QUESTIONS</span><span aria-hidden="true">✳</span><span>MAKE YOUR MOVE</span></div>
+    </section>
 
+    <section class="topic-section" aria-labelledby="topics-title">
+      <div class="home-container topic-inner"><div><p class="eyebrow">NOT SURE WHERE TO START?</p><h2 id="topics-title">Start with what sparks your interest.</h2></div><div class="topic-list" aria-label="Explore study interests"><button type="button" data-course-select="Engineering">Engineering <span aria-hidden="true">↗</span></button><button type="button" data-course-select="Management">Management <span aria-hidden="true">↗</span></button><button type="button" data-course-select="Design">Design <span aria-hidden="true">↗</span></button><button type="button" data-course-select="Law">Law <span aria-hidden="true">↗</span></button><button type="button" data-course-select="Computer Applications">Computer Applications <span aria-hidden="true">↗</span></button><button type="button" data-course-select="Help me choose">Help me choose <span aria-hidden="true">↗</span></button></div></div>
+    </section>
+
+    <section class="home-lead-section" aria-labelledby="lead-title">
+      <div class="home-container">
+        <div class="home-lead-panel" id="apply">
+          <div class="lead-panel-copy"><span class="lead-pill">YOUR NEXT MOVE</span><h2 id="lead-title">Have a question?<br> <em>Let's sort it out.</em></h2><p>Ask about colleges, courses or the application process. Share your details for a personal reply.</p><div class="lead-small-note"><span aria-hidden="true">✓</span> Independent guidance from GetUpUni</div></div>
+          <form class="lead-panel-form" data-enquiry data-college="" data-context-default="Your study interest" action="#apply" method="post" novalidate>
+            <div class="honeypot" aria-hidden="true"><label for="home-website">Website</label><input id="home-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="step-panel">
+              <div class="lead-form-head"><span>ENQUIRY FORM</span><strong>Let's get started.</strong></div>
+              <div class="lead-fields">
+                <div class="lead-field"><label for="home-name">Full name</label><input id="home-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" required></div>
+                <div class="lead-field"><label for="home-phone">Mobile number</label><input id="home-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="17" placeholder="Your mobile number" required></div>
+                <div class="lead-field"><label for="home-email">Email address</label><input id="home-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+              </div>
+              {{CONSENT_FIELDS}}
+              <button class="lead-submit" type="submit">Agree and request guidance <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <span class="section-anchor" id="colleges" aria-hidden="true"></span>
+    <section class="directory-section" id="explore" aria-labelledby="explore-title">
+      <div class="home-container">
+        <div class="section-heading"><div><p class="eyebrow">THE COLLEGE BOARD</p><h2 id="explore-title">Find a place that <em>feels right.</em></h2></div><p>Explore these college guides, then enquire with your choice already selected. Check current details with each institution before applying.</p></div>
+        <div class="simple-home-grid" id="college-grid">{{SIMPLE_COLLEGE_CARDS}}</div>
+      </div>
+    </section>
+
+    <span class="section-anchor" id="how" aria-hidden="true"></span>
+    <section class="flow-section" id="steps" aria-labelledby="steps-title"><div class="home-container"><div class="section-heading flow-heading"><div><p class="eyebrow">YOUR PATH, YOUR PACE</p><h2 id="steps-title">A little clarity goes <em>a long way.</em></h2></div><p>Get the information you need to make a more confident choice.</p></div><div class="flow-grid"><article><span>01 / EXPLORE</span><h3>See your options.</h3><p>Browse colleges and study areas that interest you.</p></article><article><span>02 / ASK</span><h3>Tell us what matters.</h3><p>Ask about courses, eligibility, costs or locations.</p></article><article><span>03 / DECIDE</span><h3>Make your move.</h3><p>Confirm current details and apply through the college's official process.</p></article></div></div></section>
+
+    <section class="confidence-section" aria-labelledby="confidence-title"><div class="home-container confidence-grid"><div class="confidence-art" aria-hidden="true"><div class="confidence-orbit"><span>GO<br>YOUR<br>WAY.</span></div><div class="confidence-tag tag-one">What fits me?</div><div class="confidence-tag tag-two">What comes next? ↗</div></div><div class="confidence-copy"><p class="eyebrow">NO RUSH. BETTER QUESTIONS.</p><h2 id="confidence-title">You don't need every answer <em>right now.</em></h2><p>College decisions are personal. Use our guides to build a shortlist and ask for help when you want a second opinion.</p><ul><li><span aria-hidden="true">↗</span> Compare study areas and campus locations</li><li><span aria-hidden="true">↗</span> Ask about eligibility and application steps</li><li><span aria-hidden="true">↗</span> Confirm final details with the college</li></ul><a href="#apply">Talk through your options <span aria-hidden="true">→</span></a></div></div></section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title"><div class="home-container faq-grid"><div><p class="eyebrow">THE IMPORTANT BITS</p><h2 id="faq-title">Questions worth <em>asking.</em></h2><p>Clear answers before you enquire.</p></div><div class="faq-list"><details><summary>Is GetUpUni a university website?</summary><p>No. GetUpUni is an independent education information and enquiry platform. We are not the official website of any university listed here.</p></details><details><summary>Does an enquiry apply to a college?</summary><p>No. An enquiry asks for guidance. College applications, fees and admission decisions are handled through each institution's official process.</p></details><details><summary>Are course details, fees and dates final?</summary><p>They can change. Use the guides as a starting point and confirm the current course, eligibility, fee and intake details with the college before applying or paying.</p></details><details><summary>What happens to my contact details?</summary><p>We use your details to reply to your enquiry. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms of Use</a> for more information and contact choices.</p></details></div></div></section>
+
+    <section class="last-call"><div class="home-container last-call-inner"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Make your next move <em>with clarity.</em></h2></div><a href="#apply">Ask for guidance <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="home-footer"><div class="home-container"><div class="footer-top"><div class="footer-intro"><span class="brand-logo"><img src="{{LOGO}}" alt="{{BRAND}}" width="1536" height="1024"></span><p>Explore your options. Ask better questions. Plan your next move.</p></div><div class="footer-nav"><div><h3>Explore colleges</h3><div class="footer-colleges">{{SIMPLE_FOOTER_LINKS}}</div></div><div><h3>GetUpUni</h3><a href="/about">About us</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/refund-policy">Fees and refunds</a><a href="/disclaimer">Disclaimer</a></div></div></div><div class="footer-bottom"><p class="site-disclaimer">{{FOOTER_DISCLAIMER}}</p><p>Support and privacy: {{CONTACT_EMAIL}}</p><p>© 2026 {{BRAND}}. All rights reserved.</p></div></div></footer>
+  {{MOBILE_CONTACT}}
 </body>
 </html>
