@@ -16,11 +16,12 @@
   {{PAGE_IDENTITY}}
   <style>
     :root{color-scheme:light}
-    body[data-route="/lp/graphic-era-2027"]{margin:0;background:#f5f7fa;color:#142647;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;--header-h:72px;--c-primary:#292892;--c-primary-ink:#fff;--c-primary-text:#292892;--c-accent:#ffcb05;--c-accent-ink:#151a47;--c-radius:12px;--c-face:system-ui,-apple-system,"Segoe UI",sans-serif;--paper:#fff;--paper-2:#f1f5fa;--card:#fff;--line:#d8e0eb;--ink:#142647;--ink-2:#43536d;--ink-3:#63718a}
+    body[data-route="/lp/graphic-era-2027"]{margin:0;background:#f7f9fd;color:#142647;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;--header-h:72px;--c-primary:#2845a5;--c-primary-ink:#fff;--c-primary-text:#2845a5;--c-accent:#ffcb05;--c-accent-ink:#151a47;--c-radius:12px;--c-face:system-ui,-apple-system,"Segoe UI",sans-serif;--paper:#fff;--paper-2:#f1f5fa;--card:#fff;--line:#d8e0eb;--ink:#142647;--ink-2:#43536d;--ink-3:#63718a}
     .u27-shell{width:min(100% - 40px,1180px);margin-inline:auto}
     .u27-header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 #dbe2eb}
     .u27-header-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
     .u27-header .flex{display:flex;align-items:center;gap:11px;min-width:0}
+    .u27-header .institution-type-logo{color:#172953}
     .u27-header .brand-via{border-left:1px solid #d8e0eb;padding-left:12px;white-space:nowrap;color:#56647d;text-decoration:none}
     .u27-header .brand-logo-small{width:98px}
     .u27-header nav:not(.local-menu){display:flex;align-items:center;gap:22px}
@@ -28,30 +29,31 @@
     .u27-header nav:not(.local-menu) a:hover{color:#df1463}
     .u27-actions{display:flex;align-items:center;gap:9px}
     .u27-header-cta,.u27-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;text-decoration:none;font-weight:800;cursor:pointer;transition:transform .18s,background .18s}
-    .u27-header-cta{min-height:42px;padding:0 20px;border-radius:100px;background:#ffcb05;color:#151a47;font-size:13px}
+    .u27-header-cta{min-height:42px;padding:0 20px;border-radius:100px;background:#2845a5;color:#fff;font-size:13px;white-space:nowrap}
     .u27-header-cta:hover,.u27-button:hover{transform:translateY(-2px)}
     .u27-header .local-menu{background:#fff}
     .u27-header .local-menu a{color:#142647}
-    .u27-identity{background:#f0f0f9;border-bottom:1px solid #d9e0e9;color:#44536a;font-size:12px;text-align:center;padding:8px 16px}
+    .u27-identity{background:#edf2fb;border-bottom:1px solid #d9e0e9;color:#44536a;font-size:12px;text-align:center;padding:7px 16px}
     .u27-identity a{color:#182f55;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-    .u27-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 38% 34%,#3535a5 0,#171b5a 65%);color:#fff}
-    .u27-hero::after{content:"";position:absolute;right:-120px;top:0;width:390px;height:100%;opacity:.22;background:repeating-linear-gradient(112deg,transparent 0 22px,#635fca 23px 35px,#ffcb05 36px 49px,#a31939 50px 63px,transparent 64px 90px);transform:skewX(-9deg);pointer-events:none}
-    .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:54px;align-items:start;padding-block:48px 54px}
-    .u27-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#dfeafa;font-size:12px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
-    .u27-eyebrow::before{content:"";width:25px;height:4px;background:#ffcb05;border-radius:3px;box-shadow:26px 0 #6c6acc,52px 0 #ac1d40;margin-right:49px}
-    .u27-fullname{margin:22px 0 0;color:#bcd5f1;font-size:12px;font-weight:760;letter-spacing:.13em;text-transform:uppercase}
-    .u27-hero h1{max-width:680px;margin:11px 0 0;font-size:clamp(42px,5.5vw,76px);font-weight:850;line-height:1.02;letter-spacing:-.065em}
-    .u27-hero h1 span{color:#ffcb05}
-    .u27-hero-lede{max-width:550px;margin:17px 0 0;color:#e1eaf6;font-size:clamp(16px,1.7vw,19px);line-height:1.5}
-    .u27-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+    .u27-hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#f8faff 0%,#eef3ff 65%,#e3ebff 100%);color:#172953}
+    .u27-hero::after{content:"";position:absolute;right:-160px;bottom:-230px;width:650px;height:650px;border:100px solid #dbe5ff;border-radius:50%;pointer-events:none}
+    .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:64px;align-items:start;padding-block:54px 60px}
+    .u27-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:100px;background:#e3ebff;color:#2845a5;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .u27-eyebrow::before{content:"";width:8px;height:8px;background:#ffbd00;border-radius:50%}
+    .u27-fullname{margin:22px 0 0;color:#4b5f82;font-size:12px;font-weight:760;letter-spacing:.12em;text-transform:uppercase}
+    .u27-hero h1{max-width:700px;margin:10px 0 0;font-size:clamp(42px,5.4vw,72px);font-weight:850;line-height:1.03;letter-spacing:-.065em}
+    .u27-hero h1 span{color:#3153ba}
+    .u27-hero-lede{max-width:560px;margin:19px 0 0;color:#405374;font-size:clamp(16px,1.6vw,18px);line-height:1.55}
+    .u27-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 0}
+    .u27-scholarship-link{display:inline-flex;align-items:center;gap:8px;margin-top:17px;color:#2747a4;font-size:13px;font-weight:800;text-underline-offset:3px}
     .u27-button{min-height:48px;padding:0 21px;border-radius:11px;font-size:14px}
-    .u27-button-pink{background:#ffcb05;color:#151a47}
-    .u27-button-outline{border:1px solid #91a9cc;background:#fff0;color:#fff}
-    .u27-hero-photo{position:relative;overflow:hidden;margin:27px 0 0;border-radius:23px;background:#203965;border:1px solid #ffffff38;box-shadow:0 22px 44px #07132f55}
-    .u27-hero-photo img{display:block;width:100%;height:230px;object-fit:cover;object-position:center}
+    .u27-button-pink{background:#2845a5;color:#fff}
+    .u27-button-outline{border:1px solid #cbd7ec;background:#fff;color:#213b8a}
+    .u27-hero-photo{position:relative;overflow:hidden;margin:27px 0 0;border-radius:18px;background:#203965;box-shadow:0 14px 34px #223b7533}
+    .u27-hero-photo img{display:block;width:100%;height:210px;object-fit:cover;object-position:center}
     .u27-hero-photo figcaption{position:absolute;left:13px;bottom:13px;padding:7px 10px;background:#071b40d9;border:1px solid #ffffff3b;border-radius:7px;color:#fff;font-size:11px;font-weight:750}
-    .u27-form-card{overflow:hidden;border-radius:19px;background:#fff;color:#17243b;box-shadow:0 24px 55px #06132e70}
-    .u27-form-top{padding:20px 24px 18px;background:#28288d;color:#fff;border-top:5px solid #ffcb05}
+    .u27-form-card{overflow:hidden;border:1px solid #d8e1f3;border-radius:19px;background:#fff;color:#17243b;box-shadow:0 22px 52px #263f7833}
+    .u27-form-top{padding:20px 24px 18px;background:#26449e;color:#fff;border-top:5px solid #ffcb05}
     .u27-form-top small{display:block;font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#ffe27b}
     .u27-form-top h2{margin:7px 0 4px;font-size:25px;line-height:1.13;font-weight:850;letter-spacing:-.035em}
     .u27-form-top p{margin:0;color:#d9e7f8;font-size:13px;line-height:1.45}
@@ -72,7 +74,7 @@
     .u27-band-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
     .u27-band article{padding:22px 25px;border-right:1px solid #e3e8f0}
     .u27-band article:last-child{border-right:0}
-    .u27-band strong{display:block;color:#9b1638;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+    .u27-band strong{display:block;color:#2845a5;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
     .u27-band span{display:block;margin-top:5px;color:#162e56;font-size:15px;font-weight:750;line-height:1.3}
     .u27-section{padding:80px 0}
     .u27-section-kicker{margin:0 0 8px;color:#a31939;font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
@@ -151,6 +153,7 @@
     .u27-campus-panel h3{margin:0 0 10px;font-size:27px;line-height:1.2;letter-spacing:-.04em}
     .u27-campus-panel p{margin:0 0 21px;color:#e2e3fb;line-height:1.7}
     .u27-campus-panel .u27-button{align-self:flex-start}
+    .u27-campus-panel .u27-button,.u27-last .u27-button{background:#ffcb05;color:#151a47}
     .u27-faq{background:#f4f7fb}
     .u27-faq-list{display:grid;gap:10px;max-width:830px;margin:25px auto 0}
     .u27-faq details{border:1px solid #dce4ee;border-radius:12px;background:#fff}
@@ -195,13 +198,13 @@
       .u27-hero-copy{display:contents}
       .u27-form-card{order:1;margin-top:18px}
       .u27-hero-photo{order:2}
-      .u27-hero::after{width:150px;right:-68px}
+      .u27-hero::after{width:330px;height:330px;border-width:55px;right:-185px;bottom:-120px}
       .u27-fullname{margin-top:16px;font-size:10px}
-      .u27-hero h1{margin-top:8px;font-size:43px}
+      .u27-hero h1{margin-top:8px;font-size:42px}
       .u27-hero-lede{margin-top:10px;font-size:15px}
-      .u27-hero-actions{margin:16px 0 0}
+      .u27-hero-actions{margin:17px 0 0}
       .u27-hero-actions .u27-button{min-height:43px;padding:0 13px;font-size:12px}
-      .u27-hero-photo{margin:17px 0 19px;border-radius:14px}
+      .u27-hero-photo{margin:18px 0 0;border-radius:14px}
       .u27-hero-photo img{height:142px}
       .u27-form-card{border-radius:14px}
       .u27-form-top{padding:15px 18px}
@@ -229,7 +232,7 @@
       .u27-header-inner{gap:5px}
       .u27-header .flex{gap:5px}
       .u27-header .brand-via>span:first-child{display:none!important}
-      .u27-header-cta{font-size:11px;padding:0 8px}
+      .u27-header-cta{font-size:10px;padding:0 7px}
       .u27-hero h1{font-size:39px}
     }
   </style>
@@ -253,14 +256,15 @@
     <section class="u27-hero" aria-labelledby="u27-title">
       <div class="u27-shell u27-hero-inner">
         <div class="u27-hero-copy">
-          <p class="u27-eyebrow">Explore your 2027 options</p>
+          <p class="u27-eyebrow">Graphic Era admissions 2027</p>
           <p class="u27-fullname">Graphic Era (Deemed to be University) · Dehradun</p>
-          <h1 id="u27-title">Graphic Era.<br><span>Shape what's next.</span></h1>
-          <p class="u27-hero-lede">Find courses that fit your interests, compare what matters, and get independent admission guidance from GetUpUni.</p>
+          <h1 id="u27-title">Find your fit at <span>Graphic Era.</span></h1>
+          <p class="u27-hero-lede">Explore 2027 courses, fees and scholarship routes. Tell us what you want to study and get a clearer next step.</p>
           <div class="u27-hero-actions">
-            <a class="u27-button u27-button-pink" href="#apply">Get admission guidance <span aria-hidden="true">→</span></a>
-            <a class="u27-button u27-button-outline" href="#programs">Explore courses</a>
+            <a class="u27-button u27-button-pink" href="#apply">Get free guidance <span aria-hidden="true">→</span></a>
+            <a class="u27-button u27-button-outline" href="#programs">Browse courses</a>
           </div>
+          <a class="u27-scholarship-link" href="#gecet-scholarship">Interested in GECET scholarships? <span aria-hidden="true">→</span></a>
           <figure class="u27-hero-photo">
             <picture>
               <source media="(min-width: 720px)" srcset="/assets/responsive/e59791e1ec-bg-geu-1200-cff0959e.webp">
@@ -270,7 +274,7 @@
           </figure>
         </div>
         <div class="u27-form-card" id="apply">
-          <div class="u27-form-top"><small>Free enquiry</small><h2>Plan your Graphic Era journey</h2><p>Share your details and get course and admission guidance.</p></div>
+          <div class="u27-form-top"><small>Free GetUpUni enquiry</small><h2>Ask about Graphic Era</h2><p>Get help comparing courses, fees and scholarship options.</p></div>
           <form action="#apply" method="post" data-enquiry data-college="geu" novalidate>
             <div hidden><label>Website <input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
             <div class="step-panel">
@@ -286,14 +290,14 @@
       </div>
     </section>
     <div class="u27-band"><div class="u27-shell u27-band-inner">
-      <article><strong>Explore</strong><span>Programmes across twenty fields</span></article>
-      <article><strong>Compare</strong><span>Eligibility, fees and scholarships</span></article>
-      <article><strong>Plan</strong><span>Your next admission step</span></article>
+      <article><strong>Explore courses</strong><span>See study areas and programmes</span></article>
+      <article><strong>Understand costs</strong><span>Ask about fees and scholarships</span></article>
+      <article><strong>Plan ahead</strong><span>Know what to check before applying</span></article>
     </div></div>
     <section class="u27-section" id="about"><div class="u27-shell u27-about-grid">
       <div class="u27-about-copy">
         <p class="u27-section-kicker">About the university</p>
-        <h2>A Dehradun campus to discover.</h2>
+        <h2>Get to know Graphic Era.</h2>
         <p>Graphic Era (Deemed to be University) is based in Dehradun. Explore study options spanning engineering, computer applications, management, commerce, health sciences, humanities, design and law. Confirm current eligibility, fees and programme availability before you apply.</p>
         <ul><li>Explore different schools</li><li>Compare course choices</li><li>Ask about fees</li><li>Plan your application</li></ul>
         <a class="u27-button u27-button-pink" href="#apply">Ask about Graphic Era <span aria-hidden="true">→</span></a>
@@ -313,7 +317,7 @@
     </div></section>
     <section class="u27-section u27-programs" id="programs"><div class="u27-shell">
       <p class="u27-section-kicker">Find your direction</p>
-      <h2>Courses for every kind of ambition.</h2>
+      <h2>Explore courses by study area.</h2>
       <p class="u27-section-intro">Explore the study areas below and ask about the current course list, eligibility and fees. Programme availability can vary by intake.</p>
       <div class="u27-program-layout">
         <div class="u27-tabs" role="tablist" aria-label="Graphic Era study areas">
