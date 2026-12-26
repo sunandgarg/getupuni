@@ -1492,5 +1492,685 @@
       "w": 1600,
       "h": 542
     }
+  ],
+  "/assets/universities/panjab-university-chandigarh-image.webp": [
+    {
+      "src": "/assets/responsive/panjab-university-chandigarh-image-384.webp",
+      "w": 384,
+      "h": 100
+    },
+    {
+      "src": "/assets/responsive/panjab-university-chandigarh-image-700.webp",
+      "w": 700,
+      "h": 182
+    },
+    {
+      "src": "/assets/universities/panjab-university-chandigarh-image.webp",
+      "w": 1200,
+      "h": 313
+    }
+  ],
+  "/assets/universities/chandigarh-university-mohali-image.webp": [
+    {
+      "src": "/assets/responsive/chandigarh-university-mohali-image-384.webp",
+      "w": 384,
+      "h": 319
+    },
+    {
+      "src": "/assets/responsive/chandigarh-university-mohali-image-700.webp",
+      "w": 700,
+      "h": 582
+    },
+    {
+      "src": "/assets/universities/chandigarh-university-mohali-image.webp",
+      "w": 760,
+      "h": 632
+    }
+  ],
+  "/assets/universities/plaksha-university-image.webp": [
+    {
+      "src": "/assets/responsive/plaksha-university-image-384.webp",
+      "w": 384,
+      "h": 122
+    },
+    {
+      "src": "/assets/responsive/plaksha-university-image-700.webp",
+      "w": 700,
+      "h": 223
+    },
+    {
+      "src": "/assets/universities/plaksha-university-image.webp",
+      "w": 1200,
+      "h": 382
+    }
+  ],
+  "/assets/universities/lamrin-tech-skills-university-image.webp": [
+    {
+      "src": "/assets/responsive/lamrin-tech-skills-university-image-384.webp",
+      "w": 384,
+      "h": 141
+    },
+    {
+      "src": "/assets/responsive/lamrin-tech-skills-university-image-700.webp",
+      "w": 700,
+      "h": 258
+    },
+    {
+      "src": "/assets/universities/lamrin-tech-skills-university-image.webp",
+      "w": 1200,
+      "h": 443
+    }
+  ],
+  "/assets/universities/thapar-institute-patiala-image.webp": [
+    {
+      "src": "/assets/responsive/thapar-institute-patiala-image-384.webp",
+      "w": 384,
+      "h": 199
+    },
+    {
+      "src": "/assets/responsive/thapar-institute-patiala-image-700.webp",
+      "w": 700,
+      "h": 363
+    },
+    {
+      "src": "/assets/universities/thapar-institute-patiala-image.webp",
+      "w": 1200,
+      "h": 623
+    }
+  ],
+  "/assets/universities/desh-bhagat-university-image.webp": [
+    {
+      "src": "/assets/responsive/desh-bhagat-university-image-384.webp",
+      "w": 384,
+      "h": 239
+    },
+    {
+      "src": "/assets/responsive/desh-bhagat-university-image-700.webp",
+      "w": 700,
+      "h": 435
+    },
+    {
+      "src": "/assets/universities/desh-bhagat-university-image.webp",
+      "w": 1200,
+      "h": 746
+    }
+  ],
+  "/assets/universities/sri-guru-granth-sahib-world-university-image.webp": [
+    {
+      "src": "/assets/responsive/sri-guru-granth-sahib-world-university-image-384.webp",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "src": "/assets/responsive/sri-guru-granth-sahib-world-university-image-700.webp",
+      "w": 700,
+      "h": 393
+    },
+    {
+      "src": "/assets/universities/sri-guru-granth-sahib-world-university-image.webp",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "/assets/universities/rimt-university-image.webp": [
+    {
+      "src": "/assets/responsive/rimt-university-image-384.webp",
+      "w": 384,
+      "h": 198
+    },
+    {
+      "src": "/assets/responsive/rimt-university-image-700.webp",
+      "w": 700,
+      "h": 361
+    },
+    {
+      "src": "/assets/universities/rimt-university-image.webp",
+      "w": 872,
+      "h": 450
+    }
+  ],
+  "/assets/universities/maharaja-agrasen-university-baddi-image.webp": [
+    {
+      "src": "/assets/responsive/maharaja-agrasen-university-baddi-image-384.webp",
+      "w": 384,
+      "h": 242
+    },
+    {
+      "src": "/assets/responsive/maharaja-agrasen-university-baddi-image-700.webp",
+      "w": 700,
+      "h": 441
+    },
+    {
+      "src": "/assets/universities/maharaja-agrasen-university-baddi-image.webp",
+      "w": 852,
+      "h": 537
+    }
+  ],
+  "/assets/universities/maya-devi-university-dehradun-image.webp": [
+    {
+      "src": "/assets/responsive/maya-devi-university-dehradun-image-384.webp",
+      "w": 384,
+      "h": 168
+    },
+    {
+      "src": "/assets/responsive/maya-devi-university-dehradun-image-700.webp",
+      "w": 700,
+      "h": 306
+    },
+    {
+      "src": "/assets/universities/maya-devi-university-dehradun-image.webp",
+      "w": 1200,
+      "h": 525
+    }
+  ],
+  "/assets/universities/dit-university-dehradun-image.webp": [
+    {
+      "src": "/assets/responsive/dit-university-dehradun-image-384.webp",
+      "w": 384,
+      "h": 189
+    },
+    {
+      "src": "/assets/responsive/dit-university-dehradun-image-700.webp",
+      "w": 700,
+      "h": 345
+    },
+    {
+      "src": "/assets/universities/dit-university-dehradun-image.webp",
+      "w": 1200,
+      "h": 591
+    }
+  ],
+  "/assets/universities/icfai-university-dehradun-image.webp": [
+    {
+      "src": "/assets/responsive/icfai-university-dehradun-image-384.webp",
+      "w": 384,
+      "h": 300
+    },
+    {
+      "src": "/assets/responsive/icfai-university-dehradun-image-700.webp",
+      "w": 700,
+      "h": 547
+    },
+    {
+      "src": "/assets/universities/icfai-university-dehradun-image.webp",
+      "w": 1024,
+      "h": 800
+    }
+  ],
+  "/assets/universities/shri-guru-ram-rai-university-image.webp": [
+    {
+      "src": "/assets/responsive/shri-guru-ram-rai-university-image-384.webp",
+      "w": 384,
+      "h": 180
+    },
+    {
+      "src": "/assets/responsive/shri-guru-ram-rai-university-image-700.webp",
+      "w": 700,
+      "h": 328
+    },
+    {
+      "src": "/assets/universities/shri-guru-ram-rai-university-image.webp",
+      "w": 1200,
+      "h": 563
+    }
+  ],
+  "/assets/universities/swami-rama-himalayan-university-image.webp": [
+    {
+      "src": "/assets/responsive/swami-rama-himalayan-university-image-384.webp",
+      "w": 384,
+      "h": 288
+    },
+    {
+      "src": "/assets/responsive/swami-rama-himalayan-university-image-700.webp",
+      "w": 700,
+      "h": 525
+    },
+    {
+      "src": "/assets/universities/swami-rama-himalayan-university-image.webp",
+      "w": 800,
+      "h": 600
+    }
+  ],
+  "/assets/universities/forest-research-institute-university-image.webp": [
+    {
+      "src": "/assets/responsive/forest-research-institute-university-image-384.webp",
+      "w": 384,
+      "h": 132
+    },
+    {
+      "src": "/assets/responsive/forest-research-institute-university-image-700.webp",
+      "w": 700,
+      "h": 241
+    },
+    {
+      "src": "/assets/universities/forest-research-institute-university-image.webp",
+      "w": 1200,
+      "h": 413
+    }
+  ],
+  "/assets/universities/jigyasa-university-dehradun-image.webp": [
+    {
+      "src": "/assets/responsive/jigyasa-university-dehradun-image-384.webp",
+      "w": 384,
+      "h": 344
+    },
+    {
+      "src": "/assets/responsive/jigyasa-university-dehradun-image-700.webp",
+      "w": 700,
+      "h": 627
+    },
+    {
+      "src": "/assets/universities/jigyasa-university-dehradun-image.webp",
+      "w": 1089,
+      "h": 976
+    }
+  ],
+  "/assets/universities/ras-bihari-bose-subharti-university-image.webp": [
+    {
+      "src": "/assets/responsive/ras-bihari-bose-subharti-university-image-384.webp",
+      "w": 384,
+      "h": 256
+    },
+    {
+      "src": "/assets/responsive/ras-bihari-bose-subharti-university-image-700.webp",
+      "w": 700,
+      "h": 467
+    },
+    {
+      "src": "/assets/universities/ras-bihari-bose-subharti-university-image.webp",
+      "w": 1200,
+      "h": 800
+    }
+  ],
+  "/assets/universities/guru-gobind-singh-indraprastha-university-image.webp": [
+    {
+      "src": "/assets/responsive/guru-gobind-singh-indraprastha-university-image-384.webp",
+      "w": 384,
+      "h": 256
+    },
+    {
+      "src": "/assets/responsive/guru-gobind-singh-indraprastha-university-image-700.webp",
+      "w": 700,
+      "h": 466
+    },
+    {
+      "src": "/assets/universities/guru-gobind-singh-indraprastha-university-image.webp",
+      "w": 1200,
+      "h": 800
+    }
+  ],
+  "/assets/universities/netaji-subhas-university-of-technology-image.webp": [
+    {
+      "src": "/assets/responsive/netaji-subhas-university-of-technology-image-384.webp",
+      "w": 384,
+      "h": 183
+    },
+    {
+      "src": "/assets/responsive/netaji-subhas-university-of-technology-image-700.webp",
+      "w": 700,
+      "h": 333
+    },
+    {
+      "src": "/assets/universities/netaji-subhas-university-of-technology-image.webp",
+      "w": 1200,
+      "h": 572
+    }
+  ],
+  "/assets/universities/jamia-hamdard-image.webp": [
+    {
+      "src": "/assets/responsive/jamia-hamdard-image-384.webp",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "src": "/assets/responsive/jamia-hamdard-image-700.webp",
+      "w": 700,
+      "h": 394
+    },
+    {
+      "src": "/assets/universities/jamia-hamdard-image.webp",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "/assets/universities/sharda-university-greater-noida-image.webp": [
+    {
+      "src": "/assets/responsive/sharda-university-greater-noida-image-384.webp",
+      "w": 384,
+      "h": 201
+    },
+    {
+      "src": "/assets/responsive/sharda-university-greater-noida-image-700.webp",
+      "w": 700,
+      "h": 366
+    },
+    {
+      "src": "/assets/universities/sharda-university-greater-noida-image.webp",
+      "w": 1200,
+      "h": 628
+    }
+  ],
+  "/assets/universities/bennett-university-greater-noida-image.webp": [
+    {
+      "src": "/assets/responsive/bennett-university-greater-noida-image-384.webp",
+      "w": 384,
+      "h": 212
+    },
+    {
+      "src": "/assets/responsive/bennett-university-greater-noida-image-700.webp",
+      "w": 700,
+      "h": 387
+    },
+    {
+      "src": "/assets/universities/bennett-university-greater-noida-image.webp",
+      "w": 1200,
+      "h": 663
+    }
+  ],
+  "/assets/universities/shiv-nadar-university-greater-noida-image.webp": [
+    {
+      "src": "/assets/responsive/shiv-nadar-university-greater-noida-image-384.webp",
+      "w": 384,
+      "h": 290
+    },
+    {
+      "src": "/assets/responsive/shiv-nadar-university-greater-noida-image-700.webp",
+      "w": 700,
+      "h": 530
+    },
+    {
+      "src": "/assets/universities/shiv-nadar-university-greater-noida-image.webp",
+      "w": 1200,
+      "h": 908
+    }
+  ],
+  "/assets/universities/gautam-buddha-university-image.webp": [
+    {
+      "src": "/assets/responsive/gautam-buddha-university-image-384.webp",
+      "w": 384,
+      "h": 288
+    },
+    {
+      "src": "/assets/responsive/gautam-buddha-university-image-700.webp",
+      "w": 700,
+      "h": 525
+    },
+    {
+      "src": "/assets/universities/gautam-buddha-university-image.webp",
+      "w": 962,
+      "h": 722
+    }
+  ],
+  "/assets/universities/kr-mangalam-university-image.webp": [
+    {
+      "src": "/assets/responsive/kr-mangalam-university-image-384.webp",
+      "w": 384,
+      "h": 199
+    },
+    {
+      "src": "/assets/responsive/kr-mangalam-university-image-700.webp",
+      "w": 700,
+      "h": 363
+    },
+    {
+      "src": "/assets/universities/kr-mangalam-university-image.webp",
+      "w": 1200,
+      "h": 623
+    }
+  ],
+  "/assets/universities/gd-goenka-university-image.webp": [
+    {
+      "src": "/assets/responsive/gd-goenka-university-image-384.webp",
+      "w": 384,
+      "h": 196
+    },
+    {
+      "src": "/assets/responsive/gd-goenka-university-image-700.webp",
+      "w": 700,
+      "h": 357
+    },
+    {
+      "src": "/assets/universities/gd-goenka-university-image.webp",
+      "w": 1200,
+      "h": 612
+    }
+  ],
+  "/assets/universities/nirma-university-ahmedabad-image.webp": [
+    {
+      "src": "/assets/responsive/nirma-university-ahmedabad-image-384.webp",
+      "w": 384,
+      "h": 296
+    },
+    {
+      "src": "/assets/responsive/nirma-university-ahmedabad-image-700.webp",
+      "w": 700,
+      "h": 539
+    },
+    {
+      "src": "/assets/universities/nirma-university-ahmedabad-image.webp",
+      "w": 950,
+      "h": 732
+    }
+  ],
+  "/assets/universities/cept-university-ahmedabad-image.webp": [
+    {
+      "src": "/assets/responsive/cept-university-ahmedabad-image-384.webp",
+      "w": 384,
+      "h": 683
+    },
+    {
+      "src": "/assets/responsive/cept-university-ahmedabad-image-700.webp",
+      "w": 700,
+      "h": 1245
+    },
+    {
+      "src": "/assets/universities/cept-university-ahmedabad-image.webp",
+      "w": 1200,
+      "h": 2134
+    }
+  ],
+  "/assets/universities/anant-national-university-image.webp": [
+    {
+      "src": "/assets/responsive/anant-national-university-image-384.webp",
+      "w": 384,
+      "h": 202
+    },
+    {
+      "src": "/assets/responsive/anant-national-university-image-700.webp",
+      "w": 700,
+      "h": 368
+    },
+    {
+      "src": "/assets/universities/anant-national-university-image.webp",
+      "w": 1200,
+      "h": 630
+    }
+  ],
+  "/assets/universities/pandit-deendayal-energy-university-image.webp": [
+    {
+      "src": "/assets/responsive/pandit-deendayal-energy-university-image-384.webp",
+      "w": 384,
+      "h": 202
+    },
+    {
+      "src": "/assets/responsive/pandit-deendayal-energy-university-image-700.webp",
+      "w": 700,
+      "h": 368
+    },
+    {
+      "src": "/assets/universities/pandit-deendayal-energy-university-image.webp",
+      "w": 1200,
+      "h": 630
+    }
+  ],
+  "/assets/universities/parul-university-vadodara-image.webp": [
+    {
+      "src": "/assets/responsive/parul-university-vadodara-image-384.webp",
+      "w": 384,
+      "h": 90
+    },
+    {
+      "src": "/assets/responsive/parul-university-vadodara-image-700.webp",
+      "w": 700,
+      "h": 165
+    },
+    {
+      "src": "/assets/universities/parul-university-vadodara-image.webp",
+      "w": 1200,
+      "h": 283
+    }
+  ],
+  "/assets/universities/maharaja-sayajirao-university-of-baroda-image.webp": [
+    {
+      "src": "/assets/responsive/maharaja-sayajirao-university-of-baroda-image-384.webp",
+      "w": 384,
+      "h": 232
+    },
+    {
+      "src": "/assets/responsive/maharaja-sayajirao-university-of-baroda-image-700.webp",
+      "w": 700,
+      "h": 423
+    },
+    {
+      "src": "/assets/universities/maharaja-sayajirao-university-of-baroda-image.webp",
+      "w": 1200,
+      "h": 726
+    }
+  ],
+  "/assets/universities/veer-narmad-south-gujarat-university-image.webp": [
+    {
+      "src": "/assets/responsive/veer-narmad-south-gujarat-university-image-384.webp",
+      "w": 384,
+      "h": 161
+    },
+    {
+      "src": "/assets/responsive/veer-narmad-south-gujarat-university-image-700.webp",
+      "w": 700,
+      "h": 294
+    },
+    {
+      "src": "/assets/universities/veer-narmad-south-gujarat-university-image.webp",
+      "w": 1200,
+      "h": 503
+    }
+  ],
+  "/assets/universities/ganpat-university-mehsana-image.webp": [
+    {
+      "src": "/assets/responsive/ganpat-university-mehsana-image-384.webp",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "src": "/assets/responsive/ganpat-university-mehsana-image-700.webp",
+      "w": 700,
+      "h": 394
+    },
+    {
+      "src": "/assets/universities/ganpat-university-mehsana-image.webp",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "/assets/universities/pp-savani-university-surat-image.webp": [
+    {
+      "src": "/assets/responsive/pp-savani-university-surat-image-384.webp",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "src": "/assets/responsive/pp-savani-university-surat-image-700.webp",
+      "w": 700,
+      "h": 394
+    },
+    {
+      "src": "/assets/universities/pp-savani-university-surat-image.webp",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "/assets/universities/dhirubhai-ambani-university-image.webp": [
+    {
+      "src": "/assets/responsive/dhirubhai-ambani-university-image-384.webp",
+      "w": 384,
+      "h": 114
+    },
+    {
+      "src": "/assets/responsive/dhirubhai-ambani-university-image-700.webp",
+      "w": 700,
+      "h": 208
+    },
+    {
+      "src": "/assets/universities/dhirubhai-ambani-university-image.webp",
+      "w": 1200,
+      "h": 356
+    }
+  ],
+  "/assets/universities/charotar-university-of-science-and-technology-image.webp": [
+    {
+      "src": "/assets/responsive/charotar-university-of-science-and-technology-image-384.webp",
+      "w": 384,
+      "h": 256
+    },
+    {
+      "src": "/assets/responsive/charotar-university-of-science-and-technology-image-700.webp",
+      "w": 700,
+      "h": 467
+    },
+    {
+      "src": "/assets/universities/charotar-university-of-science-and-technology-image.webp",
+      "w": 1200,
+      "h": 800
+    }
+  ],
+  "/assets/universities/navrachana-university-vadodara-image.webp": [
+    {
+      "src": "/assets/responsive/navrachana-university-vadodara-image-384.webp",
+      "w": 384,
+      "h": 140
+    },
+    {
+      "src": "/assets/responsive/navrachana-university-vadodara-image-700.webp",
+      "w": 700,
+      "h": 255
+    },
+    {
+      "src": "/assets/universities/navrachana-university-vadodara-image.webp",
+      "w": 1200,
+      "h": 438
+    }
+  ],
+  "/assets/universities/saurashtra-university-rajkot-image.webp": [
+    {
+      "src": "/assets/responsive/saurashtra-university-rajkot-image-384.webp",
+      "w": 384,
+      "h": 133
+    },
+    {
+      "src": "/assets/responsive/saurashtra-university-rajkot-image-700.webp",
+      "w": 700,
+      "h": 242
+    },
+    {
+      "src": "/assets/universities/saurashtra-university-rajkot-image.webp",
+      "w": 1200,
+      "h": 416
+    }
+  ],
+  "/assets/universities/central-university-of-gujarat-image.webp": [
+    {
+      "src": "/assets/responsive/central-university-of-gujarat-image-384.webp",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "src": "/assets/responsive/central-university-of-gujarat-image-700.webp",
+      "w": 700,
+      "h": 394
+    },
+    {
+      "src": "/assets/universities/central-university-of-gujarat-image.webp",
+      "w": 1200,
+      "h": 675
+    }
   ]
 }

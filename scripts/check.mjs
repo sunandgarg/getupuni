@@ -4,7 +4,10 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 66, 'Expected the existing 37 pages plus 29 public college guides.');
+const regionalGuides=JSON.parse(await readFile('src/region-colleges.json','utf8'));
+const regionalSources=JSON.parse(await readFile('src/region-media-sources.json','utf8'));
+const sourceById=new Map(regionalSources.map(source=>[source.id,source]));
+assert.equal(count, 66+regionalGuides.length, 'Keep the original pages and regional guides.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -105,7 +108,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
 const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
 const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
-assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length,'Public guides reuse their institution crest.');
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length-1,'Public guides reuse their institution crest; DTU uses the GetUpUni mark while its official asset is unavailable.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
@@ -115,7 +118,7 @@ for(const file of files.filter(f=>f.endsWith('.css'))) {
 }
 const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'));
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
-assert.equal(colleges.length,29);
+assert.equal(colleges.length,29+regionalGuides.length);
 const amityCampaign=await readFile(path.join(output,'lp/amity-university/index.html'),'utf8');
 const campusSelect=amityCampaign.match(/<select\b(?=[^>]*name="campus")(?=[^>]*required)[^>]*>[\s\S]*?<\/select>/)?.[0];
 assert.ok(campusSelect,'Combined Amity contact form must request a campus before saving the lead.');
@@ -130,7 +133,7 @@ assert.deepEqual([...campusTabs.matchAll(/<span>([^<]+) campus<\/span>/g)].map(m
 assert.deepEqual(pages['/lp/amity-university'].departments.map(group=>group.campusId),expectedCampusOrder);
 const home=await readFile(path.join(output,'index.html'),'utf8');
 assert.equal((home.match(/data-college-card/g)||[]).length,colleges.length,'Homepage lists every college once.');
-assert.equal((home.match(/class="home-carousel-section"/g)||[]).length,2,'Homepage has both college carousels.');
+assert.equal((home.match(/class="home-carousel-section"/g)||[]).length,6,'Homepage has the existing and four regional carousels.');
 assert.doesNotMatch(home,/href="\/lp\/|"route":"\/lp\//,'Homepage must not expose campaign URLs.');
 for(const guide of simpleGuides){
   assert.ok(home.includes('href="'+guide.route+'"'),'Missing homepage guide '+guide.route);
@@ -145,6 +148,20 @@ for(const entry of homeExtra){
   assert.ok(!home.includes('href="'+college.route+'"'),'Campaign page linked from homepage: '+college.route);
   const guide=await readFile(path.join(output,publicRoute.slice(1),'index.html'),'utf8');
   assert.ok(guide.includes('data-college="'+college.id+'"'),'Public guide selects wrong college: '+publicRoute);
+}
+for(const entry of regionalGuides){
+  const college=colleges.find(item=>item.id===entry.collegeId);
+  const source=sourceById.get(entry.collegeId);
+  assert.ok(source,'Missing university media source: '+entry.collegeId);
+  assert.ok(!entry.image?.startsWith('/assets/region-'),'Regional stock photo remains: '+entry.collegeId);
+  assert.equal(Boolean(entry.logo),Boolean(source.logoSource),'Institution logo mismatch: '+entry.collegeId);
+  assert.equal(entry.presentation==='photo',Boolean(source.imageSource),'Institution photo mismatch: '+entry.collegeId);
+  assert.ok(college && college.route===entry.route,'Regional college must have a normal guide route: '+entry.collegeId);
+  assert.ok(home.includes('href="'+entry.route+'"'),'Missing regional homepage guide '+entry.route);
+  const guide=await readFile(path.join(output,entry.route.slice(1),'index.html'),'utf8');
+  assert.ok(guide.includes('data-college="'+college.id+'"'),'Regional guide selects wrong college: '+entry.route);
+  if(entry.logo)assert.ok(home.includes(entry.logo)&&guide.includes(entry.logo),'University logo missing: '+entry.route);
+  if(entry.presentation==='photo')assert.ok(guide.includes('University-published image'),'University photo caption missing: '+entry.route);
 }
 let departments=0,courses=0;
 for(const college of colleges) {

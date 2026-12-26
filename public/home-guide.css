@@ -210,6 +210,10 @@ body.home-next .contact-dock a{background:#f6b27e}
 .simple-home-card-photo.photo-logo-amity-all img{max-width:78%}
 .simple-home-card-photo.photo-logo-apex{background:#f8f4e9}
 .simple-home-card-photo.photo-logo-apex img{max-width:118px;max-height:70%}
+.simple-home-card-photo.photo-text{display:flex;align-items:center;justify-content:center;padding:20px;background:#edf2f6}
+.university-name-mark{max-width:90%;color:#173b5b;font-size:clamp(16px,2vw,25px);line-height:1.12;text-align:center}
+.simple-home-card-photo .university-logo-badge{position:absolute;z-index:2;top:12px;left:12px;display:flex;align-items:center;justify-content:center;width:100px;height:48px;padding:6px;border:1px solid #e0e5e9;border-radius:7px;background:#fff;box-shadow:0 3px 12px #10213b22}
+.simple-home-card-photo .university-logo-badge img{width:100%;height:100%;object-fit:contain;transform:none}
 .home-carousel-section{margin-top:62px;padding-top:33px;border-top:1px solid #e4e0da;scroll-margin-top:96px}
 .home-carousel-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
 .home-carousel-heading h3{margin:0;color:#16263b;font-size:clamp(27px,3vw,39px);line-height:1.12;letter-spacing:-.05em}
@@ -223,4 +227,5 @@ body.home-next .contact-dock a{background:#f6b27e}
 .home-carousel-section[data-home-carousel="more"] .home-carousel-rail{grid-template-rows:1fr;grid-auto-columns:calc((100% - 20px)/2)}
 @media(max-width:860px){.home-carousel-rail{grid-auto-columns:calc((100% - 16px)/2);gap:16px}.home-carousel-section[data-home-carousel="more"] .home-carousel-rail{grid-auto-columns:calc((100% - 16px)/2)}}
 @media(max-width:600px){.home-carousel-section{margin-top:43px;padding-top:27px;scroll-margin-top:76px}.home-carousel-heading{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:17px}.home-carousel-heading h3{font-size:26px}.home-carousel-heading p:last-child{font-size:12px}.home-carousel-controls{align-self:flex-end}.home-carousel-controls button{width:33px;height:33px;font-size:17px}.home-carousel-rail{grid-auto-columns:calc((100% - 11px)/2);gap:11px}.home-carousel-section[data-home-carousel="more"] .home-carousel-rail{grid-auto-columns:calc((100% - 11px)/2)}.simple-home-card-photo.photo-logo-apex img{max-width:72px}}
+@media(max-width:600px){.simple-home-card-photo .university-logo-badge{top:7px;left:7px;width:68px;height:33px;padding:4px}.university-name-mark{font-size:15px}}
 @media(max-width:365px){.home-carousel-rail,.home-carousel-section[data-home-carousel="more"] .home-carousel-rail{grid-auto-columns:85%}}

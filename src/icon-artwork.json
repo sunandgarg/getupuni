@@ -1,30 +1,332 @@
 {
   "institutions": {
-    "lpu": { "asset": "/assets/lpu-wordmark.png", "emblem": "/assets/lpu-seal.png", "crop": [0.16, 0.17, 0.73, 0.69] },
-    "geu":       { "crop": [0, 0, 0.245, 1] },
-    "upes":      { "crop": [0, 0, 0.279, 1] },
-    "uttaranchal": { "crop": [0, 0, 0.152, 1] },
-    "dbs":       { "crop": [0, 0, 0.254, 1], "background": "#30234a" },
-    "quantum":   { "background": "#30234a" },
-    "imsUnison": { "crop": [0.388, 0, 0.225, 0.368] },
-    "dbuu":      { "crop": [0.028, 0.11, 0.266, 0.77] },
-    "rit":       { "crop": [0.004, 0.008, 0.19, 0.677] },
-    "niu":       { "crop": [0, 0, 0.162, 1] },
-    "gniot":     { "crop": [0.009, 0.035, 0.069, 0.63] },
-    "iilm":      { "crop": [0, 0, 0.266, 1] },
-    "amity":     { "asset": "/assets/amity-university-logo.png", "crop": [0, 0, 0.241, 1] },
-    "dsu":       { "asset": "/assets/dsu-emblem.png" },
-    "apex":      { "asset": "/assets/apex-logo.png" },
-    "uid":       { "asset": "/assets/uid-logo.webp", "background": "#fff000" }
+    "lpu": {
+      "asset": "/assets/lpu-wordmark.png",
+      "emblem": "/assets/lpu-seal.png",
+      "crop": [
+        0.16,
+        0.17,
+        0.73,
+        0.69
+      ]
+    },
+    "geu": {
+      "crop": [
+        0,
+        0,
+        0.245,
+        1
+      ]
+    },
+    "upes": {
+      "crop": [
+        0,
+        0,
+        0.279,
+        1
+      ]
+    },
+    "uttaranchal": {
+      "crop": [
+        0,
+        0,
+        0.152,
+        1
+      ]
+    },
+    "dbs": {
+      "crop": [
+        0,
+        0,
+        0.254,
+        1
+      ],
+      "background": "#30234a"
+    },
+    "quantum": {
+      "background": "#30234a"
+    },
+    "imsUnison": {
+      "crop": [
+        0.388,
+        0,
+        0.225,
+        0.368
+      ]
+    },
+    "dbuu": {
+      "crop": [
+        0.028,
+        0.11,
+        0.266,
+        0.77
+      ]
+    },
+    "rit": {
+      "crop": [
+        0.004,
+        0.008,
+        0.19,
+        0.677
+      ]
+    },
+    "niu": {
+      "crop": [
+        0,
+        0,
+        0.162,
+        1
+      ]
+    },
+    "gniot": {
+      "crop": [
+        0.009,
+        0.035,
+        0.069,
+        0.63
+      ]
+    },
+    "iilm": {
+      "crop": [
+        0,
+        0,
+        0.266,
+        1
+      ]
+    },
+    "amity": {
+      "asset": "/assets/amity-university-logo.png",
+      "crop": [
+        0,
+        0,
+        0.241,
+        1
+      ]
+    },
+    "dsu": {
+      "asset": "/assets/dsu-emblem.png"
+    },
+    "apex": {
+      "asset": "/assets/apex-logo.png"
+    },
+    "uid": {
+      "asset": "/assets/uid-logo.webp",
+      "background": "#fff000"
+    },
+    "panjab-university-chandigarh": {
+      "asset": "/assets/universities/panjab-university-chandigarh-logo.png"
+    },
+    "punjab-engineering-college-chandigarh": {
+      "asset": "/assets/universities/punjab-engineering-college-chandigarh-logo.png"
+    },
+    "chandigarh-university-mohali": {
+      "asset": "/assets/universities/chandigarh-university-mohali-logo.png"
+    },
+    "chitkara-university-punjab": {
+      "asset": "/assets/universities/chitkara-university-punjab-logo.png"
+    },
+    "rayat-bahra-university": {
+      "asset": "/assets/universities/rayat-bahra-university-logo.png"
+    },
+    "plaksha-university": {
+      "asset": "/assets/universities/plaksha-university-logo.png"
+    },
+    "cgc-university-mohali": {
+      "asset": "/assets/universities/cgc-university-mohali-logo.png"
+    },
+    "lamrin-tech-skills-university": {
+      "asset": "/assets/universities/lamrin-tech-skills-university-logo.png"
+    },
+    "punjabi-university-patiala": {
+      "asset": "/assets/universities/punjabi-university-patiala-logo.png"
+    },
+    "thapar-institute-patiala": {
+      "asset": "/assets/universities/thapar-institute-patiala-logo.png"
+    },
+    "desh-bhagat-university": {
+      "asset": "/assets/universities/desh-bhagat-university-logo.png"
+    },
+    "sri-guru-granth-sahib-world-university": {
+      "asset": "/assets/universities/sri-guru-granth-sahib-world-university-logo.png"
+    },
+    "rimt-university": {
+      "asset": "/assets/universities/rimt-university-logo.png"
+    },
+    "shoolini-university-solan": {
+      "asset": "/assets/universities/shoolini-university-solan-logo.png"
+    },
+    "maharaja-agrasen-university-baddi": {
+      "asset": "/assets/universities/maharaja-agrasen-university-baddi-logo.png"
+    },
+    "maya-devi-university-dehradun": {
+      "asset": "/assets/universities/maya-devi-university-dehradun-logo.png"
+    },
+    "dit-university-dehradun": {
+      "asset": "/assets/universities/dit-university-dehradun-logo.png"
+    },
+    "icfai-university-dehradun": {
+      "asset": "/assets/universities/icfai-university-dehradun-logo.png"
+    },
+    "doon-university-dehradun": {
+      "asset": "/assets/universities/doon-university-dehradun-logo.png"
+    },
+    "shri-guru-ram-rai-university": {
+      "asset": "/assets/universities/shri-guru-ram-rai-university-logo.png"
+    },
+    "swami-rama-himalayan-university": {
+      "asset": "/assets/universities/swami-rama-himalayan-university-logo.png"
+    },
+    "uttarakhand-technical-university": {
+      "asset": "/assets/universities/uttarakhand-technical-university-logo.png"
+    },
+    "forest-research-institute-university": {
+      "asset": "/assets/universities/forest-research-institute-university-logo.png"
+    },
+    "jigyasa-university-dehradun": {
+      "asset": "/assets/universities/jigyasa-university-dehradun-logo.png"
+    },
+    "ras-bihari-bose-subharti-university": {
+      "asset": "/assets/universities/ras-bihari-bose-subharti-university-logo.png"
+    },
+    "university-of-delhi": {
+      "asset": "/assets/universities/university-of-delhi-logo.png"
+    },
+    "jawaharlal-nehru-university": {
+      "asset": "/assets/universities/jawaharlal-nehru-university-logo.png"
+    },
+    "jamia-millia-islamia": {
+      "asset": "/assets/universities/jamia-millia-islamia-logo.png"
+    },
+    "guru-gobind-singh-indraprastha-university": {
+      "asset": "/assets/universities/guru-gobind-singh-indraprastha-university-logo.png"
+    },
+    "netaji-subhas-university-of-technology": {
+      "asset": "/assets/universities/netaji-subhas-university-of-technology-logo.png"
+    },
+    "jamia-hamdard": {
+      "asset": "/assets/universities/jamia-hamdard-logo.png"
+    },
+    "sharda-university-greater-noida": {
+      "asset": "/assets/universities/sharda-university-greater-noida-logo.png"
+    },
+    "galgotias-university-greater-noida": {
+      "asset": "/assets/universities/galgotias-university-greater-noida-logo.png"
+    },
+    "bennett-university-greater-noida": {
+      "asset": "/assets/universities/bennett-university-greater-noida-logo.png"
+    },
+    "shiv-nadar-university-greater-noida": {
+      "asset": "/assets/universities/shiv-nadar-university-greater-noida-logo.png"
+    },
+    "gautam-buddha-university": {
+      "asset": "/assets/universities/gautam-buddha-university-logo.png"
+    },
+    "ashoka-university-sonipat": {
+      "asset": "/assets/universities/ashoka-university-sonipat-logo.png"
+    },
+    "op-jindal-global-university": {
+      "asset": "/assets/universities/op-jindal-global-university-logo.png"
+    },
+    "kr-mangalam-university": {
+      "asset": "/assets/universities/kr-mangalam-university-logo.png"
+    },
+    "gd-goenka-university": {
+      "asset": "/assets/universities/gd-goenka-university-logo.png"
+    },
+    "manav-rachna-university": {
+      "asset": "/assets/universities/manav-rachna-university-logo.png"
+    },
+    "bml-munjal-university": {
+      "asset": "/assets/universities/bml-munjal-university-logo.png"
+    },
+    "gujarat-university-ahmedabad": {
+      "asset": "/assets/universities/gujarat-university-ahmedabad-logo.png"
+    },
+    "gujarat-technological-university": {
+      "asset": "/assets/universities/gujarat-technological-university-logo.png"
+    },
+    "nirma-university-ahmedabad": {
+      "asset": "/assets/universities/nirma-university-ahmedabad-logo.png"
+    },
+    "ahmedabad-university": {
+      "asset": "/assets/universities/ahmedabad-university-logo.png"
+    },
+    "cept-university-ahmedabad": {
+      "asset": "/assets/universities/cept-university-ahmedabad-logo.png"
+    },
+    "anant-national-university": {
+      "asset": "/assets/universities/anant-national-university-logo.png"
+    },
+    "pandit-deendayal-energy-university": {
+      "asset": "/assets/universities/pandit-deendayal-energy-university-logo.png"
+    },
+    "parul-university-vadodara": {
+      "asset": "/assets/universities/parul-university-vadodara-logo.png"
+    },
+    "maharaja-sayajirao-university-of-baroda": {
+      "asset": "/assets/universities/maharaja-sayajirao-university-of-baroda-logo.png"
+    },
+    "veer-narmad-south-gujarat-university": {
+      "asset": "/assets/universities/veer-narmad-south-gujarat-university-logo.png"
+    },
+    "ganpat-university-mehsana": {
+      "asset": "/assets/universities/ganpat-university-mehsana-logo.png"
+    },
+    "marwadi-university-rajkot": {
+      "asset": "/assets/universities/marwadi-university-rajkot-logo.png"
+    },
+    "pp-savani-university-surat": {
+      "asset": "/assets/universities/pp-savani-university-surat-logo.png"
+    },
+    "adani-university-ahmedabad": {
+      "asset": "/assets/universities/adani-university-ahmedabad-logo.png"
+    },
+    "dhirubhai-ambani-university": {
+      "asset": "/assets/universities/dhirubhai-ambani-university-logo.png"
+    },
+    "charotar-university-of-science-and-technology": {
+      "asset": "/assets/universities/charotar-university-of-science-and-technology-logo.png"
+    },
+    "navrachana-university-vadodara": {
+      "asset": "/assets/universities/navrachana-university-vadodara-logo.png"
+    },
+    "gujarat-vidyapith": {
+      "asset": "/assets/universities/gujarat-vidyapith-logo.png"
+    },
+    "sardar-patel-university-anand": {
+      "asset": "/assets/universities/sardar-patel-university-anand-logo.png"
+    },
+    "saurashtra-university-rajkot": {
+      "asset": "/assets/universities/saurashtra-university-rajkot-logo.png"
+    },
+    "central-university-of-gujarat": {
+      "asset": "/assets/universities/central-university-of-gujarat-logo.png"
+    },
+    "auro-university-surat": {
+      "asset": "/assets/universities/auro-university-surat-logo.png"
+    }
   },
   "campuses": {
-    "amity-noida":"NO", "amity-gurugram":"GG", "amity-jaipur":"JP", "amity-mumbai":"MU",
-    "amity-gwalior":"GW", "amity-raipur":"RP", "amity-lucknow":"LK", "amity-bengaluru":"BL",
-    "amity-mohali":"MO", "amity-patna":"PT", "amity-kolkata":"KO", "amity-ranchi":"RN",
-    "amity-greater-noida":"GN"
+    "amity-noida": "NO",
+    "amity-gurugram": "GG",
+    "amity-jaipur": "JP",
+    "amity-mumbai": "MU",
+    "amity-gwalior": "GW",
+    "amity-raipur": "RP",
+    "amity-lucknow": "LK",
+    "amity-bengaluru": "BL",
+    "amity-mohali": "MO",
+    "amity-patna": "PT",
+    "amity-kolkata": "KO",
+    "amity-ranchi": "RN",
+    "amity-greater-noida": "GN"
   },
   "support": {
-    "about":"About GetUpUni", "contact":"Contact", "privacy-policy":"Privacy and contact choices",
-    "terms":"Terms of use", "disclaimer":"Independent-service disclaimer", "refund-policy":"Fees and refunds"
+    "about": "About GetUpUni",
+    "contact": "Contact",
+    "privacy-policy": "Privacy and contact choices",
+    "terms": "Terms of use",
+    "disclaimer": "Independent-service disclaimer",
+    "refund-policy": "Fees and refunds"
   }
 }

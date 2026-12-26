@@ -42,9 +42,10 @@ export async function build() {
   );
   const simpleColleges=JSON.parse(await read('src/simple-colleges.json'));
   const homeExtra=JSON.parse(await read('src/home-extra-colleges.json'));
+  const regionColleges=JSON.parse(await read('src/region-colleges.json'));
   const simpleTemplate=await read('src/templates/simple-college.html');
   const originalById=new Map(colleges.map(college=>[college.id,college]));
-  const homeIds=[...simpleColleges,...homeExtra].map(entry=>entry.collegeId);
+  const homeIds=[...simpleColleges,...homeExtra,...regionColleges].map(entry=>entry.collegeId);
   if(new Set(homeIds).size!==homeIds.length || colleges.some(college=>!homeIds.includes(college.id)))
     throw new Error('Homepage directory must include every college once.');
   for(const entry of homeExtra) {
@@ -56,12 +57,12 @@ export async function build() {
     if(!campaignRoute.startsWith('/lp/'))throw new Error('Expected a campaign route for '+entry.collegeId);
     return {...entry,route:campaignRoute.slice(3)};
   });
-  const publicGuides=[...simpleColleges,...publicExtra];
+  const publicGuides=[...simpleColleges,...publicExtra,...regionColleges];
   if(new Set(publicGuides.map(entry=>entry.route)).size!==publicGuides.length)
     throw new Error('Public college guide routes must be unique.');
   for(const entry of publicGuides) {
     if(!originalById.has(entry.collegeId))throw new Error('Unknown public college '+entry.collegeId);
-    if(!/^\/[a-z0-9-]+$/.test(entry.route) || colleges.some(college=>college.route===entry.route))
+    if(!/^\/[a-z0-9-]+$/.test(entry.route) || colleges.some(college=>college.route===entry.route && college.id!==entry.collegeId))
       throw new Error('Invalid public college route '+entry.route);
   }
   const simpleByRoute=new Map(publicGuides.map(entry=>[entry.route,entry]));
@@ -112,7 +113,7 @@ export async function build() {
     let html=htmlOverride ?? await readFile(file,'utf8');
     if(route==='/') {
       const photo=entry=>{
-        const variants=(images[entry.image]||[]).filter(variant=>variant.w>=700);
+        const variants=images[entry.image]||[];
         return {
           src:variants[0]?.src||entry.image,
           srcset:variants.map(variant=>`${variant.src} ${variant.w}w`).join(', ')
@@ -122,17 +123,29 @@ export async function build() {
       const card=entry=>{
         const item=originalById.get(entry.collegeId);
         const logo=entry.presentation==='logo';
-        const asset=logo?{src:entry.image,srcset:''}:photo(entry);
-        const photoClass='simple-home-card-photo'+(logo?' photo-logo photo-logo-'+escape(item.id):'');
-        const image='<img src="'+escape(asset.src)+'"'+(asset.srcset?' srcset="'+escape(asset.srcset)+'" sizes="(max-width: 365px) 90vw, (max-width: 860px) 46vw, 400px"':'')+' alt="" width="'+(logo?(item.id==='amity-all'?263:129):700)+'" height="'+(logo?(item.id==='amity-all'?73:150):450)+'" loading="lazy" decoding="async">';
-        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.id,entry.route,entry.city].join(' '))+'"><a class="'+photoClass+'" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'">'+image+'<span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
+        const textOnly=entry.presentation==='text';
+        const asset=textOnly?null:logo?{src:entry.image,srcset:''}:photo(entry);
+        const photoClass='simple-home-card-photo'+(logo?' photo-logo photo-logo-'+escape(item.id):'')+(textOnly?' photo-text':'');
+        const image=textOnly?'<strong class="university-name-mark">'+escape(item.name)+'</strong>'
+          :'<img src="'+escape(asset.src)+'"'+(asset.srcset?' srcset="'+escape(asset.srcset)+'" sizes="(max-width: 365px) 90vw, (max-width: 860px) 46vw, 400px"':'')+' alt="" width="'+(logo?(item.id==='amity-all'?263:700):700)+'" height="'+(logo?(item.id==='amity-all'?73:280):450)+'" loading="lazy" decoding="async">';
+        const badge=entry.presentation==='photo'&&entry.logo?'<i class="university-logo-badge"><img src="'+escape(entry.logo)+'" alt="" loading="lazy" decoding="async"></i>':'';
+        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.name,item.id,entry.route,entry.city,entry.kind||''].join(' '))+'"><a class="'+photoClass+'" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'">'+image+badge+'<span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body">'+(entry.kind?'<p>'+escape(entry.kind)+'</p>':'')+'<h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
       };
       const cards=featured.map(card).join('');
       const carousel=(group,title,description)=>{
-        const entries=publicExtra.filter(entry=>entry.placement===group);
+        const entries=group==='amity'||group==='more'
+          ? publicExtra.filter(entry=>entry.placement===group)
+          : regionColleges.filter(entry=>entry.region===group);
         return '<section class="home-carousel-section" data-home-carousel="'+group+'" aria-labelledby="carousel-'+group+'-title"><div class="home-carousel-heading"><div><p class="eyebrow">MORE TO EXPLORE</p><h3 id="carousel-'+group+'-title">'+title+'</h3><p>'+description+'</p></div><div class="home-carousel-controls"><button type="button" data-home-prev aria-label="Previous '+title+'">←</button><button type="button" data-home-next aria-label="Next '+title+'">→</button></div></div><div class="home-carousel-rail" tabindex="0" role="region" aria-label="'+title+'">'+entries.map(card).join('')+'</div></section>';
       };
-      const carousels=carousel('amity','More Amity University campuses','Browse the individual campus pages and enquire about the one you prefer.')+carousel('more','More university guides','Explore Dayananda Sagar University in Bengaluru and Apex University in Jaipur.');
+      const carousels=[
+        carousel('amity','More Amity University campuses','Browse individual campus guides.'),
+        carousel('chandigarh','Chandigarh and nearby','Public and private universities around Chandigarh.'),
+        carousel('dehradun','More around Dehradun','Explore other universities in and around Dehradun.'),
+        carousel('delhi-ncr','Delhi NCR','Universities across Delhi, Noida, Gurugram and nearby cities.'),
+        carousel('gujarat','Gujarat','Universities across Ahmedabad, Gandhinagar, Vadodara, Surat and beyond.'),
+        carousel('more','More university guides','Explore Dayananda Sagar University in Bengaluru and Apex University in Jaipur.')
+      ].join('');
       const hero=simpleColleges.slice(0,3).map((entry,index)=>{
         const item=originalById.get(entry.collegeId);
         const label={geu:'Graphic Era',upes:'UPES',uttaranchal:'Uttaranchal',dbs:'DBS Global'}[item.id] || item.name;
@@ -253,9 +266,14 @@ export async function build() {
     const areas=catalogues[college.route].departments.slice(0,6)
       .map(department=>'<article>'+escape(department.name)+'</article>').join('');
     const photo=images[entry.image]?.find(variant=>variant.w>=700)?.src || entry.image;
-    const values={COLLEGE_NAME:college.name,COLLEGE_ID:college.id,CITY:entry.city,SIMPLE_ROUTE:entry.route,CAMPUS_IMAGE:photo,CAMPUS_ALT:entry.presentation==='logo'?college.name+' logo':college.name+' campus and student life',PHOTO_CLASS:entry.presentation==='logo'?' simple-hero-photo-logo':'',AREA_CARDS:areas};
+    const regional=Boolean(entry.region);
+    const logo=entry.logo;
+    const media=entry.presentation==='text'
+      ?''
+      :'<figure class="simple-hero-photo'+(entry.presentation==='logo'?' simple-hero-photo-logo':'')+'"><img src="'+escape(photo)+'" alt="'+escape(entry.presentation==='logo'?college.name+' logo':'Image published by '+college.name)+'" width="700" height="450" decoding="async" loading="lazy">'+(entry.presentation==='photo'&&logo?'<img class="simple-photo-logo" src="'+escape(logo)+'" alt="'+escape(college.name)+' logo" decoding="async" loading="lazy">':'')+'<figcaption>'+(regional?entry.presentation==='logo'?'University logo':'University-published image':escape(college.name))+' <span>'+escape(entry.city)+'</span></figcaption></figure>';
+    const values={COLLEGE_NAME:college.name,COLLEGE_ID:college.id,CITY:entry.city,SIMPLE_ROUTE:entry.route,CAMPUS_IMAGE:photo||'',HERO_MEDIA:media,GUIDE_TYPE:regional?entry.kind+' guide':'Independent college guide',AREA_NAV:regional?'Admissions topics':'Study areas',AREA_ACTION:regional?'Explore admissions topics':'Explore study areas',AREA_HEADING:regional?'Admissions topics to explore':'Study areas to explore',AREA_DESCRIPTION:regional?'Ask the institution to confirm current programmes, eligibility, fees and deadlines before applying.':'These areas are a starting point. Programme names and availability can change by intake.',AREA_CARDS:areas};
     let html=simpleTemplate;
-    for(const [key,value] of Object.entries(values))html=html.replaceAll('{{'+key+'}}',key==='AREA_CARDS'?value:escape(value));
+    for(const [key,value] of Object.entries(values))html=html.replaceAll('{{'+key+'}}',['AREA_CARDS','HERO_MEDIA'].includes(key)?value:escape(value));
     await render(path.join(sourceDir,entry.route.slice(1),'index.html'),html);
   }
   await writeFile(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://'+config.domain+'/sitemap.xml\n');

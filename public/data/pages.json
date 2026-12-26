@@ -3331,5 +3331,1370 @@
         ]
       }
     ]
+  },
+  "/panjab-university-chandigarh": {
+    "id": "panjab-university-chandigarh",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/punjab-engineering-college-chandigarh": {
+    "id": "punjab-engineering-college-chandigarh",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/chandigarh-university-mohali": {
+    "id": "chandigarh-university-mohali",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/chitkara-university-punjab": {
+    "id": "chitkara-university-punjab",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/rayat-bahra-university": {
+    "id": "rayat-bahra-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/plaksha-university": {
+    "id": "plaksha-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/cgc-university-mohali": {
+    "id": "cgc-university-mohali",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/lamrin-tech-skills-university": {
+    "id": "lamrin-tech-skills-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/punjabi-university-patiala": {
+    "id": "punjabi-university-patiala",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/thapar-institute-patiala": {
+    "id": "thapar-institute-patiala",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/desh-bhagat-university": {
+    "id": "desh-bhagat-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/sri-guru-granth-sahib-world-university": {
+    "id": "sri-guru-granth-sahib-world-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/rimt-university": {
+    "id": "rimt-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/shoolini-university-solan": {
+    "id": "shoolini-university-solan",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/maharaja-agrasen-university-baddi": {
+    "id": "maharaja-agrasen-university-baddi",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/maya-devi-university-dehradun": {
+    "id": "maya-devi-university-dehradun",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/dit-university-dehradun": {
+    "id": "dit-university-dehradun",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/icfai-university-dehradun": {
+    "id": "icfai-university-dehradun",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/doon-university-dehradun": {
+    "id": "doon-university-dehradun",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/shri-guru-ram-rai-university": {
+    "id": "shri-guru-ram-rai-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/swami-rama-himalayan-university": {
+    "id": "swami-rama-himalayan-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/uttarakhand-technical-university": {
+    "id": "uttarakhand-technical-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/forest-research-institute-university": {
+    "id": "forest-research-institute-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/jigyasa-university-dehradun": {
+    "id": "jigyasa-university-dehradun",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/ras-bihari-bose-subharti-university": {
+    "id": "ras-bihari-bose-subharti-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/university-of-delhi": {
+    "id": "university-of-delhi",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/jawaharlal-nehru-university": {
+    "id": "jawaharlal-nehru-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/jamia-millia-islamia": {
+    "id": "jamia-millia-islamia",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/guru-gobind-singh-indraprastha-university": {
+    "id": "guru-gobind-singh-indraprastha-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/delhi-technological-university": {
+    "id": "delhi-technological-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/netaji-subhas-university-of-technology": {
+    "id": "netaji-subhas-university-of-technology",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/jamia-hamdard": {
+    "id": "jamia-hamdard",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/sharda-university-greater-noida": {
+    "id": "sharda-university-greater-noida",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/galgotias-university-greater-noida": {
+    "id": "galgotias-university-greater-noida",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/bennett-university-greater-noida": {
+    "id": "bennett-university-greater-noida",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/shiv-nadar-university-greater-noida": {
+    "id": "shiv-nadar-university-greater-noida",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/gautam-buddha-university": {
+    "id": "gautam-buddha-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/ashoka-university-sonipat": {
+    "id": "ashoka-university-sonipat",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/op-jindal-global-university": {
+    "id": "op-jindal-global-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/kr-mangalam-university": {
+    "id": "kr-mangalam-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/gd-goenka-university": {
+    "id": "gd-goenka-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/manav-rachna-university": {
+    "id": "manav-rachna-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/bml-munjal-university": {
+    "id": "bml-munjal-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/gujarat-university-ahmedabad": {
+    "id": "gujarat-university-ahmedabad",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/gujarat-technological-university": {
+    "id": "gujarat-technological-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/nirma-university-ahmedabad": {
+    "id": "nirma-university-ahmedabad",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/ahmedabad-university": {
+    "id": "ahmedabad-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/cept-university-ahmedabad": {
+    "id": "cept-university-ahmedabad",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/anant-national-university": {
+    "id": "anant-national-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/pandit-deendayal-energy-university": {
+    "id": "pandit-deendayal-energy-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/parul-university-vadodara": {
+    "id": "parul-university-vadodara",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/maharaja-sayajirao-university-of-baroda": {
+    "id": "maharaja-sayajirao-university-of-baroda",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/veer-narmad-south-gujarat-university": {
+    "id": "veer-narmad-south-gujarat-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/ganpat-university-mehsana": {
+    "id": "ganpat-university-mehsana",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/marwadi-university-rajkot": {
+    "id": "marwadi-university-rajkot",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/pp-savani-university-surat": {
+    "id": "pp-savani-university-surat",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/adani-university-ahmedabad": {
+    "id": "adani-university-ahmedabad",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/dhirubhai-ambani-university": {
+    "id": "dhirubhai-ambani-university",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/charotar-university-of-science-and-technology": {
+    "id": "charotar-university-of-science-and-technology",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/navrachana-university-vadodara": {
+    "id": "navrachana-university-vadodara",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/gujarat-vidyapith": {
+    "id": "gujarat-vidyapith",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/sardar-patel-university-anand": {
+    "id": "sardar-patel-university-anand",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/saurashtra-university-rajkot": {
+    "id": "saurashtra-university-rajkot",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/central-university-of-gujarat": {
+    "id": "central-university-of-gujarat",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
+  },
+  "/auro-university-surat": {
+    "id": "auro-university-surat",
+    "departments": [
+      {
+        "name": "Choosing a programme",
+        "courses": [
+          "Undergraduate options to confirm",
+          "Postgraduate options to confirm",
+          "Research options to confirm"
+        ]
+      },
+      {
+        "name": "Admissions and costs",
+        "courses": [
+          "Eligibility and entrance requirements",
+          "Fees and scholarships",
+          "Application dates and next steps"
+        ]
+      }
+    ]
   }
 }

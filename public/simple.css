@@ -32,8 +32,11 @@
 .simple-hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .simple-hero-photo-logo{background:#edf2f6}
 .simple-hero-photo-logo img{padding:22px 40px 54px;object-fit:contain}
+.simple-hero-photo .simple-photo-logo{position:absolute;top:12px;left:12px;width:126px;height:56px;padding:6px;border-radius:7px;background:#fff;box-shadow:0 4px 14px #10213b24;object-fit:contain}
 .simple-hero-photo figcaption{position:absolute;right:0;bottom:0;left:0;display:flex;justify-content:space-between;gap:10px;padding:30px 16px 12px;background:linear-gradient(transparent,#0a1d31ce);color:#fff;font-size:14px;font-weight:750}
 .simple-hero-photo figcaption span{font-size:12px;font-weight:600}
+.simple-photo-credit{grid-column:1;grid-row:3;margin:-10px 4px 0;color:#53687c;font-size:11px;line-height:1.4}
+.simple-photo-credit a{color:#17446c;text-decoration:underline}
 .simple-form{grid-column:2;grid-row:1/3;min-width:0;overflow:hidden;border-radius:17px;background:#fff;box-shadow:0 22px 50px #12334b24}
 .simple-form-head{padding:24px 25px;background:#173b5b;color:#fff}
 .simple-form-head>span{font-size:11px;font-weight:800;letter-spacing:.16em}
@@ -82,3 +85,4 @@
 @media(max-width:600px){.simple-header-inner{min-height:62px;padding:8px 16px;gap:8px}.simple-header .institution-type-logo{max-width:125px}.simple-header .brand-via{padding-left:7px}.simple-header .brand-logo{width:70px}.simple-header-cta{min-height:38px;padding:8px 10px;font-size:11px}.simple-identity{padding:8px 15px;font-size:10px}.simple-hero-inner{gap:21px;padding:31px 17px 45px}.simple-hero h1{margin:18px 0 13px;font-size:clamp(2.25rem,10vw,3.15rem)}.simple-hero-copy>p:not(.simple-eyebrow,.simple-hero-note){font-size:15px}.simple-hero-actions{margin-top:18px}.simple-hero-actions a:first-child{min-height:44px;font-size:14px}.simple-hero-actions a:last-child{font-size:13px}.simple-hero-note{margin-top:14px;font-size:11px}.simple-form-head{padding:20px}.simple-form form{padding:20px}.simple-form .initial-consent{font-size:11px}.simple-hero-photo{height:145px}.simple-section{padding:52px 19px}.simple-area-grid{grid-template-columns:1fr 1fr;gap:10px}.simple-area-grid article{min-height:80px;padding:14px;font-size:13px}.simple-bottom{padding:15px 18px 60px}.simple-bottom>div{padding:25px}.simple-footer{padding:35px 20px 95px}}
 @media(max-width:600px){.simple-header-inner>div{gap:6px}.simple-header .institution-type-logo{flex-basis:100px;max-width:100px}.simple-header .institution-type-logo strong{font-size:12px}.simple-header .institution-type-logo small{font-size:8px;letter-spacing:.02em}.simple-header .institution-type-logo-long strong{font-size:10px}.simple-header .brand-via{padding-left:6px;gap:3px;font-size:9px}.simple-header .brand-logo{width:57px}.simple-header .local-menu-button{flex:none;width:34px;height:34px}.simple-header-cta{gap:4px;padding:7px;font-size:10px}}
 @media(max-width:370px){.simple-header .brand-via>span:first-child{display:none}.simple-header .brand-logo{width:53px}.simple-header .institution-type-logo{flex-basis:88px;max-width:88px}.simple-header .institution-type-logo strong{font-size:11px}.simple-header .institution-type-logo-long strong{font-size:9px}}
+@media(max-width:600px){.simple-hero-photo .simple-photo-logo{top:8px;left:8px;width:88px;height:40px;padding:4px}}

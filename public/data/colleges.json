@@ -143,5 +143,330 @@
     "id": "lpu",
     "name": "Lovely Professional University",
     "route": "/lp/lovely-professional-university-phagwara"
+  },
+  {
+    "id": "panjab-university-chandigarh",
+    "name": "Panjab University",
+    "route": "/panjab-university-chandigarh"
+  },
+  {
+    "id": "punjab-engineering-college-chandigarh",
+    "name": "Punjab Engineering College",
+    "route": "/punjab-engineering-college-chandigarh"
+  },
+  {
+    "id": "chandigarh-university-mohali",
+    "name": "Chandigarh University",
+    "route": "/chandigarh-university-mohali"
+  },
+  {
+    "id": "chitkara-university-punjab",
+    "name": "Chitkara University",
+    "route": "/chitkara-university-punjab"
+  },
+  {
+    "id": "rayat-bahra-university",
+    "name": "Rayat Bahra University",
+    "route": "/rayat-bahra-university"
+  },
+  {
+    "id": "plaksha-university",
+    "name": "Plaksha University",
+    "route": "/plaksha-university"
+  },
+  {
+    "id": "cgc-university-mohali",
+    "name": "CGC University Mohali",
+    "route": "/cgc-university-mohali"
+  },
+  {
+    "id": "lamrin-tech-skills-university",
+    "name": "Lamrin Tech Skills University",
+    "route": "/lamrin-tech-skills-university"
+  },
+  {
+    "id": "punjabi-university-patiala",
+    "name": "Punjabi University",
+    "route": "/punjabi-university-patiala"
+  },
+  {
+    "id": "thapar-institute-patiala",
+    "name": "Thapar Institute of Engineering and Technology",
+    "route": "/thapar-institute-patiala"
+  },
+  {
+    "id": "desh-bhagat-university",
+    "name": "Desh Bhagat University",
+    "route": "/desh-bhagat-university"
+  },
+  {
+    "id": "sri-guru-granth-sahib-world-university",
+    "name": "Sri Guru Granth Sahib World University",
+    "route": "/sri-guru-granth-sahib-world-university"
+  },
+  {
+    "id": "rimt-university",
+    "name": "RIMT University",
+    "route": "/rimt-university"
+  },
+  {
+    "id": "shoolini-university-solan",
+    "name": "Shoolini University",
+    "route": "/shoolini-university-solan"
+  },
+  {
+    "id": "maharaja-agrasen-university-baddi",
+    "name": "Maharaja Agrasen University",
+    "route": "/maharaja-agrasen-university-baddi"
+  },
+  {
+    "id": "maya-devi-university-dehradun",
+    "name": "Maya Devi University",
+    "route": "/maya-devi-university-dehradun"
+  },
+  {
+    "id": "dit-university-dehradun",
+    "name": "DIT University",
+    "route": "/dit-university-dehradun"
+  },
+  {
+    "id": "icfai-university-dehradun",
+    "name": "ICFAI University Dehradun",
+    "route": "/icfai-university-dehradun"
+  },
+  {
+    "id": "doon-university-dehradun",
+    "name": "Doon University",
+    "route": "/doon-university-dehradun"
+  },
+  {
+    "id": "shri-guru-ram-rai-university",
+    "name": "Shri Guru Ram Rai University",
+    "route": "/shri-guru-ram-rai-university"
+  },
+  {
+    "id": "swami-rama-himalayan-university",
+    "name": "Swami Rama Himalayan University",
+    "route": "/swami-rama-himalayan-university"
+  },
+  {
+    "id": "uttarakhand-technical-university",
+    "name": "Veer Madho Singh Bhandari Uttarakhand Technical University",
+    "route": "/uttarakhand-technical-university"
+  },
+  {
+    "id": "forest-research-institute-university",
+    "name": "Forest Research Institute Deemed University",
+    "route": "/forest-research-institute-university"
+  },
+  {
+    "id": "jigyasa-university-dehradun",
+    "name": "Jigyasa University",
+    "route": "/jigyasa-university-dehradun"
+  },
+  {
+    "id": "ras-bihari-bose-subharti-university",
+    "name": "Ras Bihari Bose Subharti University",
+    "route": "/ras-bihari-bose-subharti-university"
+  },
+  {
+    "id": "university-of-delhi",
+    "name": "University of Delhi",
+    "route": "/university-of-delhi"
+  },
+  {
+    "id": "jawaharlal-nehru-university",
+    "name": "Jawaharlal Nehru University",
+    "route": "/jawaharlal-nehru-university"
+  },
+  {
+    "id": "jamia-millia-islamia",
+    "name": "Jamia Millia Islamia",
+    "route": "/jamia-millia-islamia"
+  },
+  {
+    "id": "guru-gobind-singh-indraprastha-university",
+    "name": "Guru Gobind Singh Indraprastha University",
+    "route": "/guru-gobind-singh-indraprastha-university"
+  },
+  {
+    "id": "delhi-technological-university",
+    "name": "Delhi Technological University",
+    "route": "/delhi-technological-university"
+  },
+  {
+    "id": "netaji-subhas-university-of-technology",
+    "name": "Netaji Subhas University of Technology",
+    "route": "/netaji-subhas-university-of-technology"
+  },
+  {
+    "id": "jamia-hamdard",
+    "name": "Jamia Hamdard",
+    "route": "/jamia-hamdard"
+  },
+  {
+    "id": "sharda-university-greater-noida",
+    "name": "Sharda University",
+    "route": "/sharda-university-greater-noida"
+  },
+  {
+    "id": "galgotias-university-greater-noida",
+    "name": "Galgotias University",
+    "route": "/galgotias-university-greater-noida"
+  },
+  {
+    "id": "bennett-university-greater-noida",
+    "name": "Bennett University",
+    "route": "/bennett-university-greater-noida"
+  },
+  {
+    "id": "shiv-nadar-university-greater-noida",
+    "name": "Shiv Nadar University",
+    "route": "/shiv-nadar-university-greater-noida"
+  },
+  {
+    "id": "gautam-buddha-university",
+    "name": "Gautam Buddha University",
+    "route": "/gautam-buddha-university"
+  },
+  {
+    "id": "ashoka-university-sonipat",
+    "name": "Ashoka University",
+    "route": "/ashoka-university-sonipat"
+  },
+  {
+    "id": "op-jindal-global-university",
+    "name": "O.P. Jindal Global University",
+    "route": "/op-jindal-global-university"
+  },
+  {
+    "id": "kr-mangalam-university",
+    "name": "K.R. Mangalam University",
+    "route": "/kr-mangalam-university"
+  },
+  {
+    "id": "gd-goenka-university",
+    "name": "GD Goenka University",
+    "route": "/gd-goenka-university"
+  },
+  {
+    "id": "manav-rachna-university",
+    "name": "Manav Rachna University",
+    "route": "/manav-rachna-university"
+  },
+  {
+    "id": "bml-munjal-university",
+    "name": "BML Munjal University",
+    "route": "/bml-munjal-university"
+  },
+  {
+    "id": "gujarat-university-ahmedabad",
+    "name": "Gujarat University",
+    "route": "/gujarat-university-ahmedabad"
+  },
+  {
+    "id": "gujarat-technological-university",
+    "name": "Gujarat Technological University",
+    "route": "/gujarat-technological-university"
+  },
+  {
+    "id": "nirma-university-ahmedabad",
+    "name": "Nirma University",
+    "route": "/nirma-university-ahmedabad"
+  },
+  {
+    "id": "ahmedabad-university",
+    "name": "Ahmedabad University",
+    "route": "/ahmedabad-university"
+  },
+  {
+    "id": "cept-university-ahmedabad",
+    "name": "CEPT University",
+    "route": "/cept-university-ahmedabad"
+  },
+  {
+    "id": "anant-national-university",
+    "name": "Anant National University",
+    "route": "/anant-national-university"
+  },
+  {
+    "id": "pandit-deendayal-energy-university",
+    "name": "Pandit Deendayal Energy University",
+    "route": "/pandit-deendayal-energy-university"
+  },
+  {
+    "id": "parul-university-vadodara",
+    "name": "Parul University",
+    "route": "/parul-university-vadodara"
+  },
+  {
+    "id": "maharaja-sayajirao-university-of-baroda",
+    "name": "Maharaja Sayajirao University of Baroda",
+    "route": "/maharaja-sayajirao-university-of-baroda"
+  },
+  {
+    "id": "veer-narmad-south-gujarat-university",
+    "name": "Veer Narmad South Gujarat University",
+    "route": "/veer-narmad-south-gujarat-university"
+  },
+  {
+    "id": "ganpat-university-mehsana",
+    "name": "Ganpat University",
+    "route": "/ganpat-university-mehsana"
+  },
+  {
+    "id": "marwadi-university-rajkot",
+    "name": "Marwadi University",
+    "route": "/marwadi-university-rajkot"
+  },
+  {
+    "id": "pp-savani-university-surat",
+    "name": "P.P. Savani University",
+    "route": "/pp-savani-university-surat"
+  },
+  {
+    "id": "adani-university-ahmedabad",
+    "name": "Adani University",
+    "route": "/adani-university-ahmedabad"
+  },
+  {
+    "id": "dhirubhai-ambani-university",
+    "name": "Dhirubhai Ambani University",
+    "route": "/dhirubhai-ambani-university"
+  },
+  {
+    "id": "charotar-university-of-science-and-technology",
+    "name": "Charotar University of Science and Technology",
+    "route": "/charotar-university-of-science-and-technology"
+  },
+  {
+    "id": "navrachana-university-vadodara",
+    "name": "Navrachana University",
+    "route": "/navrachana-university-vadodara"
+  },
+  {
+    "id": "gujarat-vidyapith",
+    "name": "Gujarat Vidyapith",
+    "route": "/gujarat-vidyapith"
+  },
+  {
+    "id": "sardar-patel-university-anand",
+    "name": "Sardar Patel University",
+    "route": "/sardar-patel-university-anand"
+  },
+  {
+    "id": "saurashtra-university-rajkot",
+    "name": "Saurashtra University",
+    "route": "/saurashtra-university-rajkot"
+  },
+  {
+    "id": "central-university-of-gujarat",
+    "name": "Central University of Gujarat",
+    "route": "/central-university-of-gujarat"
+  },
+  {
+    "id": "auro-university-surat",
+    "name": "AURO University",
+    "route": "/auro-university-surat"
   }
 ]

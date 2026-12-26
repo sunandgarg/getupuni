@@ -24,7 +24,7 @@
           <img alt="{{COLLEGE_NAME}}" src="{{CAMPUS_IMAGE}}" width="120" height="52">
           <a class="brand-via" href="/" aria-label="Via {{BRAND}}, home"><span>via</span><span class="brand-logo brand-logo-small"><img src="{{LOGO}}" alt="{{BRAND}}" width="1536" height="1024"></span></a>
         </div>
-        <nav aria-label="Page sections"><a href="#about">Overview</a><a href="#areas">Study areas</a><a href="#faq">FAQ</a></nav>
+        <nav aria-label="Page sections"><a href="#about">Overview</a><a href="#areas">{{AREA_NAV}}</a><a href="#faq">FAQ</a></nav>
         <a class="simple-header-cta" href="#apply">Enquire now <span aria-hidden="true">→</span></a>
       </div>
     </header>
@@ -33,10 +33,10 @@
       <section class="simple-hero" aria-labelledby="simple-title">
         <div class="simple-hero-inner">
           <div class="simple-hero-copy">
-            <p class="simple-eyebrow">{{CITY}} <span aria-hidden="true">/</span> Independent college guide</p>
+            <p class="simple-eyebrow">{{CITY}} <span aria-hidden="true">/</span> {{GUIDE_TYPE}}</p>
             <h1 id="simple-title">{{COLLEGE_NAME}}</h1>
             <p>Explore your study options and get help planning your next step. Ask about courses, eligibility and the application process.</p>
-            <div class="simple-hero-actions"><a href="#apply">Get admission guidance <span aria-hidden="true">→</span></a><a href="#areas">Explore study areas <span aria-hidden="true">↓</span></a></div>
+            <div class="simple-hero-actions"><a href="#apply">Get admission guidance <span aria-hidden="true">→</span></a><a href="#areas">{{AREA_ACTION}} <span aria-hidden="true">↓</span></a></div>
             <p class="simple-hero-note">An enquiry is a request for guidance. It does not apply to the university or reserve a seat.</p>
           </div>
           <div class="simple-form" id="apply">
@@ -52,11 +52,11 @@
               </div>
             </form>
           </div>
-          <figure class="simple-hero-photo{{PHOTO_CLASS}}"><img src="{{CAMPUS_IMAGE}}" alt="{{CAMPUS_ALT}}" width="700" height="450" decoding="async" loading="lazy"><figcaption>{{COLLEGE_NAME}} <span>{{CITY}}</span></figcaption></figure>
+          {{HERO_MEDIA}}
         </div>
       </section>
       <section class="simple-section" id="about"><div class="simple-section-inner"><p class="simple-section-label">Get to know your options</p><h2>About {{COLLEGE_NAME}}</h2><p>{{COLLEGE_NAME}} is listed as a study option in {{CITY}}. Use this guide to explore possible programme areas and prepare questions for an admissions conversation. Check current eligibility, fees, intake dates and campus details with the institution before you apply.</p></div></section>
-      <section class="simple-section simple-section-alt" id="areas"><div class="simple-section-inner"><p class="simple-section-label">Explore courses</p><h2>Study areas to explore</h2><p>These areas are a starting point. Programme names and availability can change by intake.</p><div class="simple-area-grid">{{AREA_CARDS}}</div><a class="simple-section-cta" href="#apply">Ask about courses <span aria-hidden="true">→</span></a></div></section>
+      <section class="simple-section simple-section-alt" id="areas"><div class="simple-section-inner"><p class="simple-section-label">Explore courses</p><h2>{{AREA_HEADING}}</h2><p>{{AREA_DESCRIPTION}}</p><div class="simple-area-grid">{{AREA_CARDS}}</div><a class="simple-section-cta" href="#apply">Ask about courses <span aria-hidden="true">→</span></a></div></section>
       <section class="simple-section" id="faq"><div class="simple-section-inner"><p class="simple-section-label">Good questions to ask</p><h2>Before you apply</h2><div class="simple-faq"><details><summary>How do I know which course suits me?</summary><p>Compare the course content, entry requirements, location and costs. Tell us what you want to study and we can help you make a shortlist.</p></details><details><summary>Are fees and application dates confirmed here?</summary><p>No. Fees, deadlines and admission rules can change. Confirm them with the institution's official admissions team before paying or submitting an application.</p></details><details><summary>Does an enquiry reserve a seat?</summary><p>No. An enquiry only asks GetUpUni for independent guidance. Applications and seat offers are handled through the institution's official process.</p></details></div></div></section>
       <section class="simple-bottom"><div><p>Ready to explore?</p><h2>Ask about {{COLLEGE_NAME}}</h2><a href="#apply">Get admission guidance <span aria-hidden="true">→</span></a></div></section>
     </main>

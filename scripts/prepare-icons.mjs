@@ -3,6 +3,7 @@ import sharp from 'sharp';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
@@ -95,11 +96,33 @@ async function shareCard(title,masthead,reversed) {
   return png(sharp(svg(1200,630,base)).composite(layers));
 }
 const cache=new Map();
+function guideArtwork(college) {
+  // A neutral directory monogram, never an invented institutional seal.
+  const initials=college.name.split(/\s+/).filter(word=>!['of','and','the','for'].includes(word.toLowerCase())).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+  const digest=createHash('sha256').update(college.id).digest();
+  const colour='#'+[0,1,2].map(index=>(32+digest[index]%96).toString(16).padStart(2,'0')).join('');
+  const emblem=svg(512,512,rect(0,0,512,512,colour,76)+'<rect x="31" y="31" width="450" height="450" rx="58" fill="none" stroke="#ffffff" stroke-opacity=".36" stroke-width="4"/>'+label(256,322,initials,188,white,800,'middle'));
+  const lines=wrap(college.name.toUpperCase(),24).slice(0,3);
+  const full=svg(620,180,rect(0,0,620,180,white)+rect(0,8,12,164,colour,6)+lines.map((line,i)=>label(35,62+i*45,line,36,colour,750)).join(''));
+  return {full,emblem,bg:white,reversed:false};
+}
 async function institution(id){
   const family=id.startsWith('amity-')?'amity':id;
   if(!cache.has(family)){
     const spec=art.institutions[family];
-    if(!spec)throw new Error('Add the institution artwork for '+family);
+    if(!spec){
+      const college=colleges.find(item=>item.id===id);
+      if(!college)throw new Error('Unknown college for guide icon '+id);
+      if(id==='delhi-technological-university'){
+        // The official DTU asset could not be retrieved. Use our own brand mark
+        // and the university's name, never a fabricated university emblem.
+        const full=svg(620,180,rect(0,0,620,180,white)+label(22,75,'DELHI TECHNOLOGICAL',43,navy,750)+label(22,137,'UNIVERSITY',43,navy,750));
+        cache.set(family,{full,emblem:brandEmblem,bg:navy,reversed:false});
+        return cache.get(family);
+      }
+      cache.set(family,guideArtwork(college));
+      return cache.get(family);
+    }
     const full=await source(spec.asset||official[family].asset);
     cache.set(family,{full,emblem:await crop(spec.emblem ? await source(spec.emblem) : full,spec.crop),bg:spec.background||white,reversed:!!spec.background&&spec.background!=='#fff000'});
   }

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "panjab-university-chandigarh",
+    "officialSite": "https://puchd.ac.in/",
+    "logoSource": "https://puchd.ac.in/asset/pu-logo.png",
+    "imageSource": "https://puchd.ac.in/photos/slide2.png"
+  },
+  {
+    "id": "punjab-engineering-college-chandigarh",
+    "officialSite": "https://pec.ac.in/",
+    "logoSource": "https://pec.ac.in/sites/default/files/pec_centenary_logo.jpg",
+    "imageSource": null
+  },
+  {
+    "id": "chandigarh-university-mohali",
+    "officialSite": "https://www.cuchd.in/",
+    "logoSource": "https://www.cuchd.in/home-assets/img/logo.png",
+    "imageSource": "https://www.cuchd.in/home-assets/img/multicultural-campus.webp"
+  },
+  {
+    "id": "chitkara-university-punjab",
+    "officialSite": "https://www.chitkara.edu.in",
+    "logoSource": "https://www.chitkara.edu.in/chitkara-university-logo.svg",
+    "imageSource": null
+  },
+  {
+    "id": "rayat-bahra-university",
+    "officialSite": "https://www.rayatbahrauniversity.edu.in",
+    "logoSource": "https://rbuchd.in/navbar/RBU_LOGO_png@4x.webp",
+    "imageSource": null
+  },
+  {
+    "id": "plaksha-university",
+    "officialSite": "https://plaksha.edu.in/#",
+    "logoSource": "https://resources.plaksha.edu.in/ixcache/media/globals/6/plaksha_logo_df8586bb4c14d18f77324f7452f392cd_1797489447.webp",
+    "imageSource": "https://resources.plaksha.edu.in/ixcache/media/home/homepage/115708/Banner-05_b4d32de2edd68d7354c2bc997fd72d27_1798205996.webp"
+  },
+  {
+    "id": "cgc-university-mohali",
+    "officialSite": "https://www.cgcuniversity.in/",
+    "logoSource": "https://www.cgcuniversity.in/frontend/images/common-images/cgcu-logo.webp",
+    "imageSource": null
+  },
+  {
+    "id": "lamrin-tech-skills-university",
+    "officialSite": "https://www.ltsu.ac.in/",
+    "logoSource": "https://www.ltsu.ac.in/assets/frontend/images/logo1.png",
+    "imageSource": "https://www.ltsu.ac.in/writable/uploads/banner/1785815372_23a7bb91956699abc160.jpg"
+  },
+  {
+    "id": "punjabi-university-patiala",
+    "officialSite": "https://punjabiuniversity.ac.in/",
+    "logoSource": "https://punjabiuniversity.ac.in/imagesNew/logoNew.avif",
+    "imageSource": null
+  },
+  {
+    "id": "thapar-institute-patiala",
+    "officialSite": "https://www.thapar.edu/",
+    "logoSource": "https://www.thapar.edu/images/logo.png",
+    "imageSource": "https://www.thapar.edu/files/banner/56/179188220856.jpg"
+  },
+  {
+    "id": "desh-bhagat-university",
+    "officialSite": "https://www.deshbhagatuniversity.in/",
+    "logoSource": "https://deshbhagatuniversity.in/wp-content/uploads/2024/12/logopng.png",
+    "imageSource": "https://deshbhagatuniversity.in/wp-content/uploads/2023/02/campus-01.jpg"
+  },
+  {
+    "id": "sri-guru-granth-sahib-world-university",
+    "officialSite": "https://www.sggswu.edu.in",
+    "logoSource": "https://www.sggswu.edu.in/img/logo.png",
+    "imageSource": "https://www.sggswu.edu.in/skleinbkdfb25dfdhh/21122025222615DJI_0108.JPG"
+  },
+  {
+    "id": "rimt-university",
+    "officialSite": "https://www.rimt.ac.in/",
+    "logoSource": "https://rimt.ac.in/wp-content/uploads/2024/01/RIMT-LOGO.jpg",
+    "imageSource": "https://rimt.ac.in/wp-content/uploads/2019/02/870x449-rimt-building.jpg"
+  },
+  {
+    "id": "shoolini-university-solan",
+    "officialSite": "https://shooliniuniversity.com/",
+    "logoSource": "https://shooliniuniversity.com/_next/image?url=%2Fassets%2Fimages%2Ff-logo.png&w=256&q=75",
+    "imageSource": null
+  },
+  {
+    "id": "maharaja-agrasen-university-baddi",
+    "officialSite": "https://www.mau.ac.in",
+    "logoSource": "https://www.mau.ac.in/images/logofOKN.jpg",
+    "imageSource": "https://mau.ac.in/Admin/uploads/10-04-2023-1681119871EFCAMPUS.png"
+  },
+  {
+    "id": "maya-devi-university-dehradun",
+    "officialSite": "https://maya.edu.in/",
+    "logoSource": "https://maya.edu.in/assets/uploads/logo/logo-2.png",
+    "imageSource": "https://maya.edu.in/assets/uploads/ix/campus-aerial.webp"
+  },
+  {
+    "id": "dit-university-dehradun",
+    "officialSite": "https://www.dituniversity.edu.in",
+    "logoSource": "https://www.dituniversity.edu.in/assets/frontend/images/dit-icons/dit-logo.svg",
+    "imageSource": "https://www.dituniversity.edu.in/uploads/home/banner_images/banner-desktop3.webp"
+  },
+  {
+    "id": "icfai-university-dehradun",
+    "officialSite": "https://www.iudehradun.edu.in/",
+    "logoSource": "https://www.iudehradun.edu.in/assets/img/Logo.svg",
+    "imageSource": "https://www.iudehradun.edu.in//assets/img/HomePage/campus-building.jpg"
+  },
+  {
+    "id": "doon-university-dehradun",
+    "officialSite": "https://doonuniversity.ac.in/",
+    "logoSource": "https://doonuniversity.ac.in/frontend/images/logo.png",
+    "imageSource": null
+  },
+  {
+    "id": "shri-guru-ram-rai-university",
+    "officialSite": "https://www.sgrru.ac.in/",
+    "logoSource": "https://www.sgrru.ac.in/assets/logo.png",
+    "imageSource": "https://www.sgrru.ac.in/Uploads/banner/34hbanner_homepage_2026_0001.jpg"
+  },
+  {
+    "id": "swami-rama-himalayan-university",
+    "officialSite": "https://www.srhu.edu.in/",
+    "logoSource": "https://srhu.edu.in/wp-content/uploads/2026/03/srhu-logo-sticky.webp",
+    "imageSource": "https://srhu.edu.in/wp-content/uploads/2026/06/1-A-Campus-with-the-World-Within-Reach.jpg.webp"
+  },
+  {
+    "id": "uttarakhand-technical-university",
+    "officialSite": "https://www.uktech.ac.in/",
+    "logoSource": "https://uktech.ac.in/images/logo.png",
+    "imageSource": null
+  },
+  {
+    "id": "forest-research-institute-university",
+    "officialSite": "https://fridu.edu.in/",
+    "logoSource": "https://fridu.edu.in/assets/images/fri-logo.png",
+    "imageSource": "https://fridu.edu.in/assets/images/slides/slider-img-4.jpg"
+  },
+  {
+    "id": "jigyasa-university-dehradun",
+    "officialSite": "https://www.jigyasauniversity.edu.in/",
+    "logoSource": "https://cms.jigyasauniversity.com/assets/img/JigyasaUniversityLogo.png",
+    "imageSource": "https://cdn.zeelearn.com/zeecms/AboutUs2.png"
+  },
+  {
+    "id": "ras-bihari-bose-subharti-university",
+    "officialSite": "https://rbbsu.edu.in/",
+    "logoSource": "https://rbbsu.edu.in/images/logo-dark.png",
+    "imageSource": "https://rbbsu.edu.in/images/bg/admission-students.jpg"
+  },
+  {
+    "id": "university-of-delhi",
+    "officialSite": "https://www.du.ac.in",
+    "logoSource": "https://www.du.ac.in/uploads/du/images/logo-du.png",
+    "imageSource": null
+  },
+  {
+    "id": "jawaharlal-nehru-university",
+    "officialSite": "https://www.jnu.ac.in",
+    "logoSource": "https://www.jnu.ac.in/sites/default/files/logo_0.png",
+    "imageSource": null
+  },
+  {
+    "id": "jamia-millia-islamia",
+    "officialSite": "https://jmi.ac.in/",
+    "logoSource": "https://jmi.ac.in/assets/images/logo/logo.svg",
+    "imageSource": null
+  },
+  {
+    "id": "guru-gobind-singh-indraprastha-university",
+    "officialSite": "https://www.ipu.ac.in",
+    "logoSource": "https://www.ipu.ac.in/style/head_foot_img/220px-usemGuru_Gobind_Singh_Indraprastha_University12.png",
+    "imageSource": "https://www.ipu.ac.in/banner/images/7.jpg"
+  },
+  {
+    "id": "delhi-technological-university",
+    "officialSite": "https://dtu.ac.in/",
+    "logoSource": null,
+    "imageSource": null
+  },
+  {
+    "id": "netaji-subhas-university-of-technology",
+    "officialSite": "https://www.nsut.ac.in",
+    "logoSource": "https://www.nsut.ac.in/sites/default/files/logo_nsut_0_0_0.png",
+    "imageSource": "https://www.nsut.ac.in/sites/default/files/2025-03/banner_1.jpg"
+  },
+  {
+    "id": "jamia-hamdard",
+    "officialSite": "https://www.jamiahamdard.edu",
+    "logoSource": "https://www.jamiahamdard.ac.in/assets/mainpage/assets/imgs/hamdardLogo-16.png",
+    "imageSource": "https://www.jamiahamdard.ac.in/uploads/vibrant-campus.png"
+  },
+  {
+    "id": "sharda-university-greater-noida",
+    "officialSite": "https://www.sharda.ac.in",
+    "logoSource": "https://d38r7aotvkcfqa.cloudfront.net/sharda-new-web/sharda.ac.in/attachments/site_logo/logo111.png",
+    "imageSource": "https://media.sharda.ac.in/sharda.ac.in/sharda-assets/imgs/virutal-tour_1200x628.jpg"
+  },
+  {
+    "id": "galgotias-university-greater-noida",
+    "officialSite": "https://www.galgotiasuniversity.edu.in",
+    "logoSource": "https://www.galgotiasuniversity.edu.in/public/uploads/media/6nEZgXfZAHbEKIvU1aAKQW4DT3BzKust4penCoJZ.png",
+    "imageSource": null
+  },
+  {
+    "id": "bennett-university-greater-noida",
+    "officialSite": "https://www.bennett.edu.in/",
+    "logoSource": "https://www.bennett.edu.in/wp-content/uploads/2018/05/cropped-favIcon-3-270x270.png",
+    "imageSource": "https://d2xwywryb7yxbo.cloudfront.net/s3bucket-images/slide1_ug_pg_2027_desktop.webp"
+  },
+  {
+    "id": "shiv-nadar-university-greater-noida",
+    "officialSite": "https://snu.edu.in/",
+    "logoSource": "https://snu.edu.in/site/templates/images/logo.svg",
+    "imageSource": "https://snu.edu.in/site/templates/images/landing-banner.jpg"
+  },
+  {
+    "id": "gautam-buddha-university",
+    "officialSite": "https://www.gbu.ac.in/",
+    "logoSource": "https://idp.gbu.ac.in/public/assets/images/logo.png",
+    "imageSource": "https://idp.gbu.ac.in/public/assets/images/slides/img1.jpg"
+  },
+  {
+    "id": "ashoka-university-sonipat",
+    "officialSite": "https://www.ashoka.edu.in/",
+    "logoSource": "https://www.ashoka.edu.in/wp-content/themes/ashoka/images/mobile-logo.webp",
+    "imageSource": null
+  },
+  {
+    "id": "op-jindal-global-university",
+    "officialSite": "https://jgu.edu.in/",
+    "logoSource": "https://jgu.edu.in/front/assets/img/blue-logo.webp",
+    "imageSource": null
+  },
+  {
+    "id": "kr-mangalam-university",
+    "officialSite": "https://www.krmangalam.edu.in/",
+    "logoSource": "https://www.krmangalam.edu.in/_next/image?url=%2Fkrmu%2FKRMU_LOGO.webp&w=1920&q=75",
+    "imageSource": "https://www.krmangalam.edu.in/campus/campusbg.webp"
+  },
+  {
+    "id": "gd-goenka-university",
+    "officialSite": "https://www.gdgoenkauniversity.com",
+    "logoSource": "https://www.gdgoenkauniversity.com/siteassets/images/gd-goenka-img/home-logo.svg",
+    "imageSource": "https://www.gdgoenkauniversity.com/uploads/home/banner_images/gdgu-campus-dsk-banner.webp"
+  },
+  {
+    "id": "manav-rachna-university",
+    "officialSite": "https://mru.edu.in/",
+    "logoSource": "https://mru.edu.in/wp-content/uploads/2020/10/cropped-index-270x270.png",
+    "imageSource": null
+  },
+  {
+    "id": "bml-munjal-university",
+    "officialSite": "https://www.bmu.edu.in/",
+    "logoSource": "https://www.bmu.edu.in/wp-content/themes/bmu-theme/assets/img/logo_1.png",
+    "imageSource": null
+  },
+  {
+    "id": "gujarat-university-ahmedabad",
+    "officialSite": "https://www.gujaratuniversity.ac.in/",
+    "logoSource": "https://www.gujaratuniversity.ac.in/images/logo.png",
+    "imageSource": null
+  },
+  {
+    "id": "gujarat-technological-university",
+    "officialSite": "https://gtu.ac.in/",
+    "logoSource": "https://gsms.gtu.ac.in/wp-content/uploads/2022/05/GTULogo-scaled.jpg",
+    "imageSource": null
+  },
+  {
+    "id": "nirma-university-ahmedabad",
+    "officialSite": "https://www.nirmauni.ac.in",
+    "logoSource": "https://nirmawebsite.s3.ap-south-1.amazonaws.com/wp-content/uploads/2022/06/216X92.png",
+    "imageSource": "https://nirmawebsite.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/07/mainpage_pic.jpg"
+  },
+  {
+    "id": "ahmedabad-university",
+    "officialSite": "https://www.ahduni.edu.in",
+    "logoSource": "https://s3.ahduni.edu.in/site/assets/files/1/default_logo_final_png.png",
+    "imageSource": null
+  },
+  {
+    "id": "cept-university-ahmedabad",
+    "officialSite": "https://cept.ac.in/",
+    "logoSource": "https://cept.ac.in/img/icons/logos/cept-logo.svg",
+    "imageSource": "https://cept.ac.in/images/x/images/Home-Page/522/DSC_2780_12a5a8451ce8de440a978f96a6fd4820_1783430628.jpg"
+  },
+  {
+    "id": "anant-national-university",
+    "officialSite": "https://www.anu.edu.in",
+    "logoSource": "https://www.anu.edu.in/img/anantu-logo.png",
+    "imageSource": "https://www.anu.edu.in/wp-content/uploads/2023/07/AnantU_banner-webp-1.webp"
+  },
+  {
+    "id": "pandit-deendayal-energy-university",
+    "officialSite": "https://pdeu.ac.in/",
+    "logoSource": "https://pdeu.ac.in/pdeu_new_logo.png",
+    "imageSource": "https://api.pdeu.ac.in/pdpu/images/65b7db9d3ffd1.jpeg"
+  },
+  {
+    "id": "parul-university-vadodara",
+    "officialSite": "https://www.paruluniversity.ac.in",
+    "logoSource": "https://www.paruluniversity.ac.in/wp-content/uploads/2026/09/Group-2.svg",
+    "imageSource": "https://www.paruluniversity.ac.in/wp-content/uploads/2026/10/pu-main-gate-png-scaled.webp"
+  },
+  {
+    "id": "maharaja-sayajirao-university-of-baroda",
+    "officialSite": "https://www.msubaroda.ac.in/",
+    "logoSource": "https://www.msubaroda.ac.in/asset/images/msulogo412.png",
+    "imageSource": "https://msubaroda.ac.in/asset/images/bg/banner4.jpeg"
+  },
+  {
+    "id": "veer-narmad-south-gujarat-university",
+    "officialSite": "https://www.vnsgu.ac.in",
+    "logoSource": "https://www.vnsgu.ac.in/assets2/img/second-logo.png",
+    "imageSource": "https://www.vnsgu.ac.in/file/13f6e92506001ebcc8728d08260cda89/Carousel_20260418054319.JPG"
+  },
+  {
+    "id": "ganpat-university-mehsana",
+    "officialSite": "https://www.ganpatuniversity.ac.in",
+    "logoSource": "https://www.ganpatuniversity.ac.in/images/front-end/logo_2020.png",
+    "imageSource": "https://www.ganpatuniversity.ac.in/images/front-end/campus_view_1680184200.jpg"
+  },
+  {
+    "id": "marwadi-university-rajkot",
+    "officialSite": "https://www.marwadiuniversity.ac.in/",
+    "logoSource": "https://www.marwadiuniversity.ac.in/wp-content/themes/marwadi-university/assets/img/mu-logo.svg",
+    "imageSource": null
+  },
+  {
+    "id": "pp-savani-university-surat",
+    "officialSite": "https://www.ppsu.ac.in",
+    "logoSource": "https://www.ppsu.ac.in/brand/ppsu-logo-lockup.webp",
+    "imageSource": "https://www.ppsu.ac.in/hero/campus-drone.jpg"
+  },
+  {
+    "id": "adani-university-ahmedabad",
+    "officialSite": "https://www.adaniuni.ac.in/",
+    "logoSource": "https://www.adaniuni.ac.in/wp-content/uploads/2024/10/New-logo-768x258.png",
+    "imageSource": null
+  },
+  {
+    "id": "dhirubhai-ambani-university",
+    "officialSite": "https://www.daiict.ac.in/",
+    "logoSource": "https://www.daiict.ac.in/themes/daiict/images/DAU_logo.jpg",
+    "imageSource": "https://www.daiict.ac.in/sites/default/files/styles/banner_image/public/banner-section-images/Aerial_View_01.jpg?itok=MjfG3MpH"
+  },
+  {
+    "id": "charotar-university-of-science-and-technology",
+    "officialSite": "https://www.charusat.ac.in",
+    "logoSource": "https://www.charusat.ac.in/Logo.png",
+    "imageSource": "https://www.charusat.ac.in/assets/images/home/DSC06172.webp"
+  },
+  {
+    "id": "navrachana-university-vadodara",
+    "officialSite": "https://www.nuv.ac.in/",
+    "logoSource": "https://nuv.ac.in/wp-content/uploads/new-logo.png",
+    "imageSource": "https://nuv.ac.in/wp-content/uploads/Website-Banner-building.jpg"
+  },
+  {
+    "id": "gujarat-vidyapith",
+    "officialSite": "https://gujaratvidyapith.org/",
+    "logoSource": "https://gujaratvidyapith.org/assets/images/gujarat-vidyapith-logo.png",
+    "imageSource": null
+  },
+  {
+    "id": "sardar-patel-university-anand",
+    "officialSite": "https://www.spuvvn.edu",
+    "logoSource": "https://www.spuvvn.edu/orbit-cdn/uploads/spulogo.png",
+    "imageSource": null
+  },
+  {
+    "id": "saurashtra-university-rajkot",
+    "officialSite": "https://www.saurashtrauniversity.edu",
+    "logoSource": "https://saurashtrauniversity.ac.in/img/logo.png",
+    "imageSource": "https://saurashtrauniversity.ac.in/img/slider/saurashtra-university-20231021133814-10.jpg"
+  },
+  {
+    "id": "central-university-of-gujarat",
+    "officialSite": "https://cug.ac.in/",
+    "logoSource": "https://cug.ac.in/images/logo/logo.webp",
+    "imageSource": "https://cug.ac.in/images/slider/slider26.webp"
+  },
+  {
+    "id": "auro-university-surat",
+    "officialSite": "https://www.aurouniversity.edu.in/",
+    "logoSource": "https://static.aurouniversity.edu.in/2026/01/AURO-University-FINAL-LOGO.png",
+    "imageSource": null
+  }
+]

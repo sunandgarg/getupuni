@@ -61,3 +61,23 @@ The following header images were retrieved from institutional sites.
 - [gniot masthead](https://www.gniotgroup.edu.in/img/gniot-logo-new-2026.webp?v=11)
 
 - LPU masthead and seal and the Phagwara campus panorama were supplied by the site operator. Programme references use the [university admissions site](https://www.lpu.in/).
+
+## Regional university directory
+
+The new public and private university guides use university-published logos and,
+when a suitable image was available, a photograph from that university's site.
+The source URL for each institution is recorded in
+[`src/region-media-sources.json`](src/region-media-sources.json). Optimized PNG
+logos and WebP images are stored under `public/assets/universities/`; smaller
+photo variants are in `public/assets/responsive/`. A guide without a suitable
+photograph shows its own institution's logo. The DTU guide uses its name and
+GetUpUni branding because the official logo source could not be retrieved.
+
+Institution names and locations were checked against the [UGC university
+directory](https://www.ugc.gov.in/universitydetails/university?type=0wBmFB1Rb4JGVzq9UP%2FiOg%3D%3D),
+the [UGC consolidated university list](https://www.ugc.gov.in/oldpdf/Consolidated%20list%20of%20All%20Universities.pdf),
+and, for newly established institutions, their published university notices.
+The new pages describe admissions topics rather than asserting that a particular
+programme or fee is currently available. The directory is a growing selection,
+not a claim to cover every university in those states. The stored originals
+were resized and encoded for web delivery; no campus imagery was invented.
