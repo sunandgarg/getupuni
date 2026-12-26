@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12305e">
+  <meta name="theme-color" content="#edf5fb">
   <meta name="format-detection" content="telephone=no">
   <meta name="application-name" content="{{BRAND}}">
   <meta name="description" content="Explore UPES courses and Dehradun campus life with independent 2027 admission guidance from GetUpUni.">
@@ -34,27 +34,32 @@
     .u27-header .local-menu a{color:#142647}
     .u27-identity{background:#eef2f7;border-bottom:1px solid #d9e0e9;color:#44536a;font-size:12px;text-align:center;padding:8px 16px}
     .u27-identity a{color:#182f55;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-    .u27-hero{background:#edf2f7;color:#fff}
-    .u27-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px;align-items:stretch;padding-block:34px}
-    .u27-hero-copy{position:relative;display:flex;align-items:flex-end;min-height:505px;overflow:hidden;border-radius:20px;background:#12305e;isolation:isolate}
-    .u27-hero-copy::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b2045e8 0%,#0b2045ba 46%,#0b204550 100%),linear-gradient(0deg,#0b2045bd,transparent 58%);pointer-events:none}
-    .u27-hero-intro{position:relative;max-width:670px;padding:38px}
-    .u27-eyebrow{display:inline-flex;align-items:center;margin:0;padding:7px 11px;border-radius:5px;background:#e51b69;color:#fff;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-    .u27-fullname{margin:17px 0 0;color:#c9e4fa;font-size:11px;font-weight:780;letter-spacing:.12em;text-transform:uppercase}
-    .u27-hero h1{max-width:650px;margin:11px 0 0;font-size:clamp(46px,5.4vw,74px);font-weight:850;line-height:1.01;letter-spacing:-.06em}
-    .u27-hero h1 span{color:#9bddf6}
-    .u27-hero-lede{max-width:530px;margin:16px 0 0;color:#edf6ff;font-size:clamp(16px,1.5vw,18px);line-height:1.5}
-    .u27-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:17px;margin-top:23px}
-    .u27-hero-links a{color:#fff;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
-    .u27-hero-links a:first-child{display:inline-flex;align-items:center;min-height:45px;padding:0 17px;border-radius:8px;background:#e51b69;text-decoration:none}
-    .u27-hero-links a:first-child:hover{background:#c91359}
+    .u27-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#f8fbfe 0%,#e8f3fb 58%,#dcecf8 100%);color:#152d58}
+    .u27-hero::after{content:"";position:absolute;right:-160px;bottom:-230px;width:850px;height:850px;border:1px solid #1573a41a;border-radius:50%;box-shadow:0 0 0 110px #1573a40c,0 0 0 230px #1573a407;pointer-events:none}
+    .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:52px;align-items:center;padding-block:56px}
+    .u27-hero-intro{max-width:710px}
+    .u27-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0;padding:7px 12px;border-radius:100px;background:#f8d6e6;color:#ac1552;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+    .u27-fullname{margin:21px 0 0;color:#516984;font-size:12px;font-weight:780;letter-spacing:.12em;text-transform:uppercase}
+    .u27-hero h1{max-width:680px;margin:12px 0 0;font-size:clamp(45px,5.2vw,72px);font-weight:850;line-height:1.02;letter-spacing:-.06em}
+    .u27-hero h1 span{color:#e51b69}
+    .u27-hero-lede{max-width:615px;margin:18px 0 0;color:#435a77;font-size:clamp(16px,1.6vw,19px);line-height:1.55}
+    .u27-study-areas{margin-top:22px}
+    .u27-study-areas>strong{display:block;color:#263d5e;font-size:11px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}
+    .u27-study-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+    .u27-study-list a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #bed4e6;border-radius:8px;background:#fff;color:#1c3c68;font-size:12px;font-weight:750;text-decoration:none}
+    .u27-study-list a:hover,.u27-study-list a:focus-visible{border-color:#e51b69;color:#c31359}
     .u27-button{min-height:48px;padding:0 21px;border-radius:11px;font-size:14px}
     .u27-button-pink{background:#e51b69;color:#fff}
     .u27-button-outline{border:1px solid #91a9cc;background:#fff0;color:#fff}
-    .u27-hero-photo{position:absolute;inset:0;z-index:-2;margin:0}
-    .u27-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-    .u27-hero-photo figcaption{position:absolute;right:16px;top:16px;padding:6px 9px;background:#0b2045d9;border:1px solid #ffffff3b;border-radius:6px;color:#fff;font-size:11px;font-weight:750}
-    .u27-form-card{overflow:hidden;align-self:center;border:1px solid #dce4ee;border-top:5px solid #e51b69;border-radius:16px;background:#fff;color:#17243b;box-shadow:0 14px 34px #1a406522}
+    .u27-hero-feature{display:grid;grid-template-columns:minmax(0,2fr) minmax(160px,.55fr);overflow:hidden;margin-top:24px;border:1px solid #d5e4ef;border-radius:17px;background:#fff;box-shadow:0 12px 30px #1a40651a}
+    .u27-hero-photo{position:relative;overflow:hidden;margin:0;background:#203965}
+    .u27-hero-photo img{display:block;width:100%;height:210px;object-fit:cover;object-position:center}
+    .u27-hero-photo figcaption{position:absolute;left:12px;bottom:12px;padding:6px 9px;background:#071b40d9;border:1px solid #ffffff3b;border-radius:7px;color:#fff;font-size:11px;font-weight:750}
+    .u27-feature-note{display:flex;flex-direction:column;justify-content:center;padding:18px;color:#18355e}
+    .u27-feature-note small{color:#c31359;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+    .u27-feature-note strong{margin-top:8px;font-size:19px;line-height:1.15;letter-spacing:-.04em}
+    .u27-feature-note a{margin-top:15px;color:#0b4685;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    .u27-form-card{overflow:hidden;border:1px solid #dce4ee;border-top:5px solid #e51b69;border-radius:19px;background:#fff;color:#17243b;box-shadow:0 22px 48px #1a40652b}
     .u27-form-top{padding:21px 24px 5px;background:#fff;color:#142647}
     .u27-form-top small{display:block;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#c31359}
     .u27-form-top h2{margin:7px 0 5px;font-size:27px;line-height:1.13;font-weight:850;letter-spacing:-.035em}
@@ -80,9 +85,11 @@
     .u27-about-copy p:not(.u27-section-kicker){color:#536177;line-height:1.75}
     .u27-about-copy ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:25px 0 27px;padding:0}
     .u27-about-copy li{padding:13px 15px;border:1px solid #dce4ee;border-radius:11px;background:#fff;color:#1d355c;font-size:13px;font-weight:750}
-    .u27-about-art{position:relative;margin:0}
-    .u27-about-art img{display:block;width:100%;height:355px;object-fit:cover;border-radius:22px}
-    .u27-about-art figcaption{position:absolute;right:14px;bottom:14px;padding:8px 12px;background:#fff;color:#22395d;border-radius:8px;font-size:11px;font-weight:750}
+    .u27-about-art{overflow:hidden;margin:0;border:1px solid #dce4ee;border-radius:22px;background:#fff;box-shadow:0 14px 32px #162d4e12}
+    .u27-about-art .u27-about-photo{overflow:hidden;aspect-ratio:2.55}
+    .u27-about-art .u27-about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+    .u27-about-art figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:82px;padding:14px 18px;color:#22395d;font-size:12px;font-weight:750}
+    .u27-about-art figcaption img{display:block;width:112px;height:auto}
     .u27-programs{background:#eaf0f7}
     .u27-program-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:28px;margin-top:28px}
     .u27-tabs{display:flex;flex-direction:column;gap:8px}
@@ -140,17 +147,17 @@
       .u27-header-cta{min-height:38px;padding:0 10px;font-size:12px}
       .u27-header .local-menu-button{width:36px;height:36px}
       .u27-identity{font-size:11px;line-height:1.4}
-      .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-block:16px 30px}
-      .u27-hero-copy{min-height:386px;border-radius:14px}
-      .u27-hero-copy::after{background:linear-gradient(0deg,#0b2045ed 0%,#0b2045c9 54%,#0b204538 100%)}
-      .u27-hero-intro{padding:21px}
-      .u27-fullname{margin-top:11px;font-size:9px}
-      .u27-hero h1{margin-top:8px;font-size:39px}
-      .u27-hero-lede{margin-top:10px;font-size:14px;line-height:1.45}
-      .u27-hero-links{gap:13px;margin-top:16px}
-      .u27-hero-links a{font-size:12px}
-      .u27-hero-links a:first-child{min-height:41px;padding:0 12px}
-      .u27-hero-photo figcaption{right:9px;top:9px;padding:4px 6px;font-size:9px}
+      .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-block:24px 34px}
+      .u27-fullname{margin-top:14px;font-size:10px}
+      .u27-hero h1{margin-top:9px;font-size:40px}
+      .u27-hero-lede{margin-top:12px;font-size:14px;line-height:1.5}
+      .u27-hero-feature{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-top:18px;border-radius:13px}
+      .u27-hero-photo img{height:116px}
+      .u27-hero-photo figcaption{left:7px;bottom:7px;padding:4px 6px;font-size:9px}
+      .u27-feature-note{padding:11px}
+      .u27-feature-note small{font-size:9px}
+      .u27-feature-note strong{margin-top:5px;font-size:17px}
+      .u27-feature-note a{margin-top:7px;font-size:11px}
       .u27-form-card{border-radius:14px}
       .u27-form-top{padding:15px 18px 2px}
       .u27-form-top h2{font-size:21px}
@@ -158,7 +165,7 @@
       .u27-section{padding:48px 0}
       .u27-about-grid,.u27-campus-grid{grid-template-columns:1fr;gap:21px}
       .u27-about-copy ul{margin:20px 0}
-      .u27-about-art img{height:220px}
+      .u27-about-art figcaption{min-height:74px}
       .u27-program-layout{display:block;margin-top:21px}
       .u27-tabs{flex-direction:row;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:14px}
       .u27-tab{flex:none;max-width:205px;scroll-snap-align:start}
@@ -197,19 +204,25 @@
     <section class="u27-hero" aria-labelledby="u27-title">
       <div class="u27-shell u27-hero-inner">
         <div class="u27-hero-copy">
-          <figure class="u27-hero-photo">
-            <picture>
-              <source media="(min-width: 720px)" srcset="/assets/responsive/a108f43757-campus1-1200-75935a7f.webp">
-              <img src="/assets/responsive/a108f43757-campus1-700-75935a7f.webp" width="1200" height="500" alt="Students at the UPES campus" fetchpriority="high" decoding="async">
-            </picture>
-            <figcaption>UPES campus, Dehradun</figcaption>
-          </figure>
           <div class="u27-hero-intro">
-            <p class="u27-eyebrow">Independent admissions guide · 2027</p>
+            <p class="u27-eyebrow">GetUpUni guide · 2027 admissions</p>
             <p class="u27-fullname">University of Petroleum and Energy Studies · Dehradun</p>
-            <h1 id="u27-title">Explore UPES <span>on your terms.</span></h1>
-            <p class="u27-hero-lede">Compare courses, fees and scholarships with independent guidance from GetUpUni.</p>
-            <div class="u27-hero-links"><a href="#apply">Enquire now →</a><a href="#programs">Browse programmes</a></div>
+            <h1 id="u27-title">Considering UPES? <span>Find your direction.</span></h1>
+            <p class="u27-hero-lede">Explore courses, compare fees and scholarships, and get clear guidance on your next step.</p>
+            <div class="u27-study-areas" aria-label="Explore UPES study areas">
+              <strong>Study areas</strong>
+              <div class="u27-study-list"><a href="#programs">Engineering</a><a href="#programs">Computer Science</a><a href="#programs">Business</a><a href="#programs">Design</a><a href="#programs">Law</a><a href="#programs">See all →</a></div>
+            </div>
+          </div>
+          <div class="u27-hero-feature">
+            <figure class="u27-hero-photo">
+              <picture>
+                <source media="(min-width: 720px)" srcset="/assets/responsive/a108f43757-campus1-1200-75935a7f.webp">
+                <img src="/assets/responsive/a108f43757-campus1-700-75935a7f.webp" width="1200" height="500" alt="Students at the UPES campus" fetchpriority="high" decoding="async">
+              </picture>
+              <figcaption>UPES campus, Dehradun</figcaption>
+            </figure>
+            <div class="u27-feature-note"><small>Campus life</small><strong>Study in Dehradun.</strong><a href="#campus">See the campus →</a></div>
           </div>
         </div>
         <div class="u27-form-card" id="apply">
@@ -237,8 +250,8 @@
         <a class="u27-button u27-button-pink" href="#apply">Ask about UPES <span aria-hidden="true">→</span></a>
       </div>
       <figure class="u27-about-art">
-        <img src="/assets/responsive/6c73daa11c-bg-upes-700-c5e55a55.webp" srcset="/assets/responsive/6c73daa11c-bg-upes-700-c5e55a55.webp 700w, /assets/responsive/6c73daa11c-bg-upes-1200-c5e55a55.webp 1200w" sizes="(max-width: 719px) 92vw, 580px" width="700" height="394" loading="lazy" decoding="async" alt="UPES campus building in Dehradun">
-        <figcaption>UPES campus</figcaption>
+        <div class="u27-about-photo"><img src="/assets/responsive/6c73daa11c-bg-upes-700-c5e55a55.webp" srcset="/assets/responsive/6c73daa11c-bg-upes-700-c5e55a55.webp 700w, /assets/responsive/6c73daa11c-bg-upes-1200-c5e55a55.webp 1200w" sizes="(max-width: 719px) 92vw, 580px" width="700" height="394" loading="lazy" decoding="async" alt="UPES campus building in Dehradun"></div>
+        <figcaption><img src="/assets/upes-official.svg" alt="UPES" width="175" height="55"><span>Dehradun campus</span></figcaption>
       </figure>
     </div></section>
     <section class="u27-section u27-programs" id="programs"><div class="u27-shell">
