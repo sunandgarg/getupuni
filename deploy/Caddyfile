@@ -98,6 +98,10 @@ getupuni.in, www.getupuni.in {
     map {path} {site_object} {
         /about /about/index.html
         /about/ /about/index.html
+        /adani-university-ahmedabad /adani-university-ahmedabad/index.html
+        /adani-university-ahmedabad/ /adani-university-ahmedabad/index.html
+        /ahmedabad-university /ahmedabad-university/index.html
+        /ahmedabad-university/ /ahmedabad-university/index.html
         /amity-university /amity-university/index.html
         /amity-university/ /amity-university/index.html
         /amity-university-bengaluru /amity-university-bengaluru/index.html
@@ -126,27 +130,91 @@ getupuni.in, www.getupuni.in {
         /amity-university-raipur/ /amity-university-raipur/index.html
         /amity-university-ranchi /amity-university-ranchi/index.html
         /amity-university-ranchi/ /amity-university-ranchi/index.html
+        /anant-national-university /anant-national-university/index.html
+        /anant-national-university/ /anant-national-university/index.html
         /apex-university-jaipur /apex-university-jaipur/index.html
         /apex-university-jaipur/ /apex-university-jaipur/index.html
+        /ashoka-university-sonipat /ashoka-university-sonipat/index.html
+        /ashoka-university-sonipat/ /ashoka-university-sonipat/index.html
+        /auro-university-surat /auro-university-surat/index.html
+        /auro-university-surat/ /auro-university-surat/index.html
+        /bennett-university-greater-noida /bennett-university-greater-noida/index.html
+        /bennett-university-greater-noida/ /bennett-university-greater-noida/index.html
+        /bml-munjal-university /bml-munjal-university/index.html
+        /bml-munjal-university/ /bml-munjal-university/index.html
+        /central-university-of-gujarat /central-university-of-gujarat/index.html
+        /central-university-of-gujarat/ /central-university-of-gujarat/index.html
+        /cept-university-ahmedabad /cept-university-ahmedabad/index.html
+        /cept-university-ahmedabad/ /cept-university-ahmedabad/index.html
+        /cgc-university-mohali /cgc-university-mohali/index.html
+        /cgc-university-mohali/ /cgc-university-mohali/index.html
+        /chandigarh-university-mohali /chandigarh-university-mohali/index.html
+        /chandigarh-university-mohali/ /chandigarh-university-mohali/index.html
+        /charotar-university-of-science-and-technology /charotar-university-of-science-and-technology/index.html
+        /charotar-university-of-science-and-technology/ /charotar-university-of-science-and-technology/index.html
+        /chitkara-university-punjab /chitkara-university-punjab/index.html
+        /chitkara-university-punjab/ /chitkara-university-punjab/index.html
         /contact /contact/index.html
         /contact/ /contact/index.html
         /dayananda-sagar-university-bengaluru /dayananda-sagar-university-bengaluru/index.html
         /dayananda-sagar-university-bengaluru/ /dayananda-sagar-university-bengaluru/index.html
         /dbs-global-university-dbs /dbs-global-university-dbs/index.html
         /dbs-global-university-dbs/ /dbs-global-university-dbs/index.html
+        /delhi-technological-university /delhi-technological-university/index.html
+        /delhi-technological-university/ /delhi-technological-university/index.html
+        /desh-bhagat-university /desh-bhagat-university/index.html
+        /desh-bhagat-university/ /desh-bhagat-university/index.html
         /dev-bhoomi-uttarakhand-university-dbuu /dev-bhoomi-uttarakhand-university-dbuu/index.html
         /dev-bhoomi-uttarakhand-university-dbuu/ /dev-bhoomi-uttarakhand-university-dbuu/index.html
+        /dhirubhai-ambani-university /dhirubhai-ambani-university/index.html
+        /dhirubhai-ambani-university/ /dhirubhai-ambani-university/index.html
         /disclaimer /disclaimer/index.html
         /disclaimer/ /disclaimer/index.html
+        /dit-university-dehradun /dit-university-dehradun/index.html
+        /dit-university-dehradun/ /dit-university-dehradun/index.html
+        /doon-university-dehradun /doon-university-dehradun/index.html
+        /doon-university-dehradun/ /doon-university-dehradun/index.html
+        /forest-research-institute-university /forest-research-institute-university/index.html
+        /forest-research-institute-university/ /forest-research-institute-university/index.html
+        /galgotias-university-greater-noida /galgotias-university-greater-noida/index.html
+        /galgotias-university-greater-noida/ /galgotias-university-greater-noida/index.html
+        /ganpat-university-mehsana /ganpat-university-mehsana/index.html
+        /ganpat-university-mehsana/ /ganpat-university-mehsana/index.html
+        /gautam-buddha-university /gautam-buddha-university/index.html
+        /gautam-buddha-university/ /gautam-buddha-university/index.html
+        /gd-goenka-university /gd-goenka-university/index.html
+        /gd-goenka-university/ /gd-goenka-university/index.html
         /graphic-era-university-geu /graphic-era-university-geu/index.html
         /graphic-era-university-geu/ /graphic-era-university-geu/index.html
         /greater-noida-institute-of-technology-gniot /greater-noida-institute-of-technology-gniot/index.html
         /greater-noida-institute-of-technology-gniot/ /greater-noida-institute-of-technology-gniot/index.html
+        /gujarat-technological-university /gujarat-technological-university/index.html
+        /gujarat-technological-university/ /gujarat-technological-university/index.html
+        /gujarat-university-ahmedabad /gujarat-university-ahmedabad/index.html
+        /gujarat-university-ahmedabad/ /gujarat-university-ahmedabad/index.html
+        /gujarat-vidyapith /gujarat-vidyapith/index.html
+        /gujarat-vidyapith/ /gujarat-vidyapith/index.html
+        /guru-gobind-singh-indraprastha-university /guru-gobind-singh-indraprastha-university/index.html
+        /guru-gobind-singh-indraprastha-university/ /guru-gobind-singh-indraprastha-university/index.html
+        /icfai-university-dehradun /icfai-university-dehradun/index.html
+        /icfai-university-dehradun/ /icfai-university-dehradun/index.html
         /iilm-university-iilm /iilm-university-iilm/index.html
         /iilm-university-iilm/ /iilm-university-iilm/index.html
         /ims-unison-university-ims /ims-unison-university-ims/index.html
         /ims-unison-university-ims/ /ims-unison-university-ims/index.html
         / /index.html
+        /jamia-hamdard /jamia-hamdard/index.html
+        /jamia-hamdard/ /jamia-hamdard/index.html
+        /jamia-millia-islamia /jamia-millia-islamia/index.html
+        /jamia-millia-islamia/ /jamia-millia-islamia/index.html
+        /jawaharlal-nehru-university /jawaharlal-nehru-university/index.html
+        /jawaharlal-nehru-university/ /jawaharlal-nehru-university/index.html
+        /jigyasa-university-dehradun /jigyasa-university-dehradun/index.html
+        /jigyasa-university-dehradun/ /jigyasa-university-dehradun/index.html
+        /kr-mangalam-university /kr-mangalam-university/index.html
+        /kr-mangalam-university/ /kr-mangalam-university/index.html
+        /lamrin-tech-skills-university /lamrin-tech-skills-university/index.html
+        /lamrin-tech-skills-university/ /lamrin-tech-skills-university/index.html
         /lovely-professional-university-phagwara /lovely-professional-university-phagwara/index.html
         /lovely-professional-university-phagwara/ /lovely-professional-university-phagwara/index.html
         /lp/amity-university /lp/amity-university/index.html
@@ -209,24 +277,86 @@ getupuni.in, www.getupuni.in {
         /lp/upes-dehradun/ /lp/upes-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun /lp/uttaranchal-university-uit-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun/ /lp/uttaranchal-university-uit-dehradun/index.html
+        /maharaja-agrasen-university-baddi /maharaja-agrasen-university-baddi/index.html
+        /maharaja-agrasen-university-baddi/ /maharaja-agrasen-university-baddi/index.html
+        /maharaja-sayajirao-university-of-baroda /maharaja-sayajirao-university-of-baroda/index.html
+        /maharaja-sayajirao-university-of-baroda/ /maharaja-sayajirao-university-of-baroda/index.html
+        /manav-rachna-university /manav-rachna-university/index.html
+        /manav-rachna-university/ /manav-rachna-university/index.html
+        /marwadi-university-rajkot /marwadi-university-rajkot/index.html
+        /marwadi-university-rajkot/ /marwadi-university-rajkot/index.html
+        /maya-devi-university-dehradun /maya-devi-university-dehradun/index.html
+        /maya-devi-university-dehradun/ /maya-devi-university-dehradun/index.html
+        /navrachana-university-vadodara /navrachana-university-vadodara/index.html
+        /navrachana-university-vadodara/ /navrachana-university-vadodara/index.html
+        /netaji-subhas-university-of-technology /netaji-subhas-university-of-technology/index.html
+        /netaji-subhas-university-of-technology/ /netaji-subhas-university-of-technology/index.html
+        /nirma-university-ahmedabad /nirma-university-ahmedabad/index.html
+        /nirma-university-ahmedabad/ /nirma-university-ahmedabad/index.html
         /noida-international-university-niu /noida-international-university-niu/index.html
         /noida-international-university-niu/ /noida-international-university-niu/index.html
+        /op-jindal-global-university /op-jindal-global-university/index.html
+        /op-jindal-global-university/ /op-jindal-global-university/index.html
+        /pandit-deendayal-energy-university /pandit-deendayal-energy-university/index.html
+        /pandit-deendayal-energy-university/ /pandit-deendayal-energy-university/index.html
+        /panjab-university-chandigarh /panjab-university-chandigarh/index.html
+        /panjab-university-chandigarh/ /panjab-university-chandigarh/index.html
+        /parul-university-vadodara /parul-university-vadodara/index.html
+        /parul-university-vadodara/ /parul-university-vadodara/index.html
+        /plaksha-university /plaksha-university/index.html
+        /plaksha-university/ /plaksha-university/index.html
+        /pp-savani-university-surat /pp-savani-university-surat/index.html
+        /pp-savani-university-surat/ /pp-savani-university-surat/index.html
         /privacy-policy /privacy-policy/index.html
         /privacy-policy/ /privacy-policy/index.html
+        /punjab-engineering-college-chandigarh /punjab-engineering-college-chandigarh/index.html
+        /punjab-engineering-college-chandigarh/ /punjab-engineering-college-chandigarh/index.html
+        /punjabi-university-patiala /punjabi-university-patiala/index.html
+        /punjabi-university-patiala/ /punjabi-university-patiala/index.html
         /quantum-university-qu /quantum-university-qu/index.html
         /quantum-university-qu/ /quantum-university-qu/index.html
+        /ras-bihari-bose-subharti-university /ras-bihari-bose-subharti-university/index.html
+        /ras-bihari-bose-subharti-university/ /ras-bihari-bose-subharti-university/index.html
+        /rayat-bahra-university /rayat-bahra-university/index.html
+        /rayat-bahra-university/ /rayat-bahra-university/index.html
         /refund-policy /refund-policy/index.html
         /refund-policy/ /refund-policy/index.html
+        /rimt-university /rimt-university/index.html
+        /rimt-university/ /rimt-university/index.html
         /roorkee-institute-of-technology-rit /roorkee-institute-of-technology-rit/index.html
         /roorkee-institute-of-technology-rit/ /roorkee-institute-of-technology-rit/index.html
+        /sardar-patel-university-anand /sardar-patel-university-anand/index.html
+        /sardar-patel-university-anand/ /sardar-patel-university-anand/index.html
+        /saurashtra-university-rajkot /saurashtra-university-rajkot/index.html
+        /saurashtra-university-rajkot/ /saurashtra-university-rajkot/index.html
+        /sharda-university-greater-noida /sharda-university-greater-noida/index.html
+        /sharda-university-greater-noida/ /sharda-university-greater-noida/index.html
+        /shiv-nadar-university-greater-noida /shiv-nadar-university-greater-noida/index.html
+        /shiv-nadar-university-greater-noida/ /shiv-nadar-university-greater-noida/index.html
+        /shoolini-university-solan /shoolini-university-solan/index.html
+        /shoolini-university-solan/ /shoolini-university-solan/index.html
+        /shri-guru-ram-rai-university /shri-guru-ram-rai-university/index.html
+        /shri-guru-ram-rai-university/ /shri-guru-ram-rai-university/index.html
+        /sri-guru-granth-sahib-world-university /sri-guru-granth-sahib-world-university/index.html
+        /sri-guru-granth-sahib-world-university/ /sri-guru-granth-sahib-world-university/index.html
+        /swami-rama-himalayan-university /swami-rama-himalayan-university/index.html
+        /swami-rama-himalayan-university/ /swami-rama-himalayan-university/index.html
         /terms /terms/index.html
         /terms/ /terms/index.html
+        /thapar-institute-patiala /thapar-institute-patiala/index.html
+        /thapar-institute-patiala/ /thapar-institute-patiala/index.html
         /unitedworld-institute-of-design /unitedworld-institute-of-design/index.html
         /unitedworld-institute-of-design/ /unitedworld-institute-of-design/index.html
+        /university-of-delhi /university-of-delhi/index.html
+        /university-of-delhi/ /university-of-delhi/index.html
         /upes /upes/index.html
         /upes/ /upes/index.html
+        /uttarakhand-technical-university /uttarakhand-technical-university/index.html
+        /uttarakhand-technical-university/ /uttarakhand-technical-university/index.html
         /uttaranchal-university-uu /uttaranchal-university-uu/index.html
         /uttaranchal-university-uu/ /uttaranchal-university-uu/index.html
+        /veer-narmad-south-gujarat-university /veer-narmad-south-gujarat-university/index.html
+        /veer-narmad-south-gujarat-university/ /veer-narmad-south-gujarat-university/index.html
         default {path}
     }
     @backend path /api/* /admin /admin/*
@@ -243,7 +373,7 @@ getupuni.in, www.getupuni.in {
         @versioned path /assets/responsive/* /assets/app.*.js
         header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {
-            root * /run/getupuni-site/20261226T134124Z
+            root * /run/getupuni-site/20261226T145456Z
             @cached file {site_object}
             handle @cached {
                 rewrite * {site_object}
@@ -253,7 +383,7 @@ getupuni.in, www.getupuni.in {
                 }
             }
             handle {
-                rewrite * /site/20261226T134124Z{site_object}?
+                rewrite * /site/20261226T145456Z{site_object}?
                 reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
                     header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
                     header_up -Cookie
