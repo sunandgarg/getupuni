@@ -215,6 +215,7 @@ body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:16p
 @media(max-width:767px){body[data-route^="/lp/"] header .institution-type-logo{flex-basis:128px;max-width:128px}body[data-route^="/lp/"] header .institution-type-logo strong{font-size:15px}body[data-route^="/lp/"] header .institution-type-logo small{font-size:9px;letter-spacing:.035em}body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:12px}}
 @media(max-width:380px){body[data-route^="/lp/"] header .institution-type-logo{flex-basis:110px;max-width:110px}body[data-route^="/lp/"] header .institution-type-logo strong{font-size:13px}body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:11px}}
 
+body[data-route="/lp/upes"] .upes-hero-stats{margin-top:-.7rem}
 body[data-route="/lp/upes"] .upes-full-name{margin-top:1rem;color:#f9f8f4;font-size:clamp(.72rem,1.3vw,.9rem);font-weight:700;line-height:1.45;letter-spacing:.13em;text-transform:uppercase}
 .upes-hero-stats{min-width:0;margin-top:.25rem;color:#fff}
 .upes-hero-stats h2{margin:0 0 .75rem;color:#ffca49;font:800 .72rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.15em;text-transform:uppercase}
