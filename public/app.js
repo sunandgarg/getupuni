@@ -221,7 +221,7 @@
     const digits = value.replace(/\D/g, '').replace(/^0+/, '');
     const hasCountryCode = digits.startsWith('91') &&
       (digits.length >= 12 || /^\s*\+/.test(value));
-    return (hasCountryCode ? digits.slice(2) : digits).slice(0, 10);
+    return (hasCountryCode ? digits.slice(2) : digits).replace(/^0+/, '').slice(0, 10);
   }
 
   // Contact details are committed before study preferences are requested.

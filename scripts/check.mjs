@@ -7,7 +7,7 @@ const { count, config } = await build();
 const regionalGuides=JSON.parse(await readFile('src/region-colleges.json','utf8'));
 const regionalSources=JSON.parse(await readFile('src/region-media-sources.json','utf8'));
 const sourceById=new Map(regionalSources.map(source=>[source.id,source]));
-assert.equal(count, 66+regionalGuides.length, 'Keep the original pages and regional guides.');
+assert.equal(count, 68+regionalGuides.length, 'Keep the original pages, new campaign variants, and regional guides.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -108,7 +108,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
 const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
 const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
-assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length,'Public guides reuse their institution crest.');
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length-2,'Public guides and the campaign variants reuse their institution crest.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {

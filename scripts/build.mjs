@@ -70,9 +70,12 @@ export async function build() {
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(path.join(root, 'public'), output, { recursive: true });
-  // The original UPES campaign page has its own identity metadata, but shares
-  // the institution artwork and lead routing with the newer UPES page.
-  await cp(path.join(output, 'icons/upes'), path.join(output, 'icons/upes-dehradun'), { recursive: true });
+  // Campaign variants have separate URLs and metadata, while sharing their
+  // institution artwork and lead routing.
+  for (const [collegeId, alias] of [
+    ['upes', 'upes-dehradun'], ['upes', 'upes-2027'], ['geu', 'graphic-era-2027']
+  ])
+    await cp(path.join(output, 'icons', collegeId), path.join(output, 'icons', alias), { recursive: true });
   for(const entry of publicGuides)
     await cp(path.join(output,'icons',entry.collegeId),path.join(output,'icons','simple-'+entry.collegeId),{recursive:true});
   await mkdir(path.join(output,'data/programmes'),{recursive:true});
@@ -107,9 +110,10 @@ export async function build() {
   async function render(file, htmlOverride) {
     const target=path.relative(sourceDir,file);
     const route='/'+target.replace(/index\.html$/,'').replace(/\/$/,'');
-    const legacyUpes = route === '/lp/upes-dehradun';
+    const variantCollegeId = route === '/lp/upes-dehradun' || route === '/lp/upes-2027'
+      ? 'upes' : route === '/lp/graphic-era-2027' ? 'geu' : '';
     const simple=simpleByRoute.get(route);
-    const college=pageByRoute.get(route) || (simple ? originalById.get(simple.collegeId) : undefined) || (legacyUpes ? pageByRoute.get('/lp/upes') : undefined);
+    const college=pageByRoute.get(route) || (simple ? originalById.get(simple.collegeId) : undefined) || (variantCollegeId ? originalById.get(variantCollegeId) : undefined);
     let html=htmlOverride ?? await readFile(file,'utf8');
     if(route==='/') {
       const photo=entry=>{
@@ -168,7 +172,7 @@ export async function build() {
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
-    const id=legacyUpes ? 'upes-dehradun' : simple ? 'simple-'+college.id : college?.id || route.slice(1) || 'site';
+    const id=variantCollegeId ? route.slice('/lp/'.length) : simple ? 'simple-'+college.id : college?.id || route.slice(1) || 'site';
     const title=college?.name || iconArtwork.support[id] || config.brand+' | College and course guidance';
     const descriptionTag=html.match(/<meta\b(?=[^>]*\bname="description")[^>]*>/i)?.[0];
     const description=(descriptionTag?.match(/\bcontent="([^"]*)"/i)?.[1] || title)
@@ -176,7 +180,7 @@ export async function build() {
     const identity={id,title,route,description,config};
     html=html.replace('{{PAGE_IDENTITY}}',()=>pageIdentity(identity));
     await writeFile(path.join(output,iconRoot(id),'site.webmanifest'),JSON.stringify(pageManifest(identity)));
-    const page=catalogues[route] || (simple ? catalogues[college.route] : undefined) || (legacyUpes ? catalogues['/lp/upes'] : undefined);
+    const page=catalogues[route] || (simple ? catalogues[college.route] : undefined) || (variantCollegeId ? catalogues[college.route] : undefined);
     const publicRoutes=new Map(publicGuides.map(entry=>[entry.collegeId,entry.route]));
     const visibleColleges=route==='/'?colleges.map(item=>({...item,route:publicRoutes.get(item.id)})):colleges;
     const info={config,colleges:visibleColleges,departments:page?.departments||[]};
@@ -184,7 +188,7 @@ export async function build() {
       .replace('src="/app.js"','src="'+appURL+'"');
     const cssLink=html.match(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
     if (college && cssLink) {
-      const compactNoida = college.id === 'amity-noida' || college.id === 'upes';
+      const compactNoida = college.id === 'amity-noida' || college.id === 'upes' || route === '/lp/graphic-era-2027';
       let css=cssCache.get(cssLink[1]);
       if (!css) {
         css=(await read('public'+cssLink[1])).replace(/@font-face\s*\{[^}]*\}/g,'')+'\n'+styles;

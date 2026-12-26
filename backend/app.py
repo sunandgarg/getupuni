@@ -55,7 +55,11 @@ def create_app(overrides=None):
     college_names = {c['id']: c['name'] for c in colleges}
     landing_pages = sorted(
         [{'name': college['name'], 'path': college['route']} for college in colleges if college['route'].startswith('/lp/')]
-        + [{'name': 'UPES Dehradun (original page)', 'path': '/lp/upes-dehradun'}],
+        + [
+            {'name': 'UPES Dehradun (original page)', 'path': '/lp/upes-dehradun'},
+            {'name': 'UPES 2027 (revamped page)', 'path': '/lp/upes-2027'},
+            {'name': 'Graphic Era 2027 (revamped page)', 'path': '/lp/graphic-era-2027'},
+        ],
         key=lambda page: (page['name'].casefold(), page['path']),
     )
     states = set(json.loads((ROOT / 'public/data/places.json').read_text()))
