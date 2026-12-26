@@ -214,6 +214,22 @@ body[data-route^="/lp/"] header .institution-type-logo small{display:block;margi
 body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:16px;line-height:1.02;letter-spacing:-.035em}
 @media(max-width:767px){body[data-route^="/lp/"] header .institution-type-logo{flex-basis:128px;max-width:128px}body[data-route^="/lp/"] header .institution-type-logo strong{font-size:15px}body[data-route^="/lp/"] header .institution-type-logo small{font-size:9px;letter-spacing:.035em}body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:12px}}
 @media(max-width:380px){body[data-route^="/lp/"] header .institution-type-logo{flex-basis:110px;max-width:110px}body[data-route^="/lp/"] header .institution-type-logo strong{font-size:13px}body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:11px}}
+
+body[data-route="/lp/upes"] .upes-full-name{margin-top:1rem;color:#f9f8f4;font-size:clamp(.72rem,1.3vw,.9rem);font-weight:700;line-height:1.45;letter-spacing:.13em;text-transform:uppercase}
+.upes-facts{background:#24354d;color:#fff}
+.upes-facts-inner{max-width:1216px;margin:auto;padding:3.25rem 1.5rem}
+.upes-facts .section-eyebrow{color:#ffca49;font-size:.7rem;font-weight:800;letter-spacing:.16em}
+.upes-facts h2{margin:.5rem 0 1.75rem;font-family:Georgia,serif;font-size:clamp(1.7rem,3vw,2.55rem);line-height:1.1}
+.upes-fact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.upes-fact-grid article{min-width:0;border:1px solid #ffffff32;border-radius:.55rem;padding:1.1rem;background:#ffffff0a}
+.upes-fact-grid article::before{content:"";display:block;width:2.3rem;height:.25rem;margin-bottom:.9rem;border-radius:1rem;background:linear-gradient(90deg,#ffca49,#ed4d84,#52aed5)}
+.upes-fact-grid strong{display:block;font:800 clamp(1.65rem,3vw,2.45rem)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.04em}
+.upes-fact-grid span{display:block;margin-top:.7rem;color:#e3e9f0;font-size:.9rem;line-height:1.4}
+.upes-nirf{margin-top:1.4rem;padding-top:1.25rem;border-top:1px solid #ffffff38;font-size:.98rem;font-weight:650;line-height:1.55}
+.upes-facts-foot{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin-top:.8rem}
+.upes-facts-foot p{max-width:50rem;color:#d4deea;font-size:.76rem;line-height:1.5}
+.upes-facts-foot a{flex:none;border-radius:.35rem;background:#ffca49;padding:.7rem 1rem;color:#17130e;font-size:.84rem;font-weight:750}
+@media(max-width:700px){.upes-facts-inner{padding:1.5rem 1rem 1.75rem}.upes-facts h2{margin-bottom:1rem;font-size:1.55rem}.upes-fact-grid.college-carousel{grid-auto-columns:clamp(9.5rem,48%,12rem)}.upes-fact-grid article{padding:.8rem}.upes-fact-grid strong{font-size:1.65rem}.upes-fact-grid span{font-size:.75rem}.upes-nirf{margin-top:.7rem;font-size:.83rem}.upes-facts-foot{align-items:flex-start;flex-direction:column;gap:.7rem}.upes-facts-foot a{min-height:44px;display:inline-flex;align-items:center}}
 body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:normal;filter:none}
 @media(max-width:700px){
   body[data-route^="/lp/"] main>section:first-child>picture>img{height:min(480px,100%)!important;object-position:center;opacity:.48}
