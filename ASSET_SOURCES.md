@@ -70,8 +70,9 @@ The source URL for each institution is recorded in
 [`src/region-media-sources.json`](src/region-media-sources.json). Optimized PNG
 logos and WebP images are stored under `public/assets/universities/`; smaller
 photo variants are in `public/assets/responsive/`. A guide without a suitable
-photograph shows its own institution's logo. The DTU guide uses its name and
-GetUpUni branding because the official logo source could not be retrieved.
+photograph shows its own institution's logo. The DTU seal was retrieved from
+Wikipedia's [DTU infobox](https://en.wikipedia.org/wiki/Delhi_Technological_University)
+and cross-checked against the [seal published by DTU](https://www.dtu.ac.in/Web/quick_links/pdf/AC/25_AC.pdf#page=33).
 
 Institution names and locations were checked against the [UGC university
 directory](https://www.ugc.gov.in/universitydetails/university?type=0wBmFB1Rb4JGVzq9UP%2FiOg%3D%3D),

@@ -325,9 +325,9 @@
     "city": "Delhi",
     "region": "delhi-ncr",
     "kind": "Public university",
-    "image": null,
-    "logo": null,
-    "presentation": "text"
+    "image": "/assets/universities/delhi-technological-university-logo.png",
+    "logo": "/assets/universities/delhi-technological-university-logo.png",
+    "presentation": "logo"
   },
   {
     "collegeId": "netaji-subhas-university-of-technology",

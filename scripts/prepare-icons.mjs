@@ -113,13 +113,6 @@ async function institution(id){
     if(!spec){
       const college=colleges.find(item=>item.id===id);
       if(!college)throw new Error('Unknown college for guide icon '+id);
-      if(id==='delhi-technological-university'){
-        // The official DTU asset could not be retrieved. Use our own brand mark
-        // and the university's name, never a fabricated university emblem.
-        const full=svg(620,180,rect(0,0,620,180,white)+label(22,75,'DELHI TECHNOLOGICAL',43,navy,750)+label(22,137,'UNIVERSITY',43,navy,750));
-        cache.set(family,{full,emblem:brandEmblem,bg:navy,reversed:false});
-        return cache.get(family);
-      }
       cache.set(family,guideArtwork(college));
       return cache.get(family);
     }

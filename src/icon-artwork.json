@@ -304,6 +304,9 @@
     },
     "auro-university-surat": {
       "asset": "/assets/universities/auro-university-surat-logo.png"
+    },
+    "delhi-technological-university": {
+      "asset": "/assets/universities/delhi-technological-university-logo.png"
     }
   },
   "campuses": {

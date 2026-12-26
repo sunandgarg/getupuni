@@ -108,7 +108,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
 const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
 const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
-assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length-1,'Public guides reuse their institution crest; DTU uses the GetUpUni mark while its official asset is unavailable.');
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length,'Public guides reuse their institution crest.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
