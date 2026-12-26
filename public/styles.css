@@ -10,6 +10,7 @@ body[data-route^="/lp/"] header.is-scrolled { background:rgba(255,255,255,.96); 
 :focus-visible { outline:3px solid var(--c-accent,var(--signal)); outline-offset:4px; }
 input[aria-invalid="true"],select[aria-invalid="true"] { border-color:#c62828!important; box-shadow:0 0 0 3px #c6282816; }
 .local-form-field { margin-bottom:14px; }
+.amity-contact-campus { margin-bottom:0; }
 .local-form-field label { display:block;margin-bottom:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2); }
 .local-input { width:100%; height:50px; padding:0 14px; border:1px solid var(--line); border-radius:var(--c-radius); background:#fff;color:var(--ink);font-size:16px;outline:none; }
 select.local-input { padding-right:32px; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23665f55' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center; }
@@ -271,6 +272,11 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
 }
 
 .amity-mobile-enquiry{display:none}
+body[data-route="/lp/amity-university"] #programs{scroll-margin-top:82px}
+@media(min-width:1024px){
+ body[data-route="/lp/amity-university"] #programs [role="tablist"].programme-tabs{max-height:30rem;align-self:start;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#b9b1a5 transparent;padding-right:.35rem}
+ body[data-route="/lp/amity-university"] #programs [role="tablist"] [role="tab"]{width:100%}
+}
 @media(max-width:700px){
  body[data-route="/lp/amity-university"] main{--college-section-space:1.15rem}
  body[data-route="/lp/amity-university"] main h2{font-size:1.65rem}

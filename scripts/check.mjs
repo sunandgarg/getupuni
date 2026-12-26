@@ -116,6 +116,18 @@ for(const file of files.filter(f=>f.endsWith('.css'))) {
 const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'));
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
 assert.equal(colleges.length,29);
+const amityCampaign=await readFile(path.join(output,'lp/amity-university/index.html'),'utf8');
+const campusSelect=amityCampaign.match(/<select\b(?=[^>]*name="campus")(?=[^>]*required)[^>]*>[\s\S]*?<\/select>/)?.[0];
+assert.ok(campusSelect,'Combined Amity contact form must request a campus before saving the lead.');
+const expectedCampusOrder=['amity-noida','amity-gurugram','amity-jaipur','amity-lucknow','amity-mohali','amity-mumbai','amity-bengaluru','amity-gwalior','amity-raipur','amity-patna','amity-kolkata','amity-ranchi','amity-greater-noida'];
+const campusOptions=[...campusSelect.matchAll(/<option value="(amity-[^"]+)"/g)].map(match=>match[1]);
+assert.deepEqual(campusOptions,expectedCampusOrder,'Amity form campus order changed.');
+assert.deepEqual([...amityCampaign.matchAll(/data-campus-browse="([^"]+)"/g)].map(match=>match[1]),expectedCampusOrder,'Amity campus cards must browse in the requested order.');
+assert.doesNotMatch(amityCampaign,/data-campus-select=/,'Campus cards must not open the lead form.');
+const campusTabs=amityCampaign.match(/<div aria-label="Campuses, scroll for more"[^>]*role="tablist">[\s\S]*?<\/div>/)?.[0];
+assert.ok(campusTabs,'Amity campus programme tabs are missing.');
+assert.deepEqual([...campusTabs.matchAll(/<span>([^<]+) campus<\/span>/g)].map(match=>match[1]),['Noida','Gurugram','Jaipur','Lucknow','Mohali','Mumbai','Bengaluru','Gwalior','Raipur','Patna','Kolkata','Ranchi','Greater Noida']);
+assert.deepEqual(pages['/lp/amity-university'].departments.map(group=>group.campusId),expectedCampusOrder);
 const home=await readFile(path.join(output,'index.html'),'utf8');
 assert.equal((home.match(/data-college-card/g)||[]).length,colleges.length,'Homepage lists every college once.');
 assert.equal((home.match(/class="home-carousel-section"/g)||[]).length,2,'Homepage has both college carousels.');

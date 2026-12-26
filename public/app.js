@@ -73,6 +73,7 @@
   const panel = $('[role="tabpanel"]');
   if (panel && tabs.length && site.departments.length) {
     const departments = site.departments;
+    const combinedAmity = route === '/lp/amity-university';
     const entries = departments.map((department, index) => department.courses.map((name, position) => ({
       name, key: index + ':' + position, department: department.name, campusId: department.campusId || ''
     })));
@@ -163,17 +164,31 @@
       if(focus)tabs[index].focus();
       draw();
     }
+    function rememberCampusChoice(index) {
+      if(!combinedAmity)return;
+      const field=$('#amity-contact-campus');
+      const campus=departments[index]?.campusId;
+      if(field&&campus){field.value=campus;field.dispatchEvent(new Event('change',{bubbles:true}));}
+    }
     tabs.forEach((tab,index)=>{
       tab.id='department-'+index;tab.setAttribute('aria-controls',panel.id);
       tab.addEventListener('click',()=>{
         selectDepartment(index);
-        if(departments[index].campusId)requestEnquiry({campusId:departments[index].campusId});
+        if(combinedAmity)rememberCampusChoice(index);
+        else if(departments[index].campusId)requestEnquiry({campusId:departments[index].campusId});
       });
       tab.addEventListener('keydown',event=>{
         const target={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowUp:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,ArrowDown:(index+1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
-        if(target!==undefined){event.preventDefault();selectDepartment(target,true);}
+        if(target!==undefined){event.preventDefault();selectDepartment(target,true);rememberCampusChoice(target);}
       });
     });
+    if(combinedAmity)$$('[data-campus-browse]').forEach(link=>link.addEventListener('click',event=>{
+      event.preventDefault();
+      const index=departments.findIndex(department=>department.campusId===link.dataset.campusBrowse);
+      if(index<0)return;
+      selectDepartment(index);rememberCampusChoice(index);
+      $('#programs').scrollIntoView({behavior:reduceMotion?'instant':'smooth',block:'start'});
+    }));
     tabList.classList.add('programme-tabs');
     search.addEventListener('input',()=>{page=0;expanded=false;draw();});
     prev.addEventListener('click',()=>changePage(-1));next.addEventListener('click',()=>changePage(1));
@@ -229,6 +244,7 @@
   $$('form[data-enquiry]').forEach((form, formIndex) => {
     const container = form.closest('#apply') || form.parentElement;
     const contactPanel = $('.step-panel', form);
+    const contactCampus = $('select[name="campus"]', contactPanel);
     const phoneField = form.elements.phone;
     // Read the whole autofill or paste before limiting the national number.
     phoneField.removeAttribute('maxlength');
@@ -262,6 +278,7 @@
       if(next!==selection){selection=next;leadId=null;requestKey=crypto.randomUUID();details={state:details.state,city:details.city,course:'',campus:''};success?.remove();success=null;showContact();}
       if(detail.clearCollege&&!detail.course){details.course='';details.campus='';}
       if(detail.campusId&&detail.campusId!==details.campus){details.campus=detail.campusId;if(!detail.course)details.course='';}
+      if(contactCampus)contactCampus.value=details.campus;
       if(detail.course)details.course=detail.course.slice(0,240);
       if(detail.onSaved||detail.course||detail.campusId||detail.collegeId)pendingSaved=detail.onSaved;
       const label=collegeList.find(c=>c.id===(details.campus||selection))?.name||form.dataset.contextDefault||originalHeading;
@@ -292,7 +309,11 @@
       if(!/^[6-9]\d{9}$/.test(phone))errors.phone='Enter a valid Indian mobile number.';
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))errors.email='Enter a valid email address.';
       if(!form.elements.contactConsent.checked)errors.contactConsent='Please agree to contact about your enquiry.';
-      ['name','phone','email','contactConsent'].forEach(key=>error(key,errors[key]));return errors;
+      if(contactCampus){
+        details.campus=contactCampus.value;
+        if(!details.campus)errors.campus='Select your preferred campus.';
+      }
+      ['name','phone','email','contactConsent','campus'].forEach(key=>error(key,errors[key]));return errors;
     }
     function remember() {
       if(!preferencePanel)return;
@@ -304,7 +325,7 @@
     function renderPreferences(){
       preferencePanel?.remove();preferencePanel=document.createElement('div');preferencePanel.className='step-panel';
       const university=form.dataset.college?'':field('university','College',`<select class="local-input" name="university" id="${id('university')}"><option value="">Help me choose</option>${collegeList.map(c=>`<option value="${escape(c.id)}">${escape(c.name)}</option>`).join('')}</select>`);
-      const campus=selection==='amity-all'?field('campus','Preferred Amity campus',`<select class="local-input" name="campus" id="${id('campus')}"><option value="">Help me choose</option>${collegeList.filter(c=>c.id.startsWith('amity-')&&c.id!=='amity-all').map(c=>`<option value="${escape(c.id)}">${escape(c.name)}</option>`).join('')}</select>`):'';
+      const campus=selection==='amity-all'&&!contactCampus?field('campus','Preferred Amity campus',`<select class="local-input" name="campus" id="${id('campus')}"><option value="">Help me choose</option>${collegeList.filter(c=>c.id.startsWith('amity-')&&c.id!=='amity-all').map(c=>`<option value="${escape(c.id)}">${escape(c.name)}</option>`).join('')}</select>`):'';
       preferencePanel.innerHTML='<p class="enquiry-saved-note">Your contact enquiry is saved. Add your preferences for more relevant guidance.</p>'+university+campus+`<div class="local-two-col">${field('state','State',`<select name="state" id="${id('state')}" class="local-input" autocomplete="address-level1" required><option value="">Select state</option>${options(states)}</select>`)}${field('city','City',`<input name="city" id="${id('city')}" list="${id('cities')}" autocomplete="address-level2" class="local-input" placeholder="Your city" maxlength="100" required><datalist id="${id('cities')}"></datalist>`)}</div>`+
         field('course','Course',`<input name="course" id="${id('course')}" class="local-input" list="${id('courses')}" placeholder="Choose or type your preferred course" maxlength="240" required><datalist id="${id('courses')}"></datalist>`)+
         `<div class="local-form-actions"><button type="button" class="local-back" aria-label="Edit contact details">←</button><button type="submit" class="local-primary press">Save my preferences ${arrow}</button></div>`;
@@ -336,6 +357,12 @@
     function showContact(){stage='contact';contactPanel.hidden=false;if(preferencePanel)preferencePanel.hidden=true;if(heading)heading.textContent=originalHeading;feedback('');form.elements.name.focus({preventScroll:true});}
     function showPreferences(){stage='preferences';renderPreferences();contactPanel.hidden=true;if(heading)heading.textContent='Your study preferences';(form.elements.university||form.elements.state).focus({preventScroll:true});if(!modal.open)container.scrollIntoView({behavior:reduceMotion?'instant':'smooth',block:'start'});else modal.scrollTop=0;}
     form.addEventListener('input',event=>{if(event.target.name)error(event.target.name,'');});
+    contactCampus?.addEventListener('change',()=>{
+      details.campus=contactCampus.value;
+      const label=collegeList.find(college=>college.id===(details.campus||selection))?.name||originalHeading;
+      context.textContent=[label,details.course].filter(Boolean).join(' - ');
+      error('campus','');
+    });
     form.addEventListener('submit',async event=>{
       event.preventDefault();if(form.elements.website?.value)return;feedback('');
       const active=stage==='contact'?contactPanel:preferencePanel;
