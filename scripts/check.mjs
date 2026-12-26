@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
-assert.equal(count, 48, 'Expected the existing 37 pages plus eleven public college guides.');
+assert.equal(count, 66, 'Expected the existing 37 pages plus 29 public college guides.');
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -104,7 +104,8 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
 }
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
 const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
-assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length,'Public guides reuse their institution crest.');
+const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length,'Public guides reuse their institution crest.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {
@@ -116,9 +117,9 @@ const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
 assert.equal(colleges.length,29);
 const home=await readFile(path.join(output,'index.html'),'utf8');
-const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
 assert.equal((home.match(/data-college-card/g)||[]).length,colleges.length,'Homepage lists every college once.');
 assert.equal((home.match(/class="home-carousel-section"/g)||[]).length,2,'Homepage has both college carousels.');
+assert.doesNotMatch(home,/href="\/lp\/|"route":"\/lp\//,'Homepage must not expose campaign URLs.');
 for(const guide of simpleGuides){
   assert.ok(home.includes('href="'+guide.route+'"'),'Missing homepage guide '+guide.route);
   assert.ok(!home.includes('href="/lp'+guide.route+'"'),'Moved guide URL remains on homepage: '+guide.route);
@@ -127,7 +128,11 @@ for(const guide of simpleGuides){
 }
 for(const entry of homeExtra){
   const college=colleges.find(item=>item.id===entry.collegeId);
-  assert.ok(college&&home.includes('href="'+college.route+'"'),'Missing homepage college '+entry.collegeId);
+  const publicRoute=college?.route.replace(/^\/lp/,'');
+  assert.ok(publicRoute&&home.includes('href="'+publicRoute+'"'),'Missing public homepage guide '+entry.collegeId);
+  assert.ok(!home.includes('href="'+college.route+'"'),'Campaign page linked from homepage: '+college.route);
+  const guide=await readFile(path.join(output,publicRoute.slice(1),'index.html'),'utf8');
+  assert.ok(guide.includes('data-college="'+college.id+'"'),'Public guide selects wrong college: '+publicRoute);
 }
 let departments=0,courses=0;
 for(const college of colleges) {

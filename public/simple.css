@@ -30,6 +30,8 @@
 .simple-hero-note{max-width:560px;margin:18px 0 0;color:#66778a;font-size:12px;line-height:1.5}
 .simple-hero-photo{position:relative;grid-column:1;grid-row:2;align-self:end;overflow:hidden;max-width:620px;height:185px;margin:0;border:4px solid #fff;border-radius:18px;background:#c9d9e9;box-shadow:0 15px 33px #12334b22}
 .simple-hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.simple-hero-photo-logo{background:#edf2f6}
+.simple-hero-photo-logo img{padding:22px 40px 54px;object-fit:contain}
 .simple-hero-photo figcaption{position:absolute;right:0;bottom:0;left:0;display:flex;justify-content:space-between;gap:10px;padding:30px 16px 12px;background:linear-gradient(transparent,#0a1d31ce);color:#fff;font-size:14px;font-weight:750}
 .simple-hero-photo figcaption span{font-size:12px;font-weight:600}
 .simple-form{grid-column:2;grid-row:1/3;min-width:0;overflow:hidden;border-radius:17px;background:#fff;box-shadow:0 22px 50px #12334b24}

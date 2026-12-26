@@ -44,11 +44,6 @@ export async function build() {
   const homeExtra=JSON.parse(await read('src/home-extra-colleges.json'));
   const simpleTemplate=await read('src/templates/simple-college.html');
   const originalById=new Map(colleges.map(college=>[college.id,college]));
-  const simpleByRoute=new Map(simpleColleges.map(entry=>[entry.route,entry]));
-  for(const entry of simpleColleges) {
-    if(!originalById.has(entry.collegeId))throw new Error('Unknown simple college '+entry.collegeId);
-    if(!/^\/[a-z0-9-]+$/.test(entry.route) || colleges.some(college=>college.route===entry.route))throw new Error('Invalid simple college route '+entry.route);
-  }
   const homeIds=[...simpleColleges,...homeExtra].map(entry=>entry.collegeId);
   if(new Set(homeIds).size!==homeIds.length || colleges.some(college=>!homeIds.includes(college.id)))
     throw new Error('Homepage directory must include every college once.');
@@ -56,6 +51,20 @@ export async function build() {
     if(!originalById.has(entry.collegeId) || !['featured','amity','more'].includes(entry.placement))
       throw new Error('Invalid homepage college '+entry.collegeId);
   }
+  const publicExtra=homeExtra.map(entry=>{
+    const campaignRoute=originalById.get(entry.collegeId).route;
+    if(!campaignRoute.startsWith('/lp/'))throw new Error('Expected a campaign route for '+entry.collegeId);
+    return {...entry,route:campaignRoute.slice(3)};
+  });
+  const publicGuides=[...simpleColleges,...publicExtra];
+  if(new Set(publicGuides.map(entry=>entry.route)).size!==publicGuides.length)
+    throw new Error('Public college guide routes must be unique.');
+  for(const entry of publicGuides) {
+    if(!originalById.has(entry.collegeId))throw new Error('Unknown public college '+entry.collegeId);
+    if(!/^\/[a-z0-9-]+$/.test(entry.route) || colleges.some(college=>college.route===entry.route))
+      throw new Error('Invalid public college route '+entry.route);
+  }
+  const simpleByRoute=new Map(publicGuides.map(entry=>[entry.route,entry]));
   if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain)) throw new Error('Check the site brand and domain.');
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
@@ -63,7 +72,7 @@ export async function build() {
   // The original UPES campaign page has its own identity metadata, but shares
   // the institution artwork and lead routing with the newer UPES page.
   await cp(path.join(output, 'icons/upes'), path.join(output, 'icons/upes-dehradun'), { recursive: true });
-  for(const entry of simpleColleges)
+  for(const entry of publicGuides)
     await cp(path.join(output,'icons',entry.collegeId),path.join(output,'icons','simple-'+entry.collegeId),{recursive:true});
   await mkdir(path.join(output,'data/programmes'),{recursive:true});
   for (const college of colleges) {
@@ -109,7 +118,6 @@ export async function build() {
           srcset:variants.map(variant=>`${variant.src} ${variant.w}w`).join(', ')
         };
       };
-      const publicExtra=homeExtra.map(entry=>({...entry,route:originalById.get(entry.collegeId).route}));
       const featured=[...simpleColleges,...publicExtra.filter(entry=>entry.placement==='featured')];
       const card=entry=>{
         const item=originalById.get(entry.collegeId);
@@ -156,7 +164,9 @@ export async function build() {
     html=html.replace('{{PAGE_IDENTITY}}',()=>pageIdentity(identity));
     await writeFile(path.join(output,iconRoot(id),'site.webmanifest'),JSON.stringify(pageManifest(identity)));
     const page=catalogues[route] || (simple ? catalogues[college.route] : undefined) || (legacyUpes ? catalogues['/lp/upes'] : undefined);
-    const info={config,colleges,departments:page?.departments||[]};
+    const publicRoutes=new Map(publicGuides.map(entry=>[entry.collegeId,entry.route]));
+    const visibleColleges=route==='/'?colleges.map(item=>({...item,route:publicRoutes.get(item.id)})):colleges;
+    const info={config,colleges:visibleColleges,departments:page?.departments||[]};
     html=html.replace(/<script\b[^>]*src="\/config\.js"[^>]*>\s*<\/script>/,'<script id="site-info" type="application/json">'+asJSON(info)+'</script>')
       .replace('src="/app.js"','src="'+appURL+'"');
     const cssLink=html.match(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
@@ -238,12 +248,12 @@ export async function build() {
     }
   }
   await walk(sourceDir);
-  for(const entry of simpleColleges) {
+  for(const entry of publicGuides) {
     const college=originalById.get(entry.collegeId);
     const areas=catalogues[college.route].departments.slice(0,6)
       .map(department=>'<article>'+escape(department.name)+'</article>').join('');
     const photo=images[entry.image]?.find(variant=>variant.w>=700)?.src || entry.image;
-    const values={COLLEGE_NAME:college.name,COLLEGE_ID:college.id,CITY:entry.city,SIMPLE_ROUTE:entry.route,CAMPUS_IMAGE:photo,AREA_CARDS:areas};
+    const values={COLLEGE_NAME:college.name,COLLEGE_ID:college.id,CITY:entry.city,SIMPLE_ROUTE:entry.route,CAMPUS_IMAGE:photo,CAMPUS_ALT:entry.presentation==='logo'?college.name+' logo':college.name+' campus and student life',PHOTO_CLASS:entry.presentation==='logo'?' simple-hero-photo-logo':'',AREA_CARDS:areas};
     let html=simpleTemplate;
     for(const [key,value] of Object.entries(values))html=html.replaceAll('{{'+key+'}}',key==='AREA_CARDS'?value:escape(value));
     await render(path.join(sourceDir,entry.route.slice(1),'index.html'),html);
