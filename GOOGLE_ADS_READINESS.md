@@ -16,7 +16,7 @@ advertiser-verification record was inspected or changed.
 - Campus, course, fees and enquiry actions open an on-page form. The form can be
   closed. Reading information, search, page navigation, privacy, terms and contact
   information remain accessible without submitting personal details.
-- Public contact information is info@getupuni.in. The mobile Call and WhatsApp controls use +91 8010321712. Browser requests for website content stay on the site. S3 storage does not transfer third-party image or trademark rights.
+- Public contact information is info@getupuni.in. The website publishes no phone number. Mobile contact actions open the enquiry form. Browser requests for website content stay on the site. S3 storage does not transfer third-party image or trademark rights.
 - Administrator login, export and student records are private. Public website objects
   are separated from the backend, credentials and lead database.
 - “Direct admission” wording was changed to “Admission guidance.”

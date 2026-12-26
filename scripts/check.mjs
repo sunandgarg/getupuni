@@ -81,6 +81,9 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
     assert.doesNotMatch(html,/name="partnerConsent"|Submitting saves your contact enquiry/);
     assert.match(html,/18 or older and agree to the <a href="\/privacy-policy">Privacy Policy<\/a> and <a href="\/terms">Terms of Use/);
   }
+  assert.doesNotMatch(html, /\bRML\b|tel:|wa\.me\/|api\.whatsapp\.com/i, `${file}: old company name or public phone link`);
+  const visibleText = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  assert.doesNotMatch(visibleText, /(?:\+91[\s.-]*)?[6-9]\d{9}\b/, `${file}: public phone number`);
   assert.ok(html.includes(config.brand),`${file}: brand missing`);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(html),`${file}: unresolved template token`);
   assert.ok(!/CollegeApply|collegeapply\.org|Kampudekho|\{\{BRAND\}\}/i.test(html),`${file}: reference brand leaked`);
