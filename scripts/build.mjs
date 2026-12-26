@@ -13,6 +13,29 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', 
 const asJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
 
+function institutionWordmark(college) {
+  const names = {
+    upes: ['UPES', 'DEHRADUN'],
+    geu: ['GRAPHIC ERA', 'UNIVERSITY'],
+    gniot: ['GREATER NOIDA', 'INSTITUTE OF TECHNOLOGY'],
+    rit: ['ROORKEE', 'INSTITUTE OF TECHNOLOGY'],
+    uid: ['UNITEDWORLD', 'INSTITUTE OF DESIGN'],
+  };
+  let [major, minor] = names[college.id] || [];
+  if (!major && college.id.startsWith('amity-')) {
+    major = 'AMITY UNIVERSITY';
+    minor = college.id === 'amity-all' ? '' : college.name.replace(/^Amity University\s*/, '').toUpperCase();
+  }
+  if (!major) {
+    const name = college.name.toUpperCase();
+    if (name.endsWith(' UNIVERSITY')) [major, minor] = [name.slice(0, -11), 'UNIVERSITY'];
+    else if (name.includes(' UNIVERSITY ')) [major, minor] = name.split(' UNIVERSITY ', 2);
+    else [major, minor] = [name, ''];
+  }
+  const lengthClass = major.length > 19 ? ' institution-type-logo-long' : '';
+  return '<span class="institution-type-logo'+lengthClass+'" aria-label="'+escape(college.name)+'"><strong>'+escape(major)+'</strong>'+(minor ? '<small>'+escape(minor)+'</small>' : '')+'</span>';
+}
+
 export async function build() {
   const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork] = await Promise.all(
     ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json'].map(async file => JSON.parse(await read(file)))
@@ -59,6 +82,11 @@ export async function build() {
     const legacyUpes = route === '/lp/upes-dehradun';
     const college=pageByRoute.get(route) || (legacyUpes ? pageByRoute.get('/lp/upes') : undefined);
     let html=await readFile(file,'utf8');
+    if (college) {
+      const headerMark=/(<header\b[\s\S]*?<div class="flex min-w-0 items-center gap-3">\s*)<img\b[^>]*>/;
+      if (!headerMark.test(html)) throw new Error('Missing college header mark for '+route);
+      html=html.replace(headerMark, (_, before) => before+institutionWordmark(college));
+    }
     const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
     const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);

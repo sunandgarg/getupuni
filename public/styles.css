@@ -206,6 +206,14 @@ body[data-route^="/lp/"]{font-family:system-ui,-apple-system,"Segoe UI",sans-ser
 @media(max-width:345px){.contact-dock{gap:4px}.dock-enquire span:last-child{display:none}.programme-cards li{padding:.55rem}}
 /* These universities publish reversed mastheads for use on a dark ground. */
 .university-masthead.masthead-reversed{background:#26233d;border-radius:4px;padding:5px 8px}
+
+/* Neutral text identity for independent college guidance pages. */
+body[data-route^="/lp/"] header .institution-type-logo{display:flex;flex:0 1 205px;min-width:0;max-width:205px;flex-direction:column;justify-content:center;color:#17130e;line-height:1;letter-spacing:-.045em}
+body[data-route^="/lp/"] header .institution-type-logo strong{display:block;max-width:100%;font:800 20px/.96 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:normal}
+body[data-route^="/lp/"] header .institution-type-logo small{display:block;margin-top:3px;font:500 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em}
+body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:16px;line-height:1.02;letter-spacing:-.035em}
+@media(max-width:767px){body[data-route^="/lp/"] header .institution-type-logo{flex-basis:128px;max-width:128px}body[data-route^="/lp/"] header .institution-type-logo strong{font-size:15px}body[data-route^="/lp/"] header .institution-type-logo small{font-size:9px;letter-spacing:.035em}body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:12px}}
+@media(max-width:380px){body[data-route^="/lp/"] header .institution-type-logo{flex-basis:110px;max-width:110px}body[data-route^="/lp/"] header .institution-type-logo strong{font-size:13px}body[data-route^="/lp/"] header .institution-type-logo-long strong{font-size:11px}}
 body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:normal;filter:none}
 @media(max-width:700px){
   body[data-route^="/lp/"] main>section:first-child>picture>img{height:min(480px,100%)!important;object-position:center;opacity:.48}

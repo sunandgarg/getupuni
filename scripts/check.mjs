@@ -67,7 +67,12 @@ async function verifyIdentity(html,file) {
   assert.equal(card.pathname,path.posix.join(path.posix.dirname(manifestURL),'share.png'));
   await readPNG(card.pathname,1200,630);
   assert.ok(html.includes('<meta name="twitter:image" content="'+social+'"'));
-  if(route.startsWith('/lp/'))assert.match(html,/<a[^>]*class="brand-via"[^>]*>\s*<span>\s*via\s*<\/span>/i);
+  if(route.startsWith('/lp/')){
+    const header=html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] || '';
+    assert.match(header,/<span class="institution-type-logo(?: institution-type-logo-long)?"/);
+    assert.doesNotMatch(header,/<img[^>]*class="(?:university-masthead|campus-wordmark|institution-emblem)/);
+    assert.match(header,/<a[^>]*class="brand-via"[^>]*>\s*<span>\s*via\s*<\/span>/i);
+  }
 }
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
   const html=await readFile(file,'utf8');
