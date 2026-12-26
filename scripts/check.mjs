@@ -116,12 +116,18 @@ const pages=JSON.parse(await readFile(path.join(output,'data/pages.json'),'utf8'
 const colleges=JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8'));
 assert.equal(colleges.length,29);
 const home=await readFile(path.join(output,'index.html'),'utf8');
-assert.equal((home.match(/data-college-card/g)||[]).length,simpleGuides.length,'Homepage lists the simple guide set.');
+const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
+assert.equal((home.match(/data-college-card/g)||[]).length,colleges.length,'Homepage lists every college once.');
+assert.equal((home.match(/class="home-carousel-section"/g)||[]).length,2,'Homepage has both college carousels.');
 for(const guide of simpleGuides){
   assert.ok(home.includes('href="'+guide.route+'"'),'Missing homepage guide '+guide.route);
   assert.ok(!home.includes('href="/lp'+guide.route+'"'),'Moved guide URL remains on homepage: '+guide.route);
   const old=colleges.find(college=>college.id===guide.collegeId).route;
   if(old!==guide.route)assert.ok(!home.includes('href="'+old+'"'),'Old campaign URL remains on homepage: '+old);
+}
+for(const entry of homeExtra){
+  const college=colleges.find(item=>item.id===entry.collegeId);
+  assert.ok(college&&home.includes('href="'+college.route+'"'),'Missing homepage college '+entry.collegeId);
 }
 let departments=0,courses=0;
 for(const college of colleges) {

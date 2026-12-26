@@ -41,12 +41,20 @@ export async function build() {
     ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json'].map(async file => JSON.parse(await read(file)))
   );
   const simpleColleges=JSON.parse(await read('src/simple-colleges.json'));
+  const homeExtra=JSON.parse(await read('src/home-extra-colleges.json'));
   const simpleTemplate=await read('src/templates/simple-college.html');
   const originalById=new Map(colleges.map(college=>[college.id,college]));
   const simpleByRoute=new Map(simpleColleges.map(entry=>[entry.route,entry]));
   for(const entry of simpleColleges) {
     if(!originalById.has(entry.collegeId))throw new Error('Unknown simple college '+entry.collegeId);
     if(!/^\/[a-z0-9-]+$/.test(entry.route) || colleges.some(college=>college.route===entry.route))throw new Error('Invalid simple college route '+entry.route);
+  }
+  const homeIds=[...simpleColleges,...homeExtra].map(entry=>entry.collegeId);
+  if(new Set(homeIds).size!==homeIds.length || colleges.some(college=>!homeIds.includes(college.id)))
+    throw new Error('Homepage directory must include every college once.');
+  for(const entry of homeExtra) {
+    if(!originalById.has(entry.collegeId) || !['featured','amity','more'].includes(entry.placement))
+      throw new Error('Invalid homepage college '+entry.collegeId);
   }
   if (!config.brand || !/^[a-z0-9.-]+$/i.test(config.domain)) throw new Error('Check the site brand and domain.');
   await rm(output, { recursive: true, force: true });
@@ -101,22 +109,33 @@ export async function build() {
           srcset:variants.map(variant=>`${variant.src} ${variant.w}w`).join(', ')
         };
       };
-      const cards=simpleColleges.map(entry=>{
+      const publicExtra=homeExtra.map(entry=>({...entry,route:originalById.get(entry.collegeId).route}));
+      const featured=[...simpleColleges,...publicExtra.filter(entry=>entry.placement==='featured')];
+      const card=entry=>{
         const item=originalById.get(entry.collegeId);
-        const asset=photo(entry);
-        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.id,entry.route,entry.city].join(' '))+'"><a class="simple-home-card-photo" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img src="'+escape(asset.src)+'" srcset="'+escape(asset.srcset)+'" sizes="(max-width: 365px) 90vw, (max-width: 860px) 46vw, 400px" alt="" width="700" height="450" loading="lazy" decoding="async"><span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
-      }).join('');
+        const logo=entry.presentation==='logo';
+        const asset=logo?{src:entry.image,srcset:''}:photo(entry);
+        const photoClass='simple-home-card-photo'+(logo?' photo-logo photo-logo-'+escape(item.id):'');
+        const image='<img src="'+escape(asset.src)+'"'+(asset.srcset?' srcset="'+escape(asset.srcset)+'" sizes="(max-width: 365px) 90vw, (max-width: 860px) 46vw, 400px"':'')+' alt="" width="'+(logo?(item.id==='amity-all'?263:129):700)+'" height="'+(logo?(item.id==='amity-all'?73:150):450)+'" loading="lazy" decoding="async">';
+        return '<article class="simple-home-card" data-college-card data-search="'+escape([item.id,entry.route,entry.city].join(' '))+'"><a class="'+photoClass+'" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'">'+image+'<span>'+escape(entry.city)+'</span></a><div class="simple-home-card-body"><h3><a href="'+escape(entry.route)+'">'+escape(item.name)+'</a></h3><div class="simple-home-card-actions"><a href="'+escape(entry.route)+'">View guide <span aria-hidden="true">↗</span></a><button type="button" data-college-select="'+escape(item.id)+'">Enquire <span aria-hidden="true">→</span></button></div></div></article>';
+      };
+      const cards=featured.map(card).join('');
+      const carousel=(group,title,description)=>{
+        const entries=publicExtra.filter(entry=>entry.placement===group);
+        return '<section class="home-carousel-section" data-home-carousel="'+group+'" aria-labelledby="carousel-'+group+'-title"><div class="home-carousel-heading"><div><p class="eyebrow">MORE TO EXPLORE</p><h3 id="carousel-'+group+'-title">'+title+'</h3><p>'+description+'</p></div><div class="home-carousel-controls"><button type="button" data-home-prev aria-label="Previous '+title+'">←</button><button type="button" data-home-next aria-label="Next '+title+'">→</button></div></div><div class="home-carousel-rail" tabindex="0" role="region" aria-label="'+title+'">'+entries.map(card).join('')+'</div></section>';
+      };
+      const carousels=carousel('amity','More Amity University campuses','Browse the individual campus pages and enquire about the one you prefer.')+carousel('more','More university guides','Explore Dayananda Sagar University in Bengaluru and Apex University in Jaipur.');
       const hero=simpleColleges.slice(0,3).map((entry,index)=>{
         const item=originalById.get(entry.collegeId);
         const label={geu:'Graphic Era',upes:'UPES',uttaranchal:'Uttaranchal',dbs:'DBS Global'}[item.id] || item.name;
         const asset=photo(entry);
         return '<a class="spotlight-tile" href="'+escape(entry.route)+'" aria-label="Explore '+escape(item.name)+'"><img alt="" decoding="async" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' src="'+escape(asset.src)+'" srcset="'+escape(asset.srcset)+'" sizes="(max-width: 860px) 60vw, 500px" width="700" height="450"><span><small>'+escape(entry.city)+'</small>'+escape(label)+'</span></a>';
       }).join('');
-      const footer=simpleColleges.map(entry=>{
+      const footer=featured.map(entry=>{
         const item=originalById.get(entry.collegeId);
         return '<a href="'+escape(entry.route)+'">'+escape(item.name)+'</a>';
       }).join('');
-      html=html.replace('{{SIMPLE_COLLEGE_CARDS}}',cards).replace('{{SIMPLE_HERO_LINKS}}',hero).replace('{{SIMPLE_FOOTER_LINKS}}',footer);
+      html=html.replace('{{SIMPLE_COLLEGE_CARDS}}',cards).replace('{{HOME_CAROUSELS}}',carousels).replace('{{SIMPLE_HERO_LINKS}}',hero).replace('{{SIMPLE_FOOTER_LINKS}}',footer);
     }
     if (college) {
       const headerMark=/(<header\b[\s\S]*?<div class="flex min-w-0 items-center gap-3">\s*)<img\b[^>]*>/;

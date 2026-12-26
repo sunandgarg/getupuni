@@ -7,6 +7,10 @@ release. Website storage does not transfer copyright, trademark or licensing rig
 The homepage uses the campus photographs already stored in this project. No
 AI-generated imagery was added. The hero and directory request responsive 700 and
 1200 pixel WebP versions instead of stretching 384 pixel thumbnails.
+The expanded directory uses the existing campus photograph for each individual
+Amity page. The combined Amity and Apex cards use their logos, so a photograph
+of one campus is not presented as another. Images supplied at smaller sizes are
+shown at their original resolution without artificial enlargement.
 
 | Asset | Source | Original size |
 | --- | --- | --- |

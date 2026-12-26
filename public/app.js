@@ -474,13 +474,43 @@
     sync();
   });
 
+  $$('[data-home-carousel]').forEach(section => {
+    const rail=$('.home-carousel-rail',section);
+    const controls=$('.home-carousel-controls',section);
+    const previous=$('[data-home-prev]',controls);
+    const next=$('[data-home-next]',controls);
+    const sync=()=>{
+      const end=rail.scrollWidth-rail.clientWidth;
+      controls.hidden=end<=2;
+      previous.disabled=rail.scrollLeft<=2;
+      next.disabled=rail.scrollLeft>=end-2;
+    };
+    previous.addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.9,behavior:reduceMotion?'instant':'smooth'}));
+    next.addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.9,behavior:reduceMotion?'instant':'smooth'}));
+    rail.addEventListener('scroll',sync,{passive:true});
+    new ResizeObserver(sync).observe(rail);
+    sync();
+  });
+
   const collegeCards=$$('[data-college-card]');
   if(collegeCards.length){
+    const featuredGrid=collegeCards[0].parentElement;
+    const groups=$$('[data-home-carousel]');
     const searchBox=document.createElement('div');searchBox.className='college-search course-search';
     searchBox.innerHTML='<label for="college-search">Find a college</label><input type="search" id="college-search" placeholder="Search by college name or city…" maxlength="100"><p role="status" aria-live="polite"></p>';
-    collegeCards[0].parentElement.before(searchBox);
+    featuredGrid.before(searchBox);
+    const results=document.createElement('div');results.className='simple-home-grid home-search-results';results.hidden=true;searchBox.after(results);
     const input=$('input',searchBox);const status=$('p',searchBox);
-    const update=()=>{const value=input.value.trim().toLocaleLowerCase();let count=0;collegeCards.forEach(card=>{const match=(card.textContent+' '+(card.dataset.search||'')).toLocaleLowerCase().includes(value);card.hidden=!match;if(match)count++;});status.textContent=count?`${count} ${count === 1 ? 'college' : 'colleges'} to explore`:'No colleges found. Try a different name or city.';};
+    const update=()=>{
+      const value=input.value.trim().toLocaleLowerCase();
+      const matches=value?collegeCards.filter(card=>(card.textContent+' '+(card.dataset.search||'')).toLocaleLowerCase().includes(value)):collegeCards;
+      featuredGrid.hidden=Boolean(value);
+      groups.forEach(group=>group.hidden=Boolean(value));
+      results.hidden=!value;
+      results.replaceChildren(...(value?matches.map(card=>card.cloneNode(true)):[]));
+      const count=matches.length;
+      status.textContent=count?`${count} ${count === 1 ? 'college' : 'colleges'} to explore`:'No colleges found. Try a different name or city.';
+    };
     input.addEventListener('input',update);update();
   }
 })();

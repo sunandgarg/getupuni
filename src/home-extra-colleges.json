@@ -1,0 +1,20 @@
+[
+  {"collegeId":"amity-all","city":"Multiple campuses","image":"/assets/amity-university-logo.png","presentation":"logo","placement":"featured"},
+  {"collegeId":"amity-noida","city":"Noida","image":"/assets/amity-noida-supplied.png","placement":"featured"},
+  {"collegeId":"lpu","city":"Phagwara","image":"/assets/lpu-campus-panorama.png","placement":"featured"},
+  {"collegeId":"uid","city":"Ahmedabad","image":"/assets/uid-ahmedabad.webp","placement":"featured"},
+  {"collegeId":"amity-gurugram","city":"Gurugram","image":"/assets/amity-gurugram-campus.webp","placement":"amity"},
+  {"collegeId":"amity-jaipur","city":"Jaipur","image":"/assets/amity-jaipur-campus.webp","placement":"amity"},
+  {"collegeId":"amity-mumbai","city":"Mumbai","image":"/assets/amity-mumbai-campus.webp","placement":"amity"},
+  {"collegeId":"amity-gwalior","city":"Gwalior","image":"/assets/amity-gwalior-campus.webp","placement":"amity"},
+  {"collegeId":"amity-raipur","city":"Raipur","image":"/assets/amity-raipur-campus.webp","placement":"amity"},
+  {"collegeId":"amity-lucknow","city":"Lucknow","image":"/assets/amity-lucknow-campus.webp","placement":"amity"},
+  {"collegeId":"amity-bengaluru","city":"Bengaluru","image":"/assets/amity-bengaluru-campus.webp","placement":"amity"},
+  {"collegeId":"amity-mohali","city":"Mohali","image":"/assets/amity-mohali-campus.jpg","placement":"amity"},
+  {"collegeId":"amity-patna","city":"Patna","image":"/assets/amity-patna-campus.jpg","placement":"amity"},
+  {"collegeId":"amity-kolkata","city":"Kolkata","image":"/assets/amity-kolkata-campus.jpg","placement":"amity"},
+  {"collegeId":"amity-ranchi","city":"Ranchi","image":"/assets/amity-ranchi-campus.jpg","placement":"amity"},
+  {"collegeId":"amity-greater-noida","city":"Greater Noida","image":"/assets/amity-greater-noida-campus.jpg","placement":"amity"},
+  {"collegeId":"dsu","city":"Bengaluru","image":"/assets/dsu-campus-supplied.png","placement":"more"},
+  {"collegeId":"apex","city":"Jaipur","image":"/assets/apex-logo.png","presentation":"logo","placement":"more"}
+]
