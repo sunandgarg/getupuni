@@ -148,21 +148,27 @@
       .u27-header-cta{min-height:38px;padding:0 10px;font-size:12px}
       .u27-header .local-menu-button{width:36px;height:36px}
       .u27-identity{font-size:11px;line-height:1.4}
-      .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-block:24px 34px}
+      .u27-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:24px 34px}
+      .u27-hero-copy{display:contents}
+      .u27-hero-intro{order:0}
       .u27-fullname{margin-top:14px;font-size:10px}
       .u27-hero h1{margin-top:9px;font-size:40px}
       .u27-hero-lede{margin-top:12px;font-size:14px;line-height:1.5}
-      .u27-hero-feature{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-top:18px;border-radius:13px}
+      .u27-study-areas{order:2;margin-top:20px}
+      .u27-hero-feature{order:3;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-top:14px;border-radius:13px}
       .u27-hero-photo img{height:116px}
       .u27-hero-photo figcaption{left:7px;bottom:7px;padding:4px 6px;font-size:9px}
       .u27-feature-note{padding:11px}
       .u27-feature-note small{font-size:9px}
       .u27-feature-note strong{margin-top:5px;font-size:17px}
       .u27-feature-note a{margin-top:7px;font-size:11px}
-      .u27-form-card{border-radius:14px}
-      .u27-form-top{padding:15px 18px 2px}
-      .u27-form-top h2{font-size:21px}
+      .u27-form-card{order:1;margin-top:19px;border-color:#e51b69;border-radius:17px}
+      .u27-form-top{padding:17px 18px 16px;background:#354252;color:#fff}
+      .u27-form-top small{color:#d6e3ef}
+      .u27-form-top h2{font-size:24px;color:#fff}
+      .u27-form-top p{color:#e0e9f1}
       .u27-form-card form{padding:17px 18px 19px}
+      .u27-form-card input:not([type="checkbox"]){height:49px;border-radius:14px}
       .u27-section{padding:48px 0}
       .u27-about-grid,.u27-campus-grid{grid-template-columns:1fr;gap:21px}
       .u27-about-copy ul{margin:20px 0}
@@ -210,10 +216,10 @@
             <p class="u27-fullname">University of Petroleum and Energy Studies · Dehradun</p>
             <h1 id="u27-title">Considering UPES? <span>Find your direction.</span></h1>
             <p class="u27-hero-lede">Explore courses, compare fees and scholarships, and get clear guidance on your next step.</p>
-            <div class="u27-study-areas" aria-label="Explore UPES study areas">
-              <strong>Study areas</strong>
-              <div class="u27-study-list"><a href="#programs">Engineering</a><a href="#programs">Computer Science</a><a href="#programs">Business</a><a href="#programs">Design</a><a href="#programs">Law</a><a href="#programs">See all →</a></div>
-            </div>
+          </div>
+          <div class="u27-study-areas" aria-label="Explore UPES study areas">
+            <strong>Study areas</strong>
+            <div class="u27-study-list"><a href="#programs">Engineering</a><a href="#programs">Computer Science</a><a href="#programs">Business</a><a href="#programs">Design</a><a href="#programs">Law</a><a href="#programs">See all →</a></div>
           </div>
           <div class="u27-hero-feature">
             <figure class="u27-hero-photo">
