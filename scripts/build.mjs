@@ -13,7 +13,7 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', 
 const asJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
 
-function institutionWordmark(college) {
+function institutionWordmark(college, placement='header') {
   const names = {
     upes: ['UPES', 'DEHRADUN'],
     geu: ['GRAPHIC ERA', 'UNIVERSITY'],
@@ -32,9 +32,12 @@ function institutionWordmark(college) {
     else if (name.includes(' UNIVERSITY ')) [major, minor] = name.split(' UNIVERSITY ', 2);
     else [major, minor] = [name, ''];
   }
-  const lengthClass = major.length > 19 ? ' institution-type-logo-long' : '';
-  return '<span class="institution-type-logo'+lengthClass+'" aria-label="'+escape(college.name)+'"><strong>'+escape(major)+'</strong>'+(minor ? '<small>'+escape(minor)+'</small>' : '')+'</span>';
+  const base=placement==='body'?'lp-institution-label':'institution-type-logo';
+  const lengthClass=major.length>19?' '+base+'-long':'';
+  return '<span class="'+base+lengthClass+'" aria-label="'+escape(college.name)+'"><strong>'+escape(major)+'</strong>'+(minor?'<small>'+escape(minor)+'</small>':'')+'</span>';
 }
+
+const institutionMark = url => /^\/assets\/(?:[^/?]+\/)*[^/?]*(?:-official|-wordmark|-logo|-emblem)\.(?:svg|png|jpe?g|webp)$/i.test(url);
 
 export async function build() {
   const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork] = await Promise.all(
@@ -110,6 +113,7 @@ export async function build() {
   async function render(file, htmlOverride) {
     const target=path.relative(sourceDir,file);
     const route='/'+target.replace(/index\.html$/,'').replace(/\/$/,'');
+    const campaign=route.startsWith('/lp/');
     const variantCollegeId = route === '/lp/upes-dehradun' || route === '/lp/upes-2027'
       ? 'upes' : route === '/lp/graphic-era-2027' ? 'geu' : '';
     const simple=simpleByRoute.get(route);
@@ -222,6 +226,10 @@ export async function build() {
     const tags=[...html.matchAll(/<img\b[^>]*>/gi)];
     for (const [tag] of tags) {
       const url=tag.match(/\bsrc="([^"]+)"/)?.[1];
+      if(campaign && college && url!==config.logo && url!==smallLogo && institutionMark(url)) {
+        html=html.replace(tag,()=>institutionWordmark(college,'body'));
+        continue;
+      }
       if (college && marks[url]) {
         const mark=marks[url];
         const data=(college.id==='amity-noida' || college.id==='upes') ? await inlineWordmark(url, 263) : await inlineImage(mark.src,'image/webp');

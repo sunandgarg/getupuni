@@ -43,9 +43,11 @@ async function verifyIdentity(html,file) {
   const favicon=link('icon'), shortcut=link('shortcut icon'), touch=link('apple-touch-icon'), manifestURL=link('manifest');
   assert.ok(favicon&&shortcut&&touch&&manifestURL,file+' incomplete page identity');
   const route=html.match(/<body\b[^>]*data-route="([^"]*)"/)?.[1]||'/';
+  const campaign=route.startsWith('/lp/');
   const prefix=path.posix.dirname(favicon).replace(/^\/$/,'');
-  if(route==='/')assert.equal(favicon,'/favicon.png');
+  if(route==='/'||campaign)assert.equal(favicon,'/favicon.png',route+' must use GetUpUni favicon');
   assert.equal(shortcut,prefix+'/favicon.ico');
+  if(campaign)assert.equal(touch,'/apple-touch-icon.png',route+' must use GetUpUni touch icon');
   const master=await readPNG(favicon,512,512);
   distinctIcons.add(master.toString('base64'));
   const ico=await readFile(path.join(output,shortcut));
@@ -61,15 +63,17 @@ async function verifyIdentity(html,file) {
   await readPNG(touch,180,180);
   const manifest=JSON.parse(await readFile(path.join(output,manifestURL),'utf8'));
   assert.equal(manifest.id,route);assert.equal(manifest.start_url,route);
+  if(campaign)assert.deepEqual(manifest.icons.map(icon=>icon.src),['/icon-192.png','/favicon.png'],route+' manifest must use GetUpUni icons');
   for(const entry of manifest.icons) {
     const [width,height]=entry.sizes.split('x').map(Number);
     await readPNG(entry.src,width,height);
   }
   const social=html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   const card=new URL(social);assert.equal(card.origin,'https://'+config.domain);
-  assert.equal(card.pathname,path.posix.join(path.posix.dirname(manifestURL),'share.png'));
+  assert.equal(card.pathname,campaign?'/share.png':path.posix.join(path.posix.dirname(manifestURL),'share.png'));
   await readPNG(card.pathname,1200,630);
   assert.ok(html.includes('<meta name="twitter:image" content="'+social+'"'));
+  if(campaign)assert.doesNotMatch(html,/<img\b(?=[^>]*\bsrc="\/assets\/[^\"]*(?:-official|-wordmark|-logo|-emblem)\.(?:svg|png|jpe?g|webp)\")[^>]*>/i,route+' has a university logo image');
   if(route.startsWith('/lp/') || html.includes('class="simple-page"')){
     const header=html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] || '';
     assert.match(header,/<span class="institution-type-logo(?: institution-type-logo-long)?"/);
@@ -108,7 +112,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
 const amityCount = JSON.parse(await readFile(path.join(output,'data/colleges.json'),'utf8')).filter(c=>c.id.startsWith('amity-')).length;
 const simpleGuides=JSON.parse(await readFile('src/simple-colleges.json','utf8'));
 const homeExtra=JSON.parse(await readFile('src/home-extra-colleges.json','utf8'));
-assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length-2,'Public guides and the campaign variants reuse their institution crest.');
+assert.equal(distinctIcons.size,count-amityCount-simpleGuides.length-homeExtra.length-2,'Public college guides retain their distinct icons.');
 const missingPage=await readFile(path.join(output,'404.html'),'utf8');
 assert.ok(missingPage.includes('href="/favicon.png"')&&missingPage.includes('href="/favicon.ico"'));
 for(const file of files.filter(f=>f.endsWith('.css'))) {

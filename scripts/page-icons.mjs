@@ -10,12 +10,14 @@ export function iconLinks(id) {
 }
 export function pageIdentity({id,title,route,description,config}) {
   const prefix=iconRoot(id);
+  const campaign=route.startsWith('/lp/');
+  const artworkPrefix=campaign?iconRoot('site'):prefix;
   const fullTitle=id==='site'?title:title+' | '+config.brand;
-  const url='https://'+config.domain+route, image='https://'+config.domain+prefix+'/share.png';
+  const url='https://'+config.domain+route, image='https://'+config.domain+artworkPrefix+'/share.png';
   const alt=id==='site'?config.brand+' admission guidance':title+' via '+config.brand;
   const meta=(attr,key,content)=>'<meta '+attr+'="'+key+'" content="'+escape(content)+'">';
   return [
-    iconLinks(id),
+    iconLinks(campaign?'site':id),
     '<link rel="manifest" href="'+prefix+'/site.webmanifest">',
     meta('name','apple-mobile-web-app-title',id==='site'?config.brand:title),
     meta('property','og:type','website'),meta('property','og:site_name',config.brand),
@@ -29,7 +31,7 @@ export function pageIdentity({id,title,route,description,config}) {
   ].join('\n');
 }
 export function pageManifest({id,title,route,config}) {
-  const prefix=iconRoot(id);
+  const prefix=iconRoot(route.startsWith('/lp/')?'site':id);
   return {
     id:route, start_url:route, scope:'/', display:'browser', lang:'en-IN',
     name:id==='site'?config.brand:title+' via '+config.brand,
