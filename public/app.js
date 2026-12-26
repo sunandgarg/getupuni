@@ -408,18 +408,6 @@
     });
   });
 
-  // Keep the sticky button clear of the inline form on pages with an enquiry hero.
-  const enquiryHero = $('[data-enquiry-hero]');
-  const enquiryDock = $('.contact-dock');
-  if (enquiryHero && enquiryDock && 'IntersectionObserver' in window) {
-    const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const coveredTop = Math.ceil(Math.max(scrollPadding, header?.getBoundingClientRect().height ?? 0));
-    const observer = new IntersectionObserver(([entry]) => {
-      enquiryDock.hidden = entry.isIntersecting;
-    }, { rootMargin: `-${coveredTop + 1}px 0px 0px 0px` });
-    observer.observe(enquiryHero);
-  }
-
   // Promotional actions stay on this page and open the same accessible enquiry form.
   document.addEventListener('click',event=>{
     const trigger=event.target.closest('a[href="#apply"],[data-college-select],[data-campus-select],[data-campus-preview],[data-course-select]');
