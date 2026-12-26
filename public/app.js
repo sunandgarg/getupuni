@@ -81,7 +81,10 @@
     const tools = document.createElement('div');
     tools.className = 'course-tools';
     tools.innerHTML = '<div class="course-search"><label for="programme-search">Find your programme</label><input type="search" id="programme-search" placeholder="Search by course or subject" maxlength="120" aria-controls="programme-cards"></div><div class="shortlist-box" hidden><strong>Your course shortlist</strong><ul></ul></div>';
-    panel.parentElement.before(tools);
+    // The 2027 campaign layouts wrap the panel in a surface card. Keep the
+    // search inside that card so it does not become a third grid column.
+    if (panel.parentElement.classList.contains('u27-program-surface')) panel.before(tools);
+    else panel.parentElement.before(tools);
     const search = $('#programme-search', tools);
     const shortlistBox = $('.shortlist-box', tools);
     const saved = new Map();
