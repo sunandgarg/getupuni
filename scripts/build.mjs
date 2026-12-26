@@ -74,7 +74,7 @@ export async function build() {
       .replace('src="/app.js"','src="'+appURL+'"');
     const cssLink=html.match(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
     if (college && cssLink) {
-      const compactNoida = college.id === 'amity-noida';
+      const compactNoida = college.id === 'amity-noida' || college.id === 'upes';
       let css=cssCache.get(cssLink[1]);
       if (!css) {
         css=(await read('public'+cssLink[1])).replace(/@font-face\s*\{[^}]*\}/g,'')+'\n'+styles;
@@ -110,7 +110,7 @@ export async function build() {
       const url=tag.match(/\bsrc="([^"]+)"/)?.[1];
       if (college && marks[url]) {
         const mark=marks[url];
-        const data=college.id==='amity-noida' ? await inlineWordmark(url, 263) : await inlineImage(mark.src,'image/webp');
+        const data=(college.id==='amity-noida' || college.id==='upes') ? await inlineWordmark(url, 263) : await inlineImage(mark.src,'image/webp');
         let embedded=tag.replace('src="'+url+'"','src="'+data+'"').replace(/\s(?:width|height)="[^"]*"/g,'')
           .replace(/\s*\/?>$/, ' width="'+mark.w+'" height="'+mark.h+'">');
         if(mark.reversed)embedded=embedded.replace('class="','class="masthead-reversed ');
@@ -126,7 +126,7 @@ export async function build() {
       let img=clean+' width="'+large.w+'" height="'+large.h+'"';
       if(hero) {
         const mobileFile = mobileHeroes[url] || small.src;
-        const mobile=college.id==='amity-noida' ? await inlineNoidaHero(url) : await inlineImage(mobileFile,'image/webp');
+        const mobile=(college.id==='amity-noida' || college.id==='upes') ? await inlineNoidaHero(url) : await inlineImage(mobileFile,'image/webp');
         img='<picture><source media="(min-width: 701px)" srcset="'+srcset+'" sizes="100vw">'+img+' src="'+mobile+'" fetchpriority="high" decoding="sync" alt="" aria-hidden="true"></picture>';
         img=img.replace(/alt="[^"]*"(?=[^>]*alt="")/,'');
       } else {

@@ -5,7 +5,7 @@ Both getupuni.in and www.getupuni.in serve these URLs over HTTPS. The homepage o
 | University | Direct page |
 | --- | --- |
 | Graphic Era University | https://www.getupuni.in/lp/graphic-era-university-dehradun |
-| University of Petroleum and Energy Studies | https://www.getupuni.in/lp/upes-dehradun |
+| University of Petroleum and Energy Studies | https://www.getupuni.in/lp/upes |
 | Uttaranchal University | https://www.getupuni.in/lp/uttaranchal-university-uit-dehradun |
 | DBS Global University | https://www.getupuni.in/lp/dbs-doon-business-school-dehradun |
 | Quantum University | https://www.getupuni.in/lp/quantum |
