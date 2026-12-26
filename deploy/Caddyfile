@@ -255,6 +255,8 @@ getupuni.in, www.getupuni.in {
         /lp/dev-bhoomi-uttarakhand-university-dehradun/ /lp/dev-bhoomi-uttarakhand-university-dehradun/index.html
         /lp/gniot-greater-noida /lp/gniot-greater-noida/index.html
         /lp/gniot-greater-noida/ /lp/gniot-greater-noida/index.html
+        /lp/graphic-era-2027 /lp/graphic-era-2027/index.html
+        /lp/graphic-era-2027/ /lp/graphic-era-2027/index.html
         /lp/graphic-era-university-dehradun /lp/graphic-era-university-dehradun/index.html
         /lp/graphic-era-university-dehradun/ /lp/graphic-era-university-dehradun/index.html
         /lp/iilm-university-gurugram /lp/iilm-university-gurugram/index.html
@@ -273,6 +275,8 @@ getupuni.in, www.getupuni.in {
         /lp/unitedworld-institute-of-design/ /lp/unitedworld-institute-of-design/index.html
         /lp/upes /lp/upes/index.html
         /lp/upes/ /lp/upes/index.html
+        /lp/upes-2027 /lp/upes-2027/index.html
+        /lp/upes-2027/ /lp/upes-2027/index.html
         /lp/upes-dehradun /lp/upes-dehradun/index.html
         /lp/upes-dehradun/ /lp/upes-dehradun/index.html
         /lp/uttaranchal-university-uit-dehradun /lp/uttaranchal-university-uit-dehradun/index.html
@@ -373,7 +377,7 @@ getupuni.in, www.getupuni.in {
         @versioned path /assets/responsive/* /assets/app.*.js
         header @versioned Cache-Control "public, max-age=31536000, immutable"
         route {
-            root * /run/getupuni-site/20261226T150132Z
+            root * /run/getupuni-site/20261226T165316Z
             @cached file {site_object}
             handle @cached {
                 rewrite * {site_object}
@@ -383,7 +387,7 @@ getupuni.in, www.getupuni.in {
                 }
             }
             handle {
-                rewrite * /site/20261226T150132Z{site_object}?
+                rewrite * /site/20261226T165316Z{site_object}?
                 reverse_proxy https://getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com {
                     header_up Host getupuni-site-384518872614-ap-south-1.s3.ap-south-1.amazonaws.com
                     header_up -Cookie
