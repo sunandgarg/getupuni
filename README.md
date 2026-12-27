@@ -51,7 +51,7 @@ Build locally with `node scripts/check.mjs`, make the AWS CLI and Brotli CLI ava
 
 ## Brand configuration
 
-`site.config.json` sets the brand, operator, domain, logo and support email. `src/lp-contact.json` sets the number used by the Call and WhatsApp actions on campaign pages. Their mobile contact dock appears once the hero has scrolled out of view; WhatsApp opens with a college-specific enquiry, and Enquire opens the on-site form. Branded source images are preserved alongside responsive renditions.
+`site.config.json` sets the brand, operator, domain, logo and support email. `src/lp-contact.json` sets the number used by the WhatsApp action on campaign pages. Their mobile contact dock appears once the hero has scrolled out of view; WhatsApp opens with a college-specific enquiry, and Enquire opens the on-site form. Branded source images are preserved alongside responsive renditions.
 
 The present backend serves GetUpUni. Additional brands can use the same server and application, but must receive explicit host/tenant configuration, privacy information and routing before launch; simply copying the files does not establish tenant isolation.
 
@@ -83,7 +83,7 @@ same-page lead dialog. Shortlisting requires an explicit contact submission befo
 is shown as saved. The selected campus and course are stored with the initial contact
 record, even when the visitor leaves before adding their state and city. No contact
 details are sent while the visitor merely types. Legal, contact and informational
-navigation remains usable. On campaign pages, the mobile dock offers the configured telephone and WhatsApp destinations after the hero. College navigation and policies stay on this website.
+navigation remains usable. On campaign pages, the mobile dock offers WhatsApp and an enquiry link after the hero. College navigation and policies stay on this website.
 
 ## S3 website storage
 

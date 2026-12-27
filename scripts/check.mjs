@@ -99,11 +99,12 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   }
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
-  const allowedContacts=campaign?[`tel:${lpPhone}`,`https://wa.me/${lpPhone.slice(1)}`]:[];
+  const allowedContacts=campaign?[`https://wa.me/${lpPhone.slice(1)}`]:[];
   assert.deepEqual(contacts.map(url=>url.startsWith('https://wa.me/')?url.split('?')[0]:url).sort(), allowedContacts.sort(), file+' unexpected contact destinations');
   if(campaign){
     assert.match(html,/<nav class="contact-dock lp-contact-dock"[^>]*aria-hidden="true"[^>]*inert>/);
-    assert.match(html,/<a class="dock-call" href="tel:\+\d+"/);
+    assert.doesNotMatch(html,/<a class="dock-call"/);
+    assert.match(html,/<a class="dock-enquire" href="[^"]+"/);
     const whatsapp=new URL(contacts.find(url=>url.startsWith('https://wa.me/')));
     assert.deepEqual([...whatsapp.searchParams.keys()],['text'],`${route}: WhatsApp needs one prefilled message`);
     const college=campaignByRoute.get(route)||campaignByRoute.get(route.startsWith('/lp/upes-')?'/lp/upes':route==='/lp/graphic-era-2027'?'/lp/graphic-era-university-dehradun':'');

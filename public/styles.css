@@ -251,13 +251,12 @@ body[data-route^="/lp/"] main>section:first-child>picture>img{mix-blend-mode:nor
 .card-institution-mark{background:#fff;padding:4px 8px;border-radius:5px}.contact-dock{grid-template-columns:1fr}
 
 @media(max-width:767px){
-  body[data-route^="/lp/"] .contact-dock.lp-contact-dock{grid-template-columns:minmax(0,.78fr) minmax(0,1.12fr) minmax(0,1.25fr);gap:5px;padding:6px;border:2px solid #24221f;border-radius:22px;background:#24221f;box-shadow:0 9px 25px #101a2e4d;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,calc(100% + 24px));transition:opacity .2s ease,transform .24s ease,visibility 0s linear .24s}
+  body[data-route^="/lp/"] .contact-dock.lp-contact-dock{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);width:min(calc(100% - 24px),430px);bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:8px;padding:7px;border:1px solid #dbe3eb;border-radius:19px;background:#fffffff2;box-shadow:0 14px 35px #0c213638,0 2px 6px #0c213614;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,calc(100% + 24px));transition:opacity .2s ease,transform .24s ease,visibility 0s linear .24s}
   body[data-route^="/lp/"].lp-dock-visible .contact-dock.lp-contact-dock{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .2s ease,transform .24s ease,visibility 0s}
-  body[data-route^="/lp/"] .lp-contact-dock a{min-height:46px;gap:4px;border-radius:15px;font-size:clamp(11px,3.6vw,16px);font-weight:740;letter-spacing:-.02em}
-  body[data-route^="/lp/"] .lp-contact-dock .dock-call{background:#44423f;color:#fff}
-  body[data-route^="/lp/"] .lp-contact-dock .dock-chat{background:#43d562;color:#092b17}
-  body[data-route^="/lp/"] .lp-contact-dock .dock-enquire{background:#ffce08;color:#261d00}
-  body[data-route^="/lp/"] .lp-contact-dock svg{width:17px;height:17px}
+  body[data-route^="/lp/"] .lp-contact-dock a{min-height:48px;gap:6px;border-radius:12px;font-size:clamp(13px,3.5vw,15px);font-weight:720;letter-spacing:-.01em}
+  body[data-route^="/lp/"] .lp-contact-dock .dock-chat{background:#e1f8e9;color:#0c6b36;border:1px solid #b7ebc9}
+  body[data-route^="/lp/"] .lp-contact-dock .dock-enquire{background:#1a3658;color:#fff;box-shadow:inset 0 -2px #0e2645}
+  body[data-route^="/lp/"] .lp-contact-dock svg{width:19px;height:19px}
   body[data-route^="/lp/"] .lp-contact-dock .dock-enquire span:last-child{display:inline;font-size:18px;line-height:1}
   body[data-route^="/lp/"].enquiry-modal-open .lp-contact-dock{display:none}
 }
