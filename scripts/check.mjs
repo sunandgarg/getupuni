@@ -4,6 +4,7 @@ import path from 'node:path';
 import { build, output } from './build.mjs';
 
 const { count, config } = await build();
+const lpPhone=JSON.parse(await readFile('src/lp-contact.json','utf8')).phone;
 const regionalGuides=JSON.parse(await readFile('src/region-colleges.json','utf8'));
 const regionalSources=JSON.parse(await readFile('src/region-media-sources.json','utf8'));
 const sourceById=new Map(regionalSources.map(source=>[source.id,source]));
@@ -83,8 +84,9 @@ async function verifyIdentity(html,file) {
 }
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
   const html=await readFile(file,'utf8');
+  const campaign=/<body\b[^>]*data-route="\/lp\//.test(html);
   await verifyIdentity(html,file);
-  if(/<body\b[^>]*data-route="\/lp\//.test(html)){
+  if(campaign){
     const disclosure=html.match(/<aside class="(?:identity-strip|u27-identity)">/g)||[];
     assert.equal(disclosure.length,1,`${file}: expected one independent guidance notice`);
     const position=html.indexOf(disclosure[0]);
@@ -94,7 +96,13 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   }
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
-  assert.deepEqual(contacts.sort(), [], file+' unexpected contact destinations');
+  const allowedContacts=campaign?[`tel:${lpPhone}`,`https://wa.me/${lpPhone.slice(1)}`]:[];
+  assert.deepEqual(contacts.sort(), allowedContacts.sort(), file+' unexpected contact destinations');
+  if(campaign){
+    assert.match(html,/<nav class="contact-dock lp-contact-dock"[^>]*aria-hidden="true"[^>]*inert>/);
+    assert.match(html,/<a class="dock-call" href="tel:\+\d+"/);
+    assert.match(html,/<a class="dock-chat" href="https:\/\/wa\.me\/\d+"/);
+  }
   assert.ok(html.includes('third-party education'),file+' missing independent-service notice');
   if(html.includes('data-enquiry')){
     assert.match(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
@@ -105,7 +113,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
     assert.ok((html.match(/<article>/g)||[]).length>=1,`${file}: study areas must render as cards`);
     assert.doesNotMatch(html,/&lt;article&gt;/,`${file}: encoded study area markup`);
   }
-  assert.doesNotMatch(html, /\bRML\b|tel:|wa\.me\/|api\.whatsapp\.com/i, `${file}: old company name or public phone link`);
+  assert.doesNotMatch(html, /\bRML\b|api\.whatsapp\.com/i, `${file}: old company name or unsupported contact link`);
   const visibleText = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(visibleText, /(?:\+91[\s.-]*)?[6-9]\d{9}\b/, `${file}: public phone number`);
   assert.ok(html.includes(config.brand),`${file}: brand missing`);

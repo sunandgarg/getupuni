@@ -50,9 +50,11 @@ function placeCampaignDisclosureBeforeFooter(html, route) {
 }
 
 export async function build() {
-  const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork] = await Promise.all(
-    ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json'].map(async file => JSON.parse(await read(file)))
+  const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork, lpContact] = await Promise.all(
+    ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json','src/lp-contact.json'].map(async file => JSON.parse(await read(file)))
   );
+  const lpPhone=String(lpContact.phone||'').trim();
+  if(!/^\+[1-9]\d{7,14}$/.test(lpPhone))throw new Error('Set a valid international LP contact number.');
   const simpleColleges=JSON.parse(await read('src/simple-colleges.json'));
   const homeExtra=JSON.parse(await read('src/home-extra-colleges.json'));
   const regionColleges=JSON.parse(await read('src/region-colleges.json'));
@@ -95,8 +97,8 @@ export async function build() {
   for (const college of colleges) {
     await writeFile(path.join(output,'data/programmes',college.id+'.json'), asJSON(catalogues[college.route].departments));
   }
-  const [consent, dock, styles, app] = await Promise.all([
-    read('src/partials/consent.html'),read('src/partials/mobile-contact.html'),read('public/styles.css'),read('public/app.js')
+  const [consent, dock, lpDock, styles, app] = await Promise.all([
+    read('src/partials/consent.html'),read('src/partials/mobile-contact.html'),read('src/partials/lp-mobile-contact.html'),read('public/styles.css'),read('public/app.js')
   ]);
   const appURL='/assets/app.'+hash(app)+'.js';
   await writeFile(path.join(output,appURL),app);
@@ -184,7 +186,8 @@ export async function build() {
     }
     const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
     const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
-    html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',dock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
+    const mobileDock=campaign?lpDock.replaceAll('{{LP_PHONE_TEL}}',lpPhone).replaceAll('{{LP_PHONE_DIGITS}}',lpPhone.slice(1)):dock;
+    html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',mobileDock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
     const id=variantCollegeId ? route.slice('/lp/'.length) : simple ? 'simple-'+college.id : college?.id || route.slice(1) || 'site';

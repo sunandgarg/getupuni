@@ -45,6 +45,32 @@
   addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
 
+  // The hero already contains an enquiry form. Reveal the mobile actions only
+  // when that section has completely passed beneath the page header.
+  const campaignDock = route.startsWith('/lp/') ? $('.lp-contact-dock') : null;
+  const campaignHero = campaignDock && $('main > section');
+  if (campaignHero) {
+    let queued = false;
+    const updateCampaignDock = () => {
+      queued = false;
+      const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+      const visible = campaignHero.getBoundingClientRect().bottom <= headerBottom;
+      document.body.classList.toggle('lp-dock-visible', visible);
+      campaignDock.inert = !visible;
+      campaignDock.setAttribute('aria-hidden', String(!visible));
+    };
+    const queueCampaignDock = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateCampaignDock);
+    };
+    addEventListener('scroll', queueCampaignDock, { passive: true });
+    addEventListener('resize', queueCampaignDock);
+    addEventListener('pageshow', queueCampaignDock);
+    if ('ResizeObserver' in window) new ResizeObserver(queueCampaignDock).observe(campaignHero);
+    queueCampaignDock();
+  }
+
   // Mobile menu copies the existing page's navigation, preserving local URLs.
   const nav = $('header nav');
   if (nav && header) {
