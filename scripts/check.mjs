@@ -5,6 +5,8 @@ import { build, output } from './build.mjs';
 
 const { count, config } = await build();
 const lpPhone=JSON.parse(await readFile('src/lp-contact.json','utf8')).phone;
+const campaignColleges=JSON.parse(await readFile('public/data/colleges.json','utf8'));
+const campaignByRoute=new Map(campaignColleges.map(college=>[college.route,college]));
 const regionalGuides=JSON.parse(await readFile('src/region-colleges.json','utf8'));
 const regionalSources=JSON.parse(await readFile('src/region-media-sources.json','utf8'));
 const sourceById=new Map(regionalSources.map(source=>[source.id,source]));
@@ -84,7 +86,8 @@ async function verifyIdentity(html,file) {
 }
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
   const html=await readFile(file,'utf8');
-  const campaign=/<body\b[^>]*data-route="\/lp\//.test(html);
+  const route=html.match(/<body\b[^>]*data-route="([^"]*)"/)?.[1]||'/';
+  const campaign=route.startsWith('/lp/');
   await verifyIdentity(html,file);
   if(campaign){
     const disclosure=html.match(/<aside class="(?:identity-strip|u27-identity)">/g)||[];
@@ -97,11 +100,17 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
   const allowedContacts=campaign?[`tel:${lpPhone}`,`https://wa.me/${lpPhone.slice(1)}`]:[];
-  assert.deepEqual(contacts.sort(), allowedContacts.sort(), file+' unexpected contact destinations');
+  assert.deepEqual(contacts.map(url=>url.startsWith('https://wa.me/')?url.split('?')[0]:url).sort(), allowedContacts.sort(), file+' unexpected contact destinations');
   if(campaign){
     assert.match(html,/<nav class="contact-dock lp-contact-dock"[^>]*aria-hidden="true"[^>]*inert>/);
     assert.match(html,/<a class="dock-call" href="tel:\+\d+"/);
-    assert.match(html,/<a class="dock-chat" href="https:\/\/wa\.me\/\d+"/);
+    const whatsapp=new URL(contacts.find(url=>url.startsWith('https://wa.me/')));
+    assert.deepEqual([...whatsapp.searchParams.keys()],['text'],`${route}: WhatsApp needs one prefilled message`);
+    const college=campaignByRoute.get(route)||campaignByRoute.get(route.startsWith('/lp/upes-')?'/lp/upes':route==='/lp/graphic-era-2027'?'/lp/graphic-era-university-dehradun':'');
+    assert.ok(college,`${route}: WhatsApp has no college`);
+    const collegeName=college.id==='upes'?'UPES':college.id==='geu'?'Graphic Era University':college.id==='uid'?'Unitedworld Institute of Design (UID)':college.name;
+    assert.equal(whatsapp.searchParams.get('text'),`Hello GetUpUni, I would like information about ${collegeName} admissions. Please share course options, fees and scholarships.`,`${route}: wrong WhatsApp enquiry`);
+    assert.ok(html.includes(`aria-label="WhatsApp GetUpUni about ${collegeName}"`),`${route}: WhatsApp label has wrong college`);
   }
   assert.ok(html.includes('third-party education'),file+' missing independent-service notice');
   if(html.includes('data-enquiry')){

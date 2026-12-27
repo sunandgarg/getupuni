@@ -51,7 +51,7 @@ Build locally with `node scripts/check.mjs`, make the AWS CLI and Brotli CLI ava
 
 ## Brand configuration
 
-`site.config.json` sets the brand, operator, domain, logo and support email. `src/lp-contact.json` sets the number used by the Call and WhatsApp actions on campaign pages. Their mobile contact dock appears once the hero has scrolled out of view; Enquire opens the on-site form. Branded source images are preserved alongside responsive renditions.
+`site.config.json` sets the brand, operator, domain, logo and support email. `src/lp-contact.json` sets the number used by the Call and WhatsApp actions on campaign pages. Their mobile contact dock appears once the hero has scrolled out of view; WhatsApp opens with a college-specific enquiry, and Enquire opens the on-site form. Branded source images are preserved alongside responsive renditions.
 
 The present backend serves GetUpUni. Additional brands can use the same server and application, but must receive explicit host/tenant configuration, privacy information and routing before launch; simply copying the files does not establish tenant isolation.
 
