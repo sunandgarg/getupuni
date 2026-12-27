@@ -130,6 +130,7 @@ export async function build() {
       ? 'upes' : route === '/lp/graphic-era-2027' ? 'geu' : '';
     const simple=simpleByRoute.get(route);
     const college=pageByRoute.get(route) || (simple ? originalById.get(simple.collegeId) : undefined) || (variantCollegeId ? originalById.get(variantCollegeId) : undefined);
+    if(campaign&&!college)throw new Error('Missing college for campaign route '+route);
     let html=htmlOverride ?? await readFile(file,'utf8');
     if(campaign)html=placeCampaignDisclosureBeforeFooter(html,route);
     if(route==='/') {
@@ -186,7 +187,9 @@ export async function build() {
     }
     const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
     const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
-    const mobileDock=campaign?lpDock.replaceAll('{{LP_PHONE_TEL}}',lpPhone).replaceAll('{{LP_PHONE_DIGITS}}',lpPhone.slice(1)):dock;
+    const campaignName=campaign?({upes:'UPES',geu:'Graphic Era University',uid:'Unitedworld Institute of Design (UID)'}[college.id]||college.name):'';
+    const whatsappText=campaign?`Hello GetUpUni, I would like information about ${campaignName} admissions. Please share course options, fees and scholarships.`:'';
+    const mobileDock=campaign?lpDock.replaceAll('{{LP_PHONE_TEL}}',lpPhone).replaceAll('{{LP_PHONE_DIGITS}}',lpPhone.slice(1)).replaceAll('{{LP_WHATSAPP_TEXT}}',encodeURIComponent(whatsappText)).replaceAll('{{LP_COLLEGE_NAME}}',escape(campaignName)):dock;
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',mobileDock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
