@@ -82,3 +82,20 @@ The new pages describe admissions topics rather than asserting that a particular
 programme or fee is currently available. The directory is a growing selection,
 not a claim to cover every university in those states. The stored originals
 were resized and encoded for web delivery; no campus imagery was invented.
+
+## UPES Dehradun landing page
+
+The site owner supplied the 753 × 407 entrance photograph used for
+`public/assets/upes-dehradun-gate.webp`. The campus gallery uses photographs
+from [UPES campus life](https://www.upes.ac.in/campus-life).
+
+| Local file in `public/assets/` | UPES photograph |
+| --- | --- |
+| `upes-bidholi.webp` | [Bidholi campus](https://upeswebsitecdn-prod-hphqfhc0b8h2ffhf.a02.azurefd.net/drupal-data/2023-10/campus-toor-bidholi-1.webp) |
+| `upes-library.webp` | [Library](https://upeswebsitecdn-prod-hphqfhc0b8h2ffhf.a02.azurefd.net/drupal-data/2023-07/campus-gallery-b.webp) |
+| `upes-student-lounge.webp` | [Student lounge](https://upeswebsitecdn-prod-hphqfhc0b8h2ffhf.a02.azurefd.net/drupal-data/2023-09/campus-gallery-3.1_0.webp) |
+
+The [UPES admissions page](https://apply.upes.ac.in/lp/brand) supplies the
+school, programme and faculty counts. The [university directory](https://www.upes.ac.in/contact)
+lists schools by campus. The FAQs draw on [Design Your Own Degree](https://www.upes.ac.in/design-your-own-degree)
+and [Runway](https://www.upes.ac.in/research/start-ups).

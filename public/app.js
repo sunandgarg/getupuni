@@ -99,6 +99,33 @@
     document.addEventListener('click', event => { if (!header.contains(event.target)) closeMenu(); });
   }
 
+  $$('.u27-guide a').forEach(link => link.addEventListener('click', () => {
+    const section = document.getElementById(link.hash.slice(1));
+    if (section instanceof HTMLDetailsElement) section.open = true;
+  }));
+
+  const slides = $('.u27-slides');
+  if (slides) {
+    const controls = $('.u27-slide-controls');
+    const [previous, next] = $$('button', controls);
+    const counter = $('span', controls);
+    const count = slides.children.length;
+    const slideIndex = () => Math.round(slides.scrollLeft / slides.clientWidth);
+    function moveSlide(step) {
+      const index = (slideIndex() + step + count) % count;
+      slides.scrollTo({left:index * slides.clientWidth, behavior:reduceMotion ? 'instant' : 'smooth'});
+    }
+    function showPosition() {
+      const position = (slideIndex() + 1) + ' / ' + count;
+      if (counter.textContent !== position) counter.textContent = position;
+    }
+    previous.addEventListener('click', () => moveSlide(-1));
+    next.addEventListener('click', () => moveSlide(1));
+    slides.addEventListener('scroll', showPosition, {passive:true});
+    showPosition();
+    controls.hidden = count < 2;
+  }
+
   const tabs = $$('[role="tab"]');
   const panel = $('[role="tabpanel"]');
   if (panel && tabs.length && site.departments.length) {
@@ -156,7 +183,13 @@
     const mobile = matchMedia(explorerLayout?'(max-width: 820px)':'(max-width: 700px)');
     let departmentIndex = explorerLayout?-1:0, page = 0, expanded = false;
     const selectedClass = tabs[0].className, otherClass = tabs[1]?.className || selectedClass;
-    const tokens = value => value.toLocaleLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) || [];
+    const courseLinks = $$('[data-course-query]');
+    const tokens = value => {
+      // Match degree names such as B.Tech and BTech as a single search term.
+      let text = value.toLocaleLowerCase().normalize('NFKC');
+      if (courseLinks.length) text = text.replace(/\b([bm])[.\s]+(tech|des|sc|com|pharm)\b/g, '$1$2');
+      return text.match(/[\p{L}\p{N}]+/gu) || [];
+    };
 
     function showShortlist() {
       if (!shortlistBox) return;
@@ -259,6 +292,12 @@
       draw();
     }
     areaPicker?.addEventListener('change',()=>selectDepartment(Number(areaPicker.value)));
+    courseLinks.forEach(link => link.addEventListener('click', () => {
+      search.value = link.dataset.courseQuery;
+      level = link.dataset.level;
+      levelButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.level === level)));
+      selectDepartment(-1);
+    }));
     function rememberCampusChoice(index) {
       if(!combinedAmity)return;
       const field=$('#amity-contact-campus');
@@ -505,7 +544,7 @@
     requestEnquiry({collegeId:trigger.dataset.collegeSelect,campusId:trigger.dataset.campusSelect,course:trigger.dataset.courseSelect,clearCollege:route==='/'&&!trigger.dataset.collegeSelect});
   });
   $$('#campus img, #placements img').forEach(img=>{
-    if(img.closest('button,a'))return;
+    if(img.closest('button,a,.u27-campus-scenes'))return;
     img.classList.add('campus-zoom');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enquire about campus facilities');
     img.addEventListener('click',()=>requestEnquiry());
     img.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();requestEnquiry();}});
