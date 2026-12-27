@@ -39,6 +39,24 @@ function institutionWordmark(college, placement='header') {
 
 const institutionMark = url => /^\/assets\/(?:[^/?]+\/)*[^/?]*(?:-official|-wordmark|-logo|-emblem)\.(?:svg|png|jpe?g|webp)$/i.test(url);
 
+function placeCampaignDisclosureAfterHero(html, route) {
+  const disclosure=html.match(/<aside class="(?:identity-strip|u27-identity)">[\s\S]*?<\/aside>/);
+  if(!disclosure)throw new Error('Missing independent guidance notice for '+route);
+  html=html.replace(disclosure[0],'');
+  const main=html.indexOf('<main');
+  const hero=html.indexOf('<section',main);
+  if(main<0||hero<0)throw new Error('Missing campaign hero for '+route);
+  let depth=0;
+  for(const tag of html.slice(hero).matchAll(/<\/?section\b[^>]*>/gi)){
+    depth+=tag[0].startsWith('</')?-1:1;
+    if(depth===0){
+      const end=hero+tag.index+tag[0].length;
+      return html.slice(0,end)+'\n'+disclosure[0]+html.slice(end);
+    }
+  }
+  throw new Error('Unclosed campaign hero for '+route);
+}
+
 export async function build() {
   const [config, colleges, catalogues, images, marks, mobileHeroes, iconArtwork] = await Promise.all(
     ['site.config.json','public/data/colleges.json','public/data/pages.json','src/responsive-images.json','src/header-images.json','src/mobile-heroes.json','src/icon-artwork.json'].map(async file => JSON.parse(await read(file)))
@@ -119,6 +137,7 @@ export async function build() {
     const simple=simpleByRoute.get(route);
     const college=pageByRoute.get(route) || (simple ? originalById.get(simple.collegeId) : undefined) || (variantCollegeId ? originalById.get(variantCollegeId) : undefined);
     let html=htmlOverride ?? await readFile(file,'utf8');
+    if(campaign)html=placeCampaignDisclosureAfterHero(html,route);
     if(route==='/') {
       const photo=entry=>{
         const variants=images[entry.image]||[];
