@@ -85,12 +85,12 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   const html=await readFile(file,'utf8');
   await verifyIdentity(html,file);
   if(/<body\b[^>]*data-route="\/lp\//.test(html)){
-    const main=html.indexOf('<main');
-    const heroEnd=html.indexOf('</section>',main);
     const disclosure=html.match(/<aside class="(?:identity-strip|u27-identity)">/g)||[];
     assert.equal(disclosure.length,1,`${file}: expected one independent guidance notice`);
     const position=html.indexOf(disclosure[0]);
-    assert.ok(position>heroEnd&&position<html.indexOf('</main>',heroEnd),`${file}: notice should follow the hero`);
+    const footer=html.indexOf('<footer',html.indexOf('</main>'));
+    assert.ok(position>html.indexOf('</main>')&&position<footer,`${file}: notice should sit above the footer`);
+    assert.equal(html.slice(html.indexOf('</aside>',position)+8,footer).trim(),'',`${file}: notice should be directly above the footer`);
   }
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
