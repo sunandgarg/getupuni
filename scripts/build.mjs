@@ -188,7 +188,7 @@ export async function build() {
     const entity=college?.id==='geu'?'Graphic Era (Deemed to be University) or Graphic Era Hill University':college?.name;
     const footer='<strong>Disclaimer.</strong> '+escape(config.legalName)+' manages this page as an independent, third-party education information and marketing service for admission guidance and enquiry registration. '+(entity?'This is not the official website of '+escape(entity)+'.':'Each college operates its own official admissions website.');
     const campaignName=campaign?({upes:'UPES',geu:'Graphic Era University',uid:'Unitedworld Institute of Design (UID)'}[college.id]||college.name):'';
-    const whatsappText=campaign?`Hello GetUpUni, I would like information about ${campaignName} admissions. Please share course options, fees and scholarships.`:'';
+    const whatsappText=campaign?`Hi, I would like information about ${campaignName} admissions. Please share course options, fees and scholarships.`:'';
     const mobileDock=campaign?lpDock.replaceAll('{{LP_PHONE_TEL}}',lpPhone).replaceAll('{{LP_PHONE_DIGITS}}',lpPhone.slice(1)).replaceAll('{{LP_WHATSAPP_TEXT}}',encodeURIComponent(whatsappText)).replaceAll('{{LP_COLLEGE_NAME}}',escape(campaignName)):dock;
     html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',mobileDock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};

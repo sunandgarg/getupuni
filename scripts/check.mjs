@@ -109,7 +109,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
     const college=campaignByRoute.get(route)||campaignByRoute.get(route.startsWith('/lp/upes-')?'/lp/upes':route==='/lp/graphic-era-2027'?'/lp/graphic-era-university-dehradun':'');
     assert.ok(college,`${route}: WhatsApp has no college`);
     const collegeName=college.id==='upes'?'UPES':college.id==='geu'?'Graphic Era University':college.id==='uid'?'Unitedworld Institute of Design (UID)':college.name;
-    assert.equal(whatsapp.searchParams.get('text'),`Hello GetUpUni, I would like information about ${collegeName} admissions. Please share course options, fees and scholarships.`,`${route}: wrong WhatsApp enquiry`);
+    assert.equal(whatsapp.searchParams.get('text'),`Hi, I would like information about ${collegeName} admissions. Please share course options, fees and scholarships.`,`${route}: wrong WhatsApp enquiry`);
     assert.ok(html.includes(`aria-label="WhatsApp GetUpUni about ${collegeName}"`),`${route}: WhatsApp label has wrong college`);
   }
   assert.ok(html.includes('third-party education'),file+' missing independent-service notice');

@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow">
   <title>UPES Dehradun courses and admission guidance | {{BRAND}}</title>
   <link rel="canonical" href="https://{{DOMAIN}}/lp/upes-dehradun">
-  <link rel="preload" as="image" href="/assets/upes-entrance-hero.webp">
+  <link rel="preload" as="image" href="/assets/6c73daa11c-bg-upes.webp">
   <link rel="stylesheet" href="/assets/b61d309226-3bha32wu5g_l4.css">
   <link rel="stylesheet" href="/styles.css">
   {{PAGE_IDENTITY}}
@@ -36,8 +36,8 @@
     .u27-header .local-menu a{color:#142647}
     .u27-identity{padding:13px 18px;border-top:1px solid #e0e3e8;background:#eef1f5;color:#40506a;text-align:center;font-size:12px}
     .u27-identity a{color:#173b69;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-    .u27-hero{position:relative;overflow:hidden;background:#172b46;color:#fff}
-    .u27-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(128deg,#15283f 9%,#203c5e 58%,#273f61 100%);pointer-events:none}
+    .u27-hero{position:relative;overflow:hidden;background:#172b46 url('/assets/6c73daa11c-bg-upes.webp') center 47%/cover no-repeat;color:#fff}
+    .u27-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#11243be8 0%,#1a3455d9 56%,#1b385acb 100%);pointer-events:none}
     .u27-hero::after{content:"";position:absolute;inset:auto -18% -48% 35%;height:570px;border:1px solid #ffffff1a;border-radius:50%;box-shadow:0 0 0 68px #ffffff08,0 0 0 136px #ffffff05;pointer-events:none}
     .u27-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:clamp(28px,5vw,74px);align-items:start;padding-block:66px 72px}
     .u27-eyebrow,.u27-section-kicker{margin:0;color:#df266b;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
@@ -138,6 +138,8 @@
     }
     @media(max-width:719px){
       body[data-route="/lp/upes-dehradun"]{--header-h:60px}
+      .u27-hero{background-position:55% top;background-size:auto 760px}
+      .u27-hero::before{background:linear-gradient(180deg,#132944d9 0%,#1b3657ea 55%,#172b46 100%)}
       .u27-shell{width:min(100% - 32px,1180px)}
       .u27-header .institution-type-logo{flex-basis:105px!important;max-width:105px!important}
       .u27-header .institution-type-logo strong{font-size:14px!important}
@@ -209,7 +211,7 @@
             <p class="u27-hero-lede">Explore programmes, understand the costs and get clear on your options before you apply.</p>
           </div>
           <figure class="u27-hero-photo">
-            <img src="/assets/upes-entrance-hero.webp" width="1600" height="903" alt="Entrance to the UPES campus in Dehradun" fetchpriority="high" decoding="async">
+            <img src="/assets/upes-entrance-hero.webp" width="1600" height="903" alt="Entrance to the UPES campus in Dehradun" loading="lazy" decoding="async">
             <figcaption>UPES campus · Dehradun</figcaption>
           </figure>
           <div class="u27-study-areas" aria-label="Explore UPES study areas">
