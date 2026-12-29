@@ -8,6 +8,8 @@ import { iconLinks, iconRoot, pageIdentity, pageManifest } from './page-icons.mj
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const output = path.join(root, 'dist');
+export const punjabGuide = '/lp/lovely-professional-university-phagwara';
+export const punjabAlias = '/colleges/2027';
 const read = name => readFile(path.join(root, name), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const asJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c');
@@ -180,7 +182,7 @@ export async function build() {
       }).join('');
       html=html.replace('{{SIMPLE_COLLEGE_CARDS}}',cards).replace('{{HOME_CAROUSELS}}',carousels).replace('{{SIMPLE_HERO_LINKS}}',hero).replace('{{SIMPLE_FOOTER_LINKS}}',footer);
     }
-    if (college) {
+    if (college && route !== punjabGuide) {
       const headerMark=/(<header\b[\s\S]*?<div class="flex min-w-0 items-center gap-3">\s*)<img\b[^>]*>/;
       if (!headerMark.test(html)) throw new Error('Missing college header mark for '+route);
       html=html.replace(headerMark, (_, before) => before+institutionWordmark(college));
@@ -190,11 +192,13 @@ export async function build() {
     const campaignName=campaign?({upes:'UPES',geu:'Graphic Era University',uid:'Unitedworld Institute of Design (UID)'}[college.id]||college.name):'';
     const whatsappText=campaign?`Hi, I would like information about ${campaignName} admissions. Please share course options, fees and scholarships.`:'';
     const mobileDock=campaign?lpDock.replaceAll('{{LP_PHONE_DIGITS}}',lpPhone.slice(1)).replaceAll('{{LP_WHATSAPP_TEXT}}',encodeURIComponent(whatsappText)).replaceAll('{{LP_COLLEGE_NAME}}',escape(campaignName)):dock;
-    html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',mobileDock).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
+    const contactActions=route===punjabGuide ? mobileDock.replace('Enquire now','Ask about LPU') : mobileDock;
+    html=html.replaceAll('{{CONSENT_FIELDS}}',consent).replaceAll('{{MOBILE_CONTACT}}',contactActions).replaceAll('{{FOOTER_DISCLAIMER}}',footer);
     const tokens={BRAND:config.brand,LEGAL_NAME:config.legalName,DOMAIN:config.domain,LOGO:smallLogo,CONTACT_EMAIL:config.contactEmail,ENQUIRY_HREF:college||route==='/'?'#apply':'/#apply'};
     for (const [key,value] of Object.entries(tokens)) html=html.replaceAll('{{'+key+'}}',escape(value));
     const id=variantCollegeId ? route.slice('/lp/'.length) : simple ? 'simple-'+college.id : college?.id || route.slice(1) || 'site';
-    const title=college?.name || iconArtwork.support[id] || config.brand+' | College and course guidance';
+    const title=route===punjabGuide ? 'Punjab college guide 2027 | '+config.brand
+      : college?.name || iconArtwork.support[id] || config.brand+' | College and course guidance';
     const descriptionTag=html.match(/<meta\b(?=[^>]*\bname="description")[^>]*>/i)?.[0];
     const description=(descriptionTag?.match(/\bcontent="([^"]*)"/i)?.[1] || title)
       .replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
@@ -290,6 +294,8 @@ export async function build() {
     }
   }
   await walk(sourceDir);
+  // Serve one canonical guide at both the campaign URL and the advertised short path.
+  await cp(path.join(output,punjabGuide,'index.html'),path.join(output,punjabAlias,'index.html'));
   for(const entry of publicGuides) {
     const college=originalById.get(entry.collegeId);
     const areas=catalogues[college.route].departments.slice(0,6)

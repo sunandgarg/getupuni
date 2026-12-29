@@ -1,9 +1,24 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { build, output } from './build.mjs';
+import { build, output, punjabGuide, punjabAlias } from './build.mjs';
 
 const { count, config } = await build();
+const officialPunjabSites = [
+  'https://www.lpu.in/admission/admissions.php',
+  'https://davuniversity.org/',
+  'https://www.chitkara.edu.in/admissions/',
+  'https://admission.thapar.edu/'
+];
+const guideHTML = await readFile(path.join(output, punjabGuide, 'index.html'), 'utf8');
+assert.equal(await readFile(path.join(output, punjabAlias, 'index.html'), 'utf8'), guideHTML);
+assert.ok(guideHTML.includes('href="https://'+config.domain+punjabGuide+'"'));
+for (const url of officialPunjabSites) {
+  const link = guideHTML.indexOf('href="'+url+'" rel="noopener noreferrer" target="_blank"');
+  assert.ok(link > 0 && link < guideHTML.indexOf('<form '), 'Missing direct official link before the optional enquiry: '+url);
+}
+assert.ok(guideHTML.includes('data-college="lpu"') && guideHTML.includes('Ask GetUpUni about LPU'));
+assert.ok(guideHTML.includes('DekhoCampus LMS') && guideHTML.includes('Independent guide for 2027'));
 const lpPhone=JSON.parse(await readFile('src/lp-contact.json','utf8')).phone;
 const campaignColleges=JSON.parse(await readFile('public/data/colleges.json','utf8'));
 const campaignByRoute=new Map(campaignColleges.map(college=>[college.route,college]));
@@ -79,9 +94,14 @@ async function verifyIdentity(html,file) {
   if(campaign)assert.doesNotMatch(html,/<img\b(?=[^>]*\bsrc="\/assets\/[^\"]*(?:-official|-wordmark|-logo|-emblem)\.(?:svg|png|jpe?g|webp)\")[^>]*>/i,route+' has a university logo image');
   if(route.startsWith('/lp/') || html.includes('class="simple-page"')){
     const header=html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] || '';
-    assert.match(header,/<span class="institution-type-logo(?: institution-type-logo-long)?"/);
     assert.doesNotMatch(header,/<img[^>]*class="(?:university-masthead|campus-wordmark|institution-emblem)/);
-    assert.match(header,/<a[^>]*class="brand-via"[^>]*>\s*<span>\s*via\s*<\/span>/i);
+    if (route === punjabGuide) {
+      assert.match(header,/<a class="brand-logo" href="\/" aria-label="GetUpUni home">/);
+      assert.doesNotMatch(header,/institution-type-logo/);
+    } else {
+      assert.match(header,/<span class="institution-type-logo(?: institution-type-logo-long)?"/);
+      assert.match(header,/<a[^>]*class="brand-via"[^>]*>\s*<span>\s*via\s*<\/span>/i);
+    }
   }
 }
 for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html'))) {
@@ -100,6 +120,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
   const allowedContacts=campaign?[`https://wa.me/${lpPhone.slice(1)}`]:[];
+  if (route === punjabGuide) allowedContacts.push(...officialPunjabSites);
   assert.deepEqual(contacts.map(url=>url.startsWith('https://wa.me/')?url.split('?')[0]:url).sort(), allowedContacts.sort(), file+' unexpected contact destinations');
   if(campaign){
     assert.match(html,/<nav class="contact-dock lp-contact-dock"[^>]*aria-hidden="true"[^>]*inert>/);
@@ -115,7 +136,12 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   }
   assert.ok(html.includes('third-party education'),file+' missing independent-service notice');
   if(html.includes('data-enquiry')){
-    assert.match(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
+    if (route === punjabGuide) {
+      assert.match(html,/<input type="checkbox" name="contactConsent" required>/);
+      assert.doesNotMatch(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
+    } else {
+      assert.match(html,/<input(?=[^>]*name="contactConsent")(?=[^>]*checked)[^>]*>/);
+    }
     assert.doesNotMatch(html,/name="partnerConsent"|Submitting saves your contact enquiry/);
     assert.match(html,/18 or older and agree to the <a href="\/privacy-policy">Privacy Policy<\/a> and <a href="\/terms">Terms of Use/);
   }
