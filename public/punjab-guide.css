@@ -1,13 +1,13 @@
 /* The Punjab comparison belongs to GetUpUni. Use the site's own navy and orange. */
+html { --header-h:76px; scroll-padding-top:var(--header-h) }
 body.punjab-guide {
   --navy:#0c2441; --muted:#43566d; --rule:#d9e1e9; --warm:#ffac63;
   --paper:#fff; --line:var(--rule); --ink:var(--navy); --ink-2:var(--muted); --ink-3:#536379;
   --c-radius:9px; --c-primary:var(--navy); --c-primary-ink:white; --c-accent:var(--navy);
-  --c-accent-ink:white; --c-face:Georgia,serif; --header-h:76px;
+  --c-accent-ink:white; --c-face:Georgia,serif;
   color:var(--navy); background:white; font-size:16px; line-height:1.55;
 }
 .pg-wrap { width:min(1160px,90%); margin-inline:auto }
-.punjab-guide :where(section,div)[id] { scroll-margin-top:calc(var(--header-h) + 14px) }
 .punjab-guide :focus-visible { outline:3px solid #137ccd; outline-offset:4px }
 .pg-header { position:sticky; top:0; z-index:30; background:white; border-bottom:1px solid #0c244115 }
 .pg-header .pg-wrap,.pg-actions,.pg-header nav,.pg-heading,.pg-footer nav,.pg-filters { display:flex; align-items:center; gap:24px }
@@ -61,9 +61,19 @@ body.punjab-guide {
 .pg-next { background:#f3f6fa }
 .pg-next>.pg-wrap { display:grid; grid-template-columns:1fr minmax(400px,44%); gap:8%; padding-block:clamp(42px,5vw,76px) }
 .pg-next h2 { margin-top:14px }
-.pg-next ol { counter-reset:item; margin:28px 0 }
-.pg-next li { counter-increment:item; padding:20px 0 22px 50px; border-top:1px solid #ccd9e6; position:relative }
-.pg-next li::before { position:absolute; left:0; top:18px; font-weight:720; color:#9a3b00; content:counter(item,decimal-leading-zero); font-size:19px }
+.pg-checklists { margin-top:26px }
+.pg-checklists h3 { margin-bottom:12px }
+.pg-checklists details { scroll-margin-top:16px; margin-top:8px; border-radius:10px; border:1px solid var(--rule); background:white }
+.pg-checklists details[open] { border-color:#91afcb }
+.pg-checklists summary { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:13px 16px; font-weight:670; font-size:15px; cursor:pointer; border-radius:10px }
+.pg-checklists summary::-webkit-details-marker { display:none }
+.pg-checklists summary::after { content:"+"; font-size:22px; line-height:1; color:#174772 }
+.pg-checklists details[open] summary::after { content:"−" }
+.pg-checklists ul { list-style:disc; padding:0 18px 16px 34px; color:var(--muted); font-size:15px }
+.pg-checklists li+li { margin-top:8px }
+.pg-next ol { counter-reset:item; margin:28px 0 0 }
+.pg-next ol>li { counter-increment:item; padding:20px 0 22px 50px; border-top:1px solid #ccd9e6; position:relative }
+.pg-next ol>li::before { position:absolute; left:0; top:18px; font-weight:720; color:#9a3b00; content:counter(item,decimal-leading-zero); font-size:19px }
 .pg-next li p,.pg-help { font-size:15px; color:var(--muted); margin-top:8px }
 .pg-next p a,.pg-form a,.pg-help a { text-decoration:underline; text-underline-offset:3px; color:#154776; font-weight:640 }
 .pg-form-slot { min-width:0 }
@@ -93,7 +103,7 @@ body.punjab-guide {
   .pg-next>.pg-wrap { gap:32px; grid-template-columns:1fr minmax(360px,47%) }
 }
 @media (max-width:780px) {
-  body.punjab-guide { --header-h:64px }
+  html { --header-h:64px }
   .pg-header .brand-logo { width:125px }
   .pg-hero { display:flex; flex-direction:column; background:var(--navy) }
   .pg-hero .pg-wrap { padding-top:34px; padding-bottom:0; z-index:1 }
@@ -108,8 +118,8 @@ body.punjab-guide {
   .pg-heading { display:grid }
   .pg-next>.pg-wrap { grid-template-columns:minmax(0,1fr) }
   .pg-footer { padding-bottom:calc(110px + env(safe-area-inset-bottom)) }
-  .pg-next li { padding-left:38px }
-  .pg-next ol { margin-bottom:0 }
+  .pg-next ol>li { padding-left:38px }
+  .dock-compare { background:#edf4fb; color:var(--navy) }
   .pg-form-slot { margin-bottom:25px }
   .pg-form { scroll-margin-bottom:100px }
 }

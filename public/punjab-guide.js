@@ -1,4 +1,15 @@
-// The full comparison and official links work without JavaScript.
+// The comparison and native checklists remain readable without JavaScript.
+function openChecklist(hash) {
+  const checklist = document.getElementById(hash.slice(1));
+  if (checklist?.matches('.pg-checklists details')) checklist.open = true;
+}
+// Expand before the browser follows the anchor, even when the hash is unchanged.
+for (const link of document.querySelectorAll('.pg-directory a')) {
+  link.addEventListener('click', () => openChecklist(link.hash));
+}
+openChecklist(location.hash);
+window.addEventListener('hashchange', () => openChecklist(location.hash));
+
 const filters = document.querySelector('.pg-filters');
 const rows = document.querySelectorAll('.pg-directory article');
 const count = document.querySelector('#pg-count');
