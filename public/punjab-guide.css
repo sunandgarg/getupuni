@@ -119,7 +119,6 @@ body.punjab-guide {
   .pg-next>.pg-wrap { grid-template-columns:minmax(0,1fr) }
   .pg-footer { padding-bottom:calc(110px + env(safe-area-inset-bottom)) }
   .pg-next ol>li { padding-left:38px }
-  .dock-compare { background:#edf4fb; color:var(--navy) }
   .pg-form-slot { margin-bottom:25px }
   .pg-form { scroll-margin-bottom:100px }
 }

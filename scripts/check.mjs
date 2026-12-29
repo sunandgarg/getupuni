@@ -8,12 +8,16 @@ const guideHTML = await readFile(path.join(output, punjabGuide, 'index.html'), '
 assert.equal(await readFile(path.join(output, punjabAlias, 'index.html'), 'utf8'), guideHTML);
 assert.ok(guideHTML.includes('href="https://'+config.domain+punjabGuide+'"'));
 const guideOrigin = 'https://'+config.domain;
+const lpPhone=JSON.parse(await readFile('src/lp-contact.json','utf8')).phone;
+const chatURL = guideHTML.match(/<a class="dock-chat" href="([^"]+)" target="_blank" rel="noopener noreferrer"/)?.[1];
+assert.ok(chatURL?.startsWith(`https://wa.me/${lpPhone.slice(1)}?text=`), 'Missing GetUpUni WhatsApp shortcut');
 for (const [,attribute,,url] of guideHTML.matchAll(/\s(href|action|formaction|src)=(["'])(.*?)\2/gi)) {
   if (attribute === 'src' && url.startsWith('data:image/webp;base64,')) continue;
+  if (attribute === 'href' && url === chatURL) continue;
   assert.equal(new URL(url,guideOrigin).origin, guideOrigin, 'External destination in Punjab guide: '+url.slice(0,120));
 }
-assert.doesNotMatch(guideHTML, /<a\b[^>]*\btarget=|wa\.me\/|official links above/i);
-assert.ok(guideHTML.includes('class="dock-compare" href="#programs"'));
+assert.equal([...guideHTML.matchAll(/<a\b[^>]*\btarget=/gi)].length, 1);
+assert.doesNotMatch(guideHTML, /official links above/i);
 assert.ok(guideHTML.includes('class="dock-enquire" href="#apply"'));
 for (const college of ['lpu','dav','chitkara','thapar']) {
   const link = guideHTML.indexOf('href="#'+college+'-checklist"');
@@ -22,7 +26,6 @@ for (const college of ['lpu','dav','chitkara','thapar']) {
 }
 assert.ok(guideHTML.includes('data-college="lpu"') && guideHTML.includes('Ask GetUpUni about LPU'));
 assert.ok(guideHTML.includes('DekhoCampus LMS') && guideHTML.includes('Independent guide for 2027'));
-const lpPhone=JSON.parse(await readFile('src/lp-contact.json','utf8')).phone;
 const campaignColleges=JSON.parse(await readFile('public/data/colleges.json','utf8'));
 const campaignByRoute=new Map(campaignColleges.map(college=>[college.route,college]));
 const regionalGuides=JSON.parse(await readFile('src/region-colleges.json','utf8'));
@@ -122,15 +125,12 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!f.endsWith('404.html')))
   }
   assert.ok(!/[—]|&mdash;|&#8212;/.test(html),`${file}: em dash remains`);
   const contacts = [...html.matchAll(/<a\b[^>]*href="((?:https?:|\/\/|mailto:|tel:)[^"]+)"/gi)].map(match=>match[1]);
-  const usesWhatsApp = campaign && route !== punjabGuide;
-  const allowedContacts=usesWhatsApp?[`https://wa.me/${lpPhone.slice(1)}`]:[];
+  const allowedContacts=campaign?[`https://wa.me/${lpPhone.slice(1)}`]:[];
   assert.deepEqual(contacts.map(url=>url.startsWith('https://wa.me/')?url.split('?')[0]:url).sort(), allowedContacts.sort(), file+' unexpected contact destinations');
   if(campaign){
     assert.match(html,/<nav class="contact-dock lp-contact-dock"[^>]*aria-hidden="true"[^>]*inert>/);
     assert.doesNotMatch(html,/<a class="dock-call"/);
     assert.match(html,/<a class="dock-enquire" href="[^"]+"/);
-  }
-  if(usesWhatsApp){
     const whatsapp=new URL(contacts.find(url=>url.startsWith('https://wa.me/')));
     assert.deepEqual([...whatsapp.searchParams.keys()],['text'],`${route}: WhatsApp needs one prefilled message`);
     const college=campaignByRoute.get(route)||campaignByRoute.get(route.startsWith('/lp/upes-')?'/lp/upes':route==='/lp/graphic-era-2027'?'/lp/graphic-era-university-dehradun':'');
